@@ -7,6 +7,7 @@ orden: 2
 momento: "al limpiar"
 requiere:
   - "Lima o esponja de lijado"
+portada: "piezas-cortadas-de-gunpla-y-nipper"
 ---
 
 Lijar de golpe con un grano grueso quita el nub en segundos y deja un cráter mate que se nota más que la marca original. La técnica consiste en bajar la agresividad por pasos.

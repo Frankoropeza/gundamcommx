@@ -1,0 +1,126 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import { getCollection } from 'astro:content';
+import { SITE, AVISO_INDEPENDENCIA } from '@config/site';
+
+const grados = await getCollection('categorias');
+const kits = await getCollection('productos');
+const taller = await getCollection('taller');
+const guias = await getCollection('blog', ({ data }) => !data.draft);
+
+const sinDato = kits.filter((k) => !k.data.piezas || !k.data.runners || !k.data.alturaCm).length;
+
+const CIFRAS = [
+  { dato: String(grados.length), etiqueta: 'grados documentados' },
+  { dato: String(kits.length), etiqueta: 'kits en el catálogo' },
+  { dato: String(taller.length), etiqueta: 'entradas de taller' },
+  { dato: String(guias.length), etiqueta: 'guías' },
+];
+
+const REGLAS = [
+  {
+    titulo: 'Un hueco declarado antes que una cifra sin fuente',
+    texto: 'La ficha de un kit imprime “sin dato” en cada campo que no tenga una fuente detrás, y dice cuántos son. El número de piezas y el de runners varían por kit y no por línea: publicar una cifra por grado sería inventarla. Hoy quedan ' + sinDato + ' de ' + kits.length + ' kits con campos técnicos pendientes de verificar.',
+  },
+  {
+    titulo: 'Aquí no se vende nada',
+    texto: 'Este sitio no tiene carrito, no cobra comisión y no recomienda tiendas a cambio de nada. Eso le permite decir que de seis herramientas sólo una es imprescindible, o que un kit no conviene como primero. El consejo puede ir contra la venta porque no hay venta.',
+  },
+  {
+    titulo: 'Ninguna imagen es de Bandai',
+    texto: 'Las fotografías provienen de Wikimedia Commons con licencia libre y muestran plástico sin armar y herramienta: runners, nubs, calcas, armazones. Las portadas de kits y grados no son fotos, son gráficos generados por el propio sitio. La autoría y la licencia de cada imagen están en la página de créditos.',
+  },
+  {
+    titulo: 'Una foto no representa un kit que no es',
+    texto: 'Una imagen de runners genéricos no se usa nunca como portada de un kit concreto: sería presentar la foto de otro modelo como si fuera ese. Por eso las fichas llevan gráfico generado y las fotos viven donde el texto habla de lo que se ve.',
+  },
+  {
+    titulo: 'Una página por intención, no por combinación',
+    texto: 'No se abren páginas por serie mientras haya una sola por serie, ni subsecciones del taller con seis entradas cada una. Una página con un solo elemento no le sirve a nadie y compite con la que sí tiene contenido.',
+  },
+];
+
+const GATES = [
+  { nombre: 'Enlaces y anclas', hace: 'Recorre el sitio construido y falla si un enlace interno apunta a una página inexistente o si un ancla “#” no existe en su destino. Un ancla rota no devuelve 404: es un salto que no ocurre.' },
+  { nombre: 'On-page y datos estructurados', hace: 'Verifica title y description dentro de rango y sin duplicados, un solo H1, canonical, Open Graph, imagen de vista previa válida, JSON-LD sin reseñas ni valoraciones fabricadas, páginas huérfanas, cobertura del sitemap y solape de titles entre páginas hermanas.' },
+  { nombre: 'Accesibilidad', hace: 'Comprueba el orden de los encabezados, que ninguno esté vacío, el enlace de salto al contenido, los landmarks, el idioma declarado y que exista un estilo de foco visible.' },
+];
+---
+
+<BaseLayout
+  title="Metodología: cómo se hace el sitio"
+  description="Cómo se construye este sitio: de dónde sale cada dato, por qué hay campos vacíos a propósito y qué comprobaciones tiene que pasar cada página antes de publicarse."
+>
+  <section class="grid-page pt-10 md:pt-16">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">El proyecto · Metodología</p>
+        <h1 class="headline-caps mt-4 text-4xl md:text-6xl">Cómo se hace este sitio</h1>
+      </div>
+      <div class="lg:col-span-5 lg:pt-12">
+        <p class="lead-body">
+          Un sitio sobre datos técnicos sólo vale lo que valen sus datos. Esta página dice de dónde
+          sale cada uno, qué decidimos no publicar y qué tiene que pasar una página antes de estar
+          en línea.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-page mt-12" aria-label="Cifras del archivo">
+    <dl class="rule-heavy grid grid-cols-2 gap-x-10 gap-y-6 pt-6 sm:grid-cols-4">
+      {CIFRAS.map((c) => (
+        <div>
+          <dt class="code">{c.etiqueta}</dt>
+          <dd class="headline mt-2 text-3xl">{c.dato}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <SectionBlock titulo="Las reglas">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-2">
+      {REGLAS.map((r) => (
+        <div>
+          <h3 class="headline text-xl">{r.titulo}</h3>
+          <p class="lead-body mt-3">{r.texto}</p>
+        </div>
+      ))}
+    </div>
+  </SectionBlock>
+
+  <SectionBlock titulo="Qué comprueba el build">
+    <p class="max-w-prose text-base text-ink-2 text-pretty">
+      Cada compilación del sitio ejecuta tres verificaciones automáticas. Si alguna falla, la
+      publicación no ocurre. No son avisos: son condiciones.
+    </p>
+    <div class="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-3">
+      {GATES.map((g, i) => (
+        <div class="rule-heavy pt-4">
+          <p class="font-mono text-2xl text-accent">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="headline mt-2 text-xl">{g.nombre}</h3>
+          <p class="lead-body mt-3">{g.hace}</p>
+        </div>
+      ))}
+    </div>
+  </SectionBlock>
+
+  <SectionBlock titulo="Corrígenos">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
+      <div>
+        <p class="lead-body">
+          Si encuentras un dato equivocado, un enlace roto o una afirmación que no se sostenga,
+          escríbenos. Se corrige y, cuando toque, se dice qué se corrigió.
+        </p>
+        <p class="mt-6">
+          <a href={`mailto:${SITE.email}`} class="nav-link link-under">{SITE.email}</a>
+        </p>
+      </div>
+      <div>
+        <p class="code">Independencia</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-2 text-pretty">{AVISO_INDEPENDENCIA}</p>
+      </div>
+    </div>
+  </SectionBlock>
+</BaseLayout>

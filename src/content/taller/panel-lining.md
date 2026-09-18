@@ -8,6 +8,7 @@ orden: 3
 momento: "al detallar"
 requiere:
   - "Marcador de panel lining"
+portada: "paneles-de-carroceria-de-un-gunpla-en-el-runner"
 ---
 
 Las piezas traen ranuras moldeadas que imitan las juntas del blindaje. A escala pequeña y sin sombra, esas ranuras casi no se ven. El panel lining las rellena con un tono más oscuro y devuelve la lectura de volumen.

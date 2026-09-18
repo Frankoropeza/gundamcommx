@@ -4,6 +4,7 @@ import KitCover from '@/components/KitCover.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
 import { getCollection, render } from 'astro:content';
+import { etapaDeGrado } from '@lib/rutas';
 import type { CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -29,6 +30,11 @@ const todos = (await getCollection('categorias')).sort((a, b) => a.data.orden - 
 const posicion = todos.findIndex((g) => g.data.slug === grado.data.slug);
 const anterior = todos[posicion - 1];
 const siguiente = todos[posicion + 1];
+
+const etapa = etapaDeGrado(grado.data.slug);
+const taller = await getCollection('taller');
+const porId = new Map(taller.map((t) => [t.id, t]));
+const tecnicasDeLaEtapa = etapa ? etapa.tecnicas.map((t) => porId.get(t)!).filter(Boolean) : [];
 
 const kits = (await getCollection('productos'))
   .filter((p) => p.data.grade.toUpperCase() === grado.data.slug.toUpperCase())
@@ -77,6 +83,25 @@ const ficha = [
     <div class="prose-ed mt-12 max-w-[42rem]">
       <Content />
     </div>
+
+    {etapa && tecnicasDeLaEtapa.length > 0 && (
+      <aside class="rule-heavy mt-12 grid gap-x-16 gap-y-6 pt-6 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="code text-accent">Qué se aprende con este grado</p>
+          <p class="mt-2 text-sm text-ink-2 text-pretty">
+            Corresponde a la etapa <a href={`/rutas/#${etapa.slug}`} class="link-under">{etapa.numero} · {etapa.titulo}</a> de las rutas.
+          </p>
+        </div>
+        <ul class="lg:col-span-8 lg:grid lg:grid-cols-2 lg:gap-x-10">
+          {tecnicasDeLaEtapa.map((t) => (
+            <li class="rule-hair py-3">
+              <a href={`/taller/${t.id}/`} class="link-title font-medium">{t.data.titulo}</a>
+              <p class="mt-1 text-sm text-ink-2 text-pretty">{t.data.resumen}</p>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
   </article>
 
   <!-- Kits de este grado -->

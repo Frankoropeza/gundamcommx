@@ -7,7 +7,6 @@ import Foto from '@/components/Foto.astro';
 import { getCollection } from 'astro:content';
 
 const grados = (await getCollection('categorias')).sort((a, b) => a.data.orden - b.data.orden);
-const soloGrados = grados.filter((g) => g.data.esGrado);
 
 const NIVEL = {
   principiante: 'Principiante',
