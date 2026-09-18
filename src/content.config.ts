@@ -35,6 +35,8 @@ const blog = defineCollection({
     author: z.string().default(SITE.name),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** Slug de una imagen de /src/data/imagenes.json */
+    portada: z.string().optional(),
   }),
 });
 

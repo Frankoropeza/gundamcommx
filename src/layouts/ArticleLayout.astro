@@ -1,14 +1,16 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
 
 interface Props {
   title: string;
   description: string;
   author: string;
   tags?: string[];
+  portada?: string;
 }
 
-const { title, description, author, tags = [] } = Astro.props;
+const { title, description, author, tags = [], portada } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} type="article" author={author}>
@@ -35,6 +37,16 @@ const { title, description, author, tags = [] } = Astro.props;
         </dl>
       </aside>
     </header>
+
+    {portada && (
+      <Foto
+        slug={portada}
+        prioridad
+        recorte="ancho"
+        sizes="100vw"
+        clase="mt-12"
+      />
+    )}
 
     <div class="prose-ed mt-12 max-w-[42rem]">
       <slot />

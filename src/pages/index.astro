@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Masthead from '@/components/Masthead.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
 import KitCover from '@/components/KitCover.astro';
+import Foto from '@/components/Foto.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
 import { SITE } from '@config/site';
 import { getCollection } from 'astro:content';
@@ -21,6 +22,49 @@ const ORDEN_GRADOS = ['eg', 'hg', 'rg', 'mg', 'pg', 'sd', 'accesorios'];
 const grados = categorias.sort(
   (a, b) => ORDEN_GRADOS.indexOf(a.data.slug) - ORDEN_GRADOS.indexOf(b.data.slug),
 );
+
+/**
+ * Piezas de la anatomía de un kit. Cada texto describe lo que se ve en su
+ * foto; nada aquí afirma nada que la imagen no muestre.
+ */
+const ANATOMIA = [
+  {
+    slug: 'runners-sprues-de-gunpla-piezas-de-plastico',
+    categoria: 'Runner',
+    titulo: 'Las piezas vienen en marcos',
+    texto: 'El runner es el marco de plástico que sostiene las piezas moldeadas. Un kit trae varios, numerados por letra, y el manual te manda a cada uno por su letra y número de pieza.',
+  },
+  {
+    slug: 'marca-de-nub-en-una-pieza-de-gunpla',
+    categoria: 'Nub',
+    titulo: 'La marca que deja el corte',
+    texto: 'Al separar la pieza queda un resto del punto de unión: el nub. Cortar a ras de golpe blanquea el plástico; por eso se corta dos veces, lejos primero y al ras después.',
+  },
+  {
+    slug: 'armazon-interno-inner-frame-de-un-gunpla',
+    categoria: 'Armazón',
+    titulo: 'El esqueleto interno',
+    texto: 'Los grados Real Grade y Master Grade traen un armazón interno completo bajo el blindaje. Es lo que sostiene la articulación y la razón de que tengan muchas más piezas.',
+  },
+  {
+    slug: 'runner-multicolor-de-un-kit-de-gunpla',
+    categoria: 'Moldeado',
+    titulo: 'El color viene en el molde',
+    texto: 'Bandai moldea cada runner en el color que le toca, e incluso varios colores en un mismo marco. Por eso un kit se ve terminado sin pintar nada.',
+  },
+  {
+    slug: 'hoja-de-calcas-decals-de-un-kit-gunpla',
+    categoria: 'Calcas',
+    titulo: 'Los detalles que no son plástico',
+    texto: 'Las marcas, números y señalizaciones llegan en una hoja de calcas. Según el kit son de agua, de secado o adhesivas, y cada tipo se aplica distinto.',
+  },
+  {
+    slug: 'contenido-de-la-caja-de-un-kit-gunpla',
+    categoria: 'Caja',
+    titulo: 'Qué hay dentro',
+    texto: 'Abierta la caja: los runners en bolsas selladas, la hoja de calcas y el manual. Nada de pegamento ni pintura, porque el sistema no los necesita.',
+  },
+];
 
 // Reparto en las tres columnas del bloque de apertura.
 const colCentro = productos.slice(0, 3);
@@ -43,7 +87,13 @@ const colDerecha = productos.slice(3, 6);
             resumen={lead.data.description}
             jerarquia="lead"
           >
-            <KitCover slot="portada" grade="HG" ratio="ancho" code="guia-01" etiqueta={lead.data.title} />
+            <Foto
+              slot="portada"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              prioridad
+              recorte="ancho"
+              slug="mesa-de-trabajo-modelismo-gunpla-herramientas"
+            />
           </ArticleUnit>
         )}
       </div>
@@ -74,6 +124,17 @@ const colDerecha = productos.slice(3, 6);
       {grados.map((g) => (
         <ArticleUnit categoria={g.data.slug.toUpperCase()} titulo={g.data.name} resumen={g.data.description}>
           <KitCover slot="portada" grade={g.data.slug} ratio="ancho" code={g.data.slug} etiqueta={g.data.name} />
+        </ArticleUnit>
+      ))}
+    </div>
+  </SectionBlock>
+
+  <!-- Anatomía de un kit -->
+  <SectionBlock titulo="Anatomía de un kit">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {ANATOMIA.map((a) => (
+        <ArticleUnit categoria={a.categoria} titulo={a.titulo} resumen={a.texto}>
+          <Foto slot="portada" recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" slug={a.slug} />
         </ArticleUnit>
       ))}
     </div>
