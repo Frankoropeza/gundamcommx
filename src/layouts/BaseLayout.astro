@@ -13,9 +13,10 @@ interface Props {
   type?: PageType;
   pubDate?: Date;
   author?: string;
+  noindex?: boolean;
 }
 
-const { title, description, image, type, pubDate, author } = Astro.props;
+const { title, description, image, type, pubDate, author, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,6 +29,7 @@ const { title, description, image, type, pubDate, author } = Astro.props;
       type={type}
       pubDate={pubDate}
       author={author}
+      noindex={noindex}
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

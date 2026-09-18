@@ -10,6 +10,8 @@ interface Props {
   canonical?: string;
   pubDate?: Date;
   author?: string;
+  /** Excluye la página de los índices y omite canonical y JSON-LD. */
+  noindex?: boolean;
 }
 
 const {
@@ -20,11 +22,15 @@ const {
   canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
   pubDate,
   author,
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = buildTitle(title);
 const ogImage = absoluteUrl(image);
-const schemas = jsonLdFor(type, { title: fullTitle, description, canonical, pubDate, author });
+// El JSON-LD lleva el título limpio, sin el sufijo de marca del <title>.
+const schemas = noindex
+  ? []
+  : jsonLdFor(type, { title, description, canonical, pubDate, author });
 ---
 
 <!-- Primary Meta Tags -->
@@ -32,7 +38,11 @@ const schemas = jsonLdFor(type, { title: fullTitle, description, canonical, pubD
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <link rel="canonical" href={canonical} />
+)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
