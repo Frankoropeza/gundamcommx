@@ -5,6 +5,8 @@ grade: "HG"
 series: "Iron-Blooded Orphans"
 scale: "1/144"
 resumen: "Silueta angulosa y armamento cuerpo a cuerpo. Un High Grade moderno, con despiece más fino que los clásicos."
+seoTitle: "Gundam Barbatos HG 1/144"
+seoDescription: "El mobile suit de Mikazuki en Iron-Blooded Orphans, en High Grade 1/144. Silueta angulosa, armamento cuerpo a cuerpo y despiece moderno."
 tags:
   - "gundam"
   - "hg"

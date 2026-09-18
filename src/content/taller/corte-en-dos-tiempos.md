@@ -2,6 +2,7 @@
 titulo: "Corte en dos tiempos"
 tipo: "tecnica"
 resumen: "Cortar lejos del punto de unión y volver a cortar al ras. Es la diferencia entre una pieza limpia y una marca blanca."
+seoDescription: "Cómo cortar una pieza de Gunpla del runner sin dejar marca blanca: el corte en dos tiempos, paso a paso y por qué funciona."
 orden: 1
 momento: "al cortar"
 requiere:

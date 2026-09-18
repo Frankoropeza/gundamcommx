@@ -2,6 +2,8 @@
 titulo: "Top coat"
 tipo: "tecnica"
 resumen: "La capa final que sella calcas, unifica el acabado y quita el brillo de juguete del plástico recién armado."
+seoTitle: "Top coat en Gunpla: mate o brillante"
+seoDescription: "Qué hace el top coat en un Gunpla: sella calcas, unifica el acabado y quita el brillo plástico. Cuál elegir y cómo aplicarlo."
 orden: 5
 momento: "al terminar"
 requiere:

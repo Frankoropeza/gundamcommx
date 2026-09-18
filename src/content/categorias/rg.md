@@ -2,6 +2,8 @@
 name: "Real Grade (RG)"
 slug: "rg"
 resumen: "Detalle de Master Grade en escala 1/144: armazón interno, más piezas y calcas finas. No es un primer kit."
+seoTitle: "Real Grade: detalle de MG en escala 1/144"
+seoDescription: "Qué es el Real Grade: armazón interno y despiece fino en escala 1/144. Un excelente segundo kit y un mal primero, y aquí está por qué."
 orden: 3
 esGrado: true
 escala: "1/144"

@@ -2,6 +2,8 @@
 titulo: "La calca se plegó"
 tipo: "problema"
 resumen: "La película se arruga sobre sí misma al salir del papel o al posicionarla."
+seoTitle: "La calca se plegó: cómo recuperarla"
+seoDescription: "Qué hacer cuando una calca de Gunpla se arruga al salir del papel o al posicionarla, y cómo evitarlo con agua y asentador."
 orden: 22
 sintoma: "Pliegue o burbuja que no se deja estirar."
 causa: "Poca agua bajo la calca, manipulación con los dedos, o superficie con relieve que la película no puede copiar."

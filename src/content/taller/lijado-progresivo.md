@@ -2,6 +2,7 @@
 titulo: "Lijado progresivo"
 tipo: "tecnica"
 resumen: "Subir de grano en grano hasta que el resto del nub desaparece sin dejar una zona mate en medio del brillo."
+seoDescription: "Cómo lijar el resto del nub en un Gunpla subiendo de grano: la secuencia 400, 600 y 1000 y cuándo usar lima o esponja."
 orden: 2
 momento: "al limpiar"
 requiere:

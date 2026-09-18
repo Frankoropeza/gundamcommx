@@ -2,6 +2,8 @@
 name: "Super Deformed (SD)"
 slug: "sd"
 resumen: "Proporciones chibi y sin escala fija. Armado rápido y el precio de entrada más bajo."
+seoTitle: "Super Deformed: kits chibi de armado rápido"
+seoDescription: "Qué es el Super Deformed: proporciones chibi, sin escala fija y el precio de entrada más bajo. Armado rápido y articulación limitada."
 orden: 6
 esGrado: true
 escala: "sin escala fija"

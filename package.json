@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "postbuild": "python3 scripts/check-enlaces.py && python3 scripts/auditar-dist.py"
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.0",

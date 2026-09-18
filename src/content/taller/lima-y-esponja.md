@@ -2,6 +2,8 @@
 titulo: "Lima y esponja de lijado"
 tipo: "herramienta"
 resumen: "Lo que quita el resto del nub después del corte. La lima manda en cantos rectos; la esponja, en superficies curvas."
+seoTitle: "Lima y esponja de lijado para Gunpla"
+seoDescription: "Con qué se quita el resto del nub: lima rígida para cantos rectos, esponja para superficies curvas, y qué granos hacen falta."
 orden: 11
 imprescindible: false
 alternativa: "Lija de papel al agua en grano fino, pegada a un trozo de plástico rígido."

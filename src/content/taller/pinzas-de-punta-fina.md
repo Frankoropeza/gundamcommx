@@ -2,6 +2,8 @@
 titulo: "Pinzas de punta fina"
 tipo: "herramienta"
 resumen: "Para lo que los dedos no alcanzan: calcas, piezas diminutas y encajes en huecos profundos."
+seoTitle: "Pinzas de punta fina para Gunpla"
+seoDescription: "Cuándo hacen falta pinzas para armar un Gunpla y por qué deben ser de punta recta y sin dientes para no marcar el plástico."
 orden: 13
 imprescindible: false
 alternativa: "Un palillo humedecido sirve para posicionar calcas de agua."

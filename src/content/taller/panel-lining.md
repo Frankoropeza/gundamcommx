@@ -2,6 +2,8 @@
 titulo: "Panel lining"
 tipo: "tecnica"
 resumen: "Marcar las ranuras del molde para que las superficies dejen de leerse como un bloque de plástico liso."
+seoTitle: "Panel lining en Gunpla: marcador o esmalte"
+seoDescription: "Cómo marcar las ranuras de un Gunpla para que las superficies dejen de leerse planas. Marcador contra esmalte diluido, y los límites de cada uno."
 orden: 3
 momento: "al detallar"
 requiere:

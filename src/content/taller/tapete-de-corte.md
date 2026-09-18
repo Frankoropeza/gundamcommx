@@ -2,6 +2,8 @@
 titulo: "Tapete de corte"
 tipo: "herramienta"
 resumen: "Superficie de trabajo autorregenerable. Protege la mesa, no desafila la cuchilla y evita que las piezas rueden."
+seoTitle: "Tapete de corte para modelismo"
+seoDescription: "Por qué conviene un tapete autorregenerable para armar Gunpla: protege la mesa, conserva el filo y evita que las piezas rueden."
 orden: 15
 imprescindible: false
 alternativa: "Una tabla de madera fina, aunque desafila más rápido y no recupera el corte."

@@ -2,6 +2,8 @@
 titulo: "Se rompió una pieza"
 tipo: "problema"
 resumen: "Un pin, una aleta o un brazo que cede durante el armado o al desmontar."
+seoTitle: "Se rompió una pieza del Gunpla"
+seoDescription: "Qué hacer cuando se parte un pin o una aleta de un Gunpla: pegamento de modelismo o cianoacrilato, y cuál sirve en cada caso."
 orden: 21
 sintoma: "Pieza partida, normalmente por su punto más delgado."
 causa: "Forzar un encaje apretado, desmontar sin herramienta o fatiga por montar y desmontar la misma unión varias veces."

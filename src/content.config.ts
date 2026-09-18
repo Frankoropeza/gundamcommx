@@ -13,6 +13,8 @@ const productos = defineCollection({
     scale: z.string(),
     /** Una línea: qué distingue a este kit dentro de su grado. */
     resumen: z.string(),
+    seoTitle: z.string().max(44).optional(),
+    seoDescription: z.string().min(70).max(160),
     /**
      * Datos técnicos. Quedan sin definir mientras no haya fuente: la ficha
      * imprime "sin dato" antes que una cifra inventada.
@@ -40,6 +42,9 @@ const categorias = defineCollection({
     orden: z.number().int(),
     /** false para Accesorios, que no es un grado. */
     esGrado: z.boolean().default(true),
+    /** Title propio. Sin él, todas las fichas de grado comparten plantilla. Máx. 44 (el sufijo de marca suma 16). */
+    seoTitle: z.string().max(44),
+    seoDescription: z.string().min(70).max(160),
     escala: z.string(),
     /** Año en que Bandai abrió la línea. */
     desde: z.number().int().optional(),
@@ -70,6 +75,9 @@ const taller = defineCollection({
     tipo: z.enum(['tecnica', 'herramienta', 'problema']),
     resumen: z.string(),
     orden: z.number().int(),
+    /** Title propio cuando el título de la ficha es demasiado corto o choca con otro. Máx. 44. */
+    seoTitle: z.string().max(44).optional(),
+    seoDescription: z.string().min(70).max(160),
     /** Técnicas: en qué momento del armado entra. */
     momento: z.enum(['al cortar', 'al limpiar', 'al detallar', 'al terminar']).optional(),
     /** Técnicas: qué hace falta para ejecutarla. */

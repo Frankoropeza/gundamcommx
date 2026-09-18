@@ -2,6 +2,8 @@
 titulo: "El top coat quedó lechoso"
 tipo: "problema"
 resumen: "Un velo blanquecino sobre toda la pieza después de aplicar el barniz."
+seoTitle: "Top coat lechoso: por qué pasa"
+seoDescription: "El velo blanquecino que deja el barniz en un Gunpla se llama blushing y es humedad atrapada. Cuándo se recupera y cuándo no."
 orden: 23
 sintoma: "Superficie empañada, como si tuviera polvo fino incrustado."
 causa: "Humedad ambiental alta: al evaporarse el disolvente, el aire se enfría y condensa agua dentro de la capa."

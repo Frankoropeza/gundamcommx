@@ -2,6 +2,8 @@
 name: "High Grade (HG)"
 slug: "hg"
 resumen: "El grado de referencia: la escala con más catálogo, armado de una tarde y la compra recurrente del hobby."
+seoTitle: "High Grade: la escala 1/144 con más catálogo"
+seoDescription: "Qué es el High Grade: escala 1/144, armado de una tarde y la línea con más títulos del catálogo. El grado de referencia del Gunpla."
 orden: 2
 esGrado: true
 escala: "1/144"

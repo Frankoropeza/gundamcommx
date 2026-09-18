@@ -2,6 +2,8 @@
 titulo: "Marcador de panel lining"
 tipo: "herramienta"
 resumen: "La vía rápida al panel lining. Menos fino que el esmalte, pero sin diluyentes ni riesgo para el plástico."
+seoTitle: "Marcador de panel lining: qué esperar"
+seoDescription: "La vía rápida al panel lining de un Gunpla, sin diluyentes ni riesgo para el plástico. Qué resuelve el marcador y dónde se queda corto."
 orden: 14
 imprescindible: false
 alternativa: "Esmalte diluido aplicado con pincel, que da mejor acabado y más trabajo."

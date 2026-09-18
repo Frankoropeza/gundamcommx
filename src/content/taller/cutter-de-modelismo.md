@@ -2,6 +2,8 @@
 titulo: "Cutter de modelismo"
 tipo: "herramienta"
 resumen: "Cuchilla fina para raspar el resto del nub, recortar calcas y limpiar rebaba de molde."
+seoTitle: "Cutter de modelismo para Gunpla"
+seoDescription: "Para qué sirve el cutter en un Gunpla: raspar el nub, recortar calcas y quitar rebaba de molde sin generar polvo."
 orden: 12
 imprescindible: false
 alternativa: "El propio nipper para el remate, aunque con menos precisión."

@@ -2,6 +2,8 @@
 titulo: "El nub quedó blanco"
 tipo: "problema"
 resumen: "Una marca clara en el punto de corte, sobre todo en piezas de color saturado."
+seoTitle: "El nub quedó blanco: causa y arreglo"
+seoDescription: "Por qué aparece la marca blanca al cortar una pieza de Gunpla, cuándo se puede lijar, cuándo ya no y cómo se previene."
 orden: 20
 sintoma: "Mancha blanquecina alrededor del punto donde la pieza estaba unida al runner."
 causa: "Corte al ras de un solo golpe: la hoja comprime el plástico contra la pieza y lo tensiona hasta decolorarlo."

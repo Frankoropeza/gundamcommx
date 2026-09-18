@@ -5,6 +5,8 @@ grade: "MG"
 series: "Gundam SEED"
 scale: "1/100"
 resumen: "El mobile suit de Kira Yamato en 1/100, con alas desplegables y un Master Grade de armado cómodo."
+seoTitle: "Freedom Gundam MG 1/100"
+seoDescription: "El mobile suit de Kira Yamato en Master Grade 1/100. Alas desplegables, armazón interno y de los MG que suelen recomendarse como primero."
 tags:
   - "gundam"
   - "mg"

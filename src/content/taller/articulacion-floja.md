@@ -2,6 +2,8 @@
 titulo: "La articulación quedó floja"
 tipo: "problema"
 resumen: "El modelo no sostiene la pose: un brazo cae, una pierna cede bajo su propio peso."
+seoTitle: "Articulación floja en un Gunpla"
+seoDescription: "Por qué una junta de Gunpla deja de sostener la pose y cómo se recupera la fricción sin dañar el polycap."
 orden: 25
 sintoma: "Junta que se mueve sin resistencia y no mantiene la posición."
 causa: "Desgaste del polycap o de la junta de plástico por montar, desmontar y reposicionar repetidamente."

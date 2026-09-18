@@ -42,8 +42,8 @@ const faltantes = ficha.filter((f) => f.valor === SIN_DATO).length;
 ---
 
 <BaseLayout
-  title={`${kit.data.title} — ${kit.data.grade} ${kit.data.scale}`}
-  description={kit.data.resumen}
+  title={kit.data.seoTitle ?? `${kit.data.title} ${kit.data.grade} ${kit.data.scale}`}
+  description={kit.data.seoDescription}
 >
   <article class="grid-page pt-10 md:pt-16">
     <!-- Hero -->

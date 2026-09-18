@@ -5,6 +5,8 @@ grade: "HG"
 series: "Mobile Suit Gundam"
 scale: "1/144"
 resumen: "El prototipo de la Federación con el que arranca toda la franquicia. El punto de partida por defecto del hobby."
+seoTitle: "RX-78-2 Gundam HG 1/144"
+seoDescription: "El prototipo de la Federación con el que arranca la franquicia, en High Grade 1/144. Qué esperar de su armado y por qué es el punto de partida."
 tags:
   - "gundam"
   - "hg"

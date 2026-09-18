@@ -2,6 +2,8 @@
 titulo: "La pieza no encaja"
 tipo: "problema"
 resumen: "Dos partes que deberían cerrar y dejan una línea abierta, o un pin que no entra."
+seoTitle: "La pieza de Gunpla no encaja"
+seoDescription: "Rebaba de molde, resto de nub o pin sobredimensionado: las tres causas de que dos piezas de un Gunpla no cierren, y su arreglo."
 orden: 24
 sintoma: "Holgura visible entre dos mitades, o resistencia al presionar un encaje."
 causa: "Rebaba de molde en el borde, resto de nub sin limpiar, o pin ligeramente sobredimensionado."

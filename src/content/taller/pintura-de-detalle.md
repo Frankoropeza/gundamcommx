@@ -2,6 +2,7 @@
 titulo: "Pintura de detalle a pincel"
 tipo: "tecnica"
 resumen: "El primer paso hacia la pintura sin aerógrafo: sólo las partes pequeñas que el moldeado no resuelve."
+seoDescription: "Cómo pintar los detalles de un Gunpla a pincel sin aerógrafo: cámaras, rejillas y pistones con acrílico en capas finas."
 orden: 6
 momento: "al detallar"
 requiere:

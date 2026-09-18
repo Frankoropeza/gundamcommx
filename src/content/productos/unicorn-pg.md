@@ -5,6 +5,8 @@ grade: "PG"
 series: "Gundam Unicorn"
 scale: "1/60"
 resumen: "Transformación completa entre modo Unicorn y Destroy en escala 1/60. Un proyecto de varios días."
+seoTitle: "RX-0 Unicorn Gundam PG 1/60"
+seoDescription: "Transformación completa entre modo Unicorn y Destroy en Perfect Grade 1/60. El kit más exigente del catálogo, medido en días de trabajo."
 tags:
   - "gundam"
   - "pg"

@@ -5,6 +5,8 @@ grade: "RG"
 series: "Gundam Wing: Endless Waltz"
 scale: "1/144"
 resumen: "El rediseño de Endless Waltz con alas emplumadas, en el grado que mete detalle de 1/100 en escala 1/144."
+seoTitle: "Wing Gundam Zero EW RG 1/144"
+seoDescription: "El rediseño de Endless Waltz con alas emplumadas, en Real Grade 1/144. Mucha pieza pequeña en poco espacio: no es un kit para empezar."
 tags:
   - "gundam"
   - "rg"

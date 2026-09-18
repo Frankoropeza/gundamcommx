@@ -2,6 +2,7 @@
 titulo: "Aplicación de calcas"
 tipo: "tecnica"
 resumen: "Las marcas y señalizaciones que el molde no puede dar. Hay tres tipos y cada uno se aplica distinto."
+seoDescription: "Los tres tipos de calca de un Gunpla —agua, secado y adhesiva— y cómo se aplica cada una sin que se pliegue ni levante."
 orden: 4
 momento: "al detallar"
 requiere:

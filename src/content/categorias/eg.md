@@ -2,6 +2,8 @@
 name: "Entry Grade (EG)"
 slug: "eg"
 resumen: "El grado de entrada. Sin herramienta, sin pintura y sin calcas: las piezas salen del runner con el color puesto."
+seoTitle: "Entry Grade: el primer kit sin herramienta"
+seoDescription: "Qué es el Entry Grade de Bandai: escala 1/144, piezas separables a mano y sin pintura. El grado con el que conviene descubrir el hobby."
 orden: 1
 esGrado: true
 escala: "1/144"

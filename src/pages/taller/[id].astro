@@ -53,7 +53,7 @@ const schema = d.tipo === 'tecnica'
   : null;
 ---
 
-<BaseLayout title={d.titulo} description={d.resumen}>
+<BaseLayout title={d.seoTitle ?? d.titulo} description={d.seoDescription}>
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />}
 
   <article class="grid-page pt-10 md:pt-16">

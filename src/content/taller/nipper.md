@@ -2,6 +2,8 @@
 titulo: "Nipper"
 tipo: "herramienta"
 resumen: "La única herramienta sin la que no se puede empezar. Separa la pieza del runner y decide cuánto trabajo queda después."
+seoTitle: "Nipper para Gunpla: cuál elegir"
+seoDescription: "La única herramienta imprescindible para armar un Gunpla. Nipper de una hoja contra doble filo, y por qué un filo gastado arruina la pieza."
 orden: 10
 imprescindible: true
 alternativa: "Ninguna razonable. Retorcer la pieza con la mano rompe el plástico y deja cráteres."
