@@ -5,7 +5,14 @@ interface Props {
   enlace?: string;
 }
 const { titulo, href, enlace = 'Ver todos' } = Astro.props;
-const id = titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// Normaliza acentos: "Anatomía de un kit" -> "anatomia-de-un-kit".
+// Sin esto la í se borra y el ancla del pie apunta a un id inexistente.
+const id = titulo
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
 ---
 
 <section class="grid-page mt-20 md:mt-28" aria-labelledby={id}>

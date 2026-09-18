@@ -1,8 +1,14 @@
 ---
 name: "Super Deformed (SD)"
 slug: "sd"
-description: "Versiones chibi y estilizadas. Fáciles de armar, perfectas para regalo o para iniciar en el hobby."
-image: "/images/categorias/sd.webp"
+resumen: "Proporciones chibi y sin escala fija. Armado rápido y el precio de entrada más bajo."
+orden: 6
+esGrado: true
+escala: "sin escala fija"
+desde: 1988
+nivel: "principiante"
 ---
 
-Versiones chibi y estilizadas. Fáciles de armar, perfectas para regalo o para iniciar en el hobby.
+Super Deformed deforma las proporciones del mobile suit a una figura de cabeza grande y cuerpo corto. Al no responder a una escala, los kits no comparten tamaño con ninguna otra línea.
+
+Se arman rápido y son el punto de entrada más barato del catálogo. La articulación es limitada por la propia forma del diseño.

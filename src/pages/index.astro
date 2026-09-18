@@ -18,10 +18,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 );
 const lead = posts[0];
 
-const ORDEN_GRADOS = ['eg', 'hg', 'rg', 'mg', 'pg', 'sd', 'accesorios'];
-const grados = categorias.sort(
-  (a, b) => ORDEN_GRADOS.indexOf(a.data.slug) - ORDEN_GRADOS.indexOf(b.data.slug),
-);
+const grados = categorias.sort((a, b) => a.data.orden - b.data.orden);
 
 /**
  * Piezas de la anatomía de un kit. Cada texto describe lo que se ve en su
@@ -119,10 +116,16 @@ const colDerecha = productos.slice(3, 6);
   </section>
 
   <!-- Grados -->
-  <SectionBlock titulo="Los grados" href="/#grados">
+  <SectionBlock titulo="Los grados" href="/grados/">
     <div id="grados" class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {grados.map((g) => (
-        <ArticleUnit categoria={g.data.slug.toUpperCase()} titulo={g.data.name} resumen={g.data.description}>
+        <ArticleUnit
+          href={`/grados/${g.data.slug}/`}
+          categoria={g.data.slug.toUpperCase()}
+          dato={g.data.escala}
+          titulo={g.data.name}
+          resumen={g.data.resumen}
+        >
           <KitCover slot="portada" grade={g.data.slug} ratio="ancho" code={g.data.slug} etiqueta={g.data.name} />
         </ArticleUnit>
       ))}

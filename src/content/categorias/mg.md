@@ -1,8 +1,14 @@
 ---
 name: "Master Grade (MG)"
 slug: "mg"
-description: "Kits escala 1/100 con inner frame detallado. El estándar de calidad para constructores intermedios y avanzados."
-image: "/images/categorias/mg.webp"
+resumen: "Escala 1/100 con armazón interno completo. El grado donde el hobby se vuelve serio."
+orden: 4
+esGrado: true
+escala: "1/100"
+desde: 1995
+nivel: "intermedio"
 ---
 
-Kits escala 1/100 con inner frame detallado. El estándar de calidad para constructores intermedios y avanzados.
+Master Grade trabaja en escala 1/100 sobre un armazón interno completo, con mecanismos internos y paneles que se abren. El armado se mide en sesiones, no en horas.
+
+Es el grado donde tiene sentido empezar a practicar panel lining, top coat y pintura de detalle, porque la superficie y el tamaño de pieza lo permiten.

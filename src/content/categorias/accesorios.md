@@ -1,8 +1,13 @@
 ---
 name: "Accesorios"
 slug: "accesorios"
-description: "Herramientas, pinturas, bases, marcadores y todo lo que necesitas para llevar tus kits al siguiente nivel."
-image: "/images/categorias/accesorios.webp"
+resumen: "No es un grado: es todo lo que se usa alrededor del kit — herramienta, pintura, bases y marcadores."
+orden: 7
+esGrado: false
+escala: "no aplica"
+nivel: "variable"
 ---
 
-Herramientas, pinturas, bases, marcadores y todo lo que necesitas para llevar tus kits al siguiente nivel.
+Bajo accesorios entra lo que no es un kit pero decide cómo queda: el nipper con el que cortas, las limas y esponjas con las que quitas el nub, los marcadores de panel lining, el top coat y las bases de exhibición.
+
+Es la categoría que más cambia el resultado con menos dinero. Un kit sencillo bien cortado se ve mejor que uno complejo mal separado del runner.
