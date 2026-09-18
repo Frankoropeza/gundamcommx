@@ -10,7 +10,7 @@ const id = titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 <section class="grid-page mt-20 md:mt-28" aria-labelledby={id}>
   <div class="rule-heavy flex items-baseline justify-between gap-6 pt-4">
-    <h2 id={id} class="headline text-2xl md:text-3xl">{titulo}</h2>
+    <h2 id={id} class="headline-caps text-2xl md:text-3xl">{titulo}</h2>
     {href && <a href={href} class="nav-link shrink-0 link-under">{enlace}</a>}
   </div>
   <div class="mt-10">

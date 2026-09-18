@@ -7,9 +7,6 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-
-const fechaLarga = (d: Date) =>
-  d.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <BaseLayout
@@ -17,7 +14,7 @@ const fechaLarga = (d: Date) =>
   description="Guías del hobby: cómo elegir un kit, qué herramienta hace falta y cómo se arma."
 >
   <section class="grid-page pt-10 md:pt-16">
-    <h1 class="headline text-4xl md:text-6xl">Guías</h1>
+    <h1 class="headline-caps text-4xl md:text-6xl">Guías</h1>
     <p class="lead-body mt-5">
       Cómo elegir un kit, qué herramienta hace falta y cómo se arma.
     </p>
@@ -31,7 +28,6 @@ const fechaLarga = (d: Date) =>
             <ArticleUnit
               href={`/blog/${post.id}/`}
               categoria="Guía"
-              fecha={fechaLarga(post.data.pubDate)}
               titulo={post.data.title}
               resumen={i === 0 ? post.data.description : undefined}
             >

@@ -2,7 +2,7 @@
 title: "Guía completa para comprar Gunpla en México"
 description: "Todo lo que necesitas saber antes de comprar tu primer kit Gunpla en México: grados, escalas, precios y consejos para elegir el modelo perfecto."
 pubDate: 2025-03-01
-author: "Gundam Com MX"
+author: "GUNDAM.COM.MX"
 tags: ["guia", "principiante", "gunpla", "mexico"]
 draft: false
 ---
@@ -32,13 +32,13 @@ Versiones chibi con proporciones estilizadas. Muy fáciles de armar y perfectas 
 
 ## Consejos para comprar en México
 
-1. **Compra kits originales Bandai.** Las imitaciones tienen plástico de mala calidad, mal ajuste de piezas y pueden ser frustrantes. En Gundam Com MX todos nuestros kits son 100% originales con sello Bandai.
+1. **Compra kits originales Bandai.** Las imitaciones tienen plástico de mala calidad, mal ajuste de piezas y pueden ser frustrantes. Revisa el sello de Bandai en la caja antes de pagar.
 
 2. **Revisa la disponibilidad.** Muchos kits populares se agotan rápido. Si ves algo que te gusta y está en stock, no lo dejes para después.
 
 3. **Herramientas básicas.** Solo necesitas un cortador de plástico (nipper) para empezar. Conforme avances, puedes agregar limas, marcadores panel line y top coat.
 
-4. **Envíos seguros.** Asegúrate de que la tienda use empaque adecuado. En Gundam Com MX protegemos cada caja con doble empaque para que llegue perfecta a tu puerta.
+4. **Envíos seguros.** Asegúrate de que la tienda use empaque adecuado: la caja del kit se maltrata con facilidad, y para un coleccionista eso cuenta tanto como el contenido.
 
 5. **Precios en pesos mexicanos.** Evita sorpresas de importación comprando directamente en tiendas nacionales que ya incluyen impuestos en el precio.
 

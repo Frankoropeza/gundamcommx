@@ -22,9 +22,6 @@ const grados = categorias.sort(
   (a, b) => ORDEN_GRADOS.indexOf(a.data.slug) - ORDEN_GRADOS.indexOf(b.data.slug),
 );
 
-const fechaLarga = (d: Date) =>
-  d.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
-
 // Reparto en las tres columnas del bloque de apertura.
 const colCentro = productos.slice(0, 3);
 const colDerecha = productos.slice(3, 6);
@@ -42,7 +39,6 @@ const colDerecha = productos.slice(3, 6);
           <ArticleUnit
             href={`/blog/${lead.id}/`}
             categoria="Guía"
-            fecha={fechaLarga(lead.data.pubDate)}
             titulo={lead.data.title}
             resumen={lead.data.description}
             jerarquia="lead"
@@ -55,7 +51,7 @@ const colDerecha = productos.slice(3, 6);
       <!-- Columna central -->
       <div class="flex flex-col gap-12 lg:col-span-3">
         {colCentro.map((p) => (
-          <ArticleUnit categoria={p.data.grade} fecha={p.data.scale} titulo={p.data.title}>
+          <ArticleUnit categoria={p.data.grade} dato={p.data.scale} titulo={p.data.title}>
             <KitCover slot="portada" grade={p.data.grade} ratio="alto" code={p.id} etiqueta={p.data.title} />
           </ArticleUnit>
         ))}
@@ -64,7 +60,7 @@ const colDerecha = productos.slice(3, 6);
       <!-- Columna derecha -->
       <div class="flex flex-col gap-12 lg:col-span-3">
         {colDerecha.map((p) => (
-          <ArticleUnit categoria={p.data.grade} fecha={p.data.scale} titulo={p.data.title}>
+          <ArticleUnit categoria={p.data.grade} dato={p.data.scale} titulo={p.data.title}>
             <KitCover slot="portada" grade={p.data.grade} ratio="cuadro" code={p.id} etiqueta={p.data.title} />
           </ArticleUnit>
         ))}
@@ -90,7 +86,6 @@ const colDerecha = productos.slice(3, 6);
         <ArticleUnit
           href={`/blog/${post.id}/`}
           categoria="Guía"
-          fecha={fechaLarga(post.data.pubDate)}
           titulo={post.data.title}
         />
       ))}

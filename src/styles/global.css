@@ -35,9 +35,16 @@
   /* Titular editorial */
   .headline {
     @apply font-display text-ink;
-    font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 40, 'wght' 500;
-    letter-spacing: -0.012em;
+    font-variation-settings: 'wght' 800;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  /* Titular de sección y masthead: caja alta, peso máximo */
+  .headline-caps {
+    @apply headline uppercase;
+    font-variation-settings: 'wght' 900;
+    letter-spacing: -0.015em;
   }
 
   /* Línea de metadatos: categoría + fecha */

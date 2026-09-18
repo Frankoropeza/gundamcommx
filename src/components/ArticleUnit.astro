@@ -1,13 +1,14 @@
 ---
 /**
  * Unidad de artículo del sistema editorial:
- * portada a sangre → categoría + fecha → titular → regla gruesa de cierre.
+ * portada a sangre → categoría + dato → titular → regla gruesa de cierre.
  * Sin bordes, sin sombras, sin radios. El resumen sólo aparece en el lead.
  */
 interface Props {
   href?: string;
   categoria: string;
-  fecha?: string;
+  /** Metadato secundario: escala, grado, tiempo. Nunca una fecha. */
+  dato?: string;
   titulo: string;
   resumen?: string;
   /** 'lead' agranda el titular y muestra el resumen. */
@@ -19,7 +20,7 @@ interface Props {
 const {
   href,
   categoria,
-  fecha,
+  dato,
   titulo,
   resumen,
   jerarquia = 'normal',
@@ -46,7 +47,7 @@ const tamanos = {
 
   <p class="meta">
     <span class="meta-cat">{categoria}</span>
-    {fecha && <><span class="px-2 text-ink-3">·</span><time>{fecha}</time></>}
+    {dato && <><span class="px-2 text-ink-3">·</span><span>{dato}</span></>}
   </p>
 
   <h3 class:list={['headline mt-2', tamanos[jerarquia]]}>

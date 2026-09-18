@@ -8,7 +8,6 @@ interface Props {
   image?: string;
   type?: PageType;
   canonical?: string;
-  pubDate?: Date;
   author?: string;
   /** Excluye la página de los índices y omite canonical y JSON-LD. */
   noindex?: boolean;
@@ -20,7 +19,6 @@ const {
   image = SITE.defaultImage,
   type = 'website',
   canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
-  pubDate,
   author,
   noindex = false,
 } = Astro.props;
@@ -30,7 +28,7 @@ const ogImage = absoluteUrl(image);
 // El JSON-LD lleva el título limpio, sin el sufijo de marca del <title>.
 const schemas = noindex
   ? []
-  : jsonLdFor(type, { title, description, canonical, pubDate, author });
+  : jsonLdFor(type, { title, description, canonical, author });
 ---
 
 <!-- Primary Meta Tags -->

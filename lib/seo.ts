@@ -36,7 +36,6 @@ interface ArticleSchema {
   '@type': string;
   headline: string;
   description: string;
-  datePublished?: string;
   author: { '@type': string; name: string };
   publisher: { '@type': string; name: string };
   mainEntityOfPage: string;
@@ -70,7 +69,6 @@ export function articleSchema(opts: {
   title: string;
   description: string;
   canonical: string;
-  pubDate?: Date;
   author?: string;
 }): ArticleSchema {
   return {
@@ -78,7 +76,6 @@ export function articleSchema(opts: {
     '@type': 'Article',
     headline: opts.title,
     description: opts.description,
-    datePublished: opts.pubDate?.toISOString(),
     author: { '@type': 'Organization', name: opts.author ?? SITE.name },
     publisher: { '@type': 'Organization', name: SITE.name },
     mainEntityOfPage: opts.canonical,
@@ -92,7 +89,7 @@ export function articleSchema(opts: {
  */
 export function jsonLdFor(
   pageType: PageType,
-  opts: { title: string; description: string; canonical: string; pubDate?: Date; author?: string },
+  opts: { title: string; description: string; canonical: string; author?: string },
 ): Array<OrganizationSchema | WebSiteSchema | ArticleSchema> {
   if (pageType === 'article') {
     return [organizationSchema(), articleSchema(opts)];
