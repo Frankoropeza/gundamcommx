@@ -42,6 +42,8 @@ Versiones chibi con proporciones estilizadas. Muy fáciles de armar y perfectas 
 
 5. **Precios en pesos mexicanos.** Evita sorpresas de importación comprando directamente en tiendas nacionales que ya incluyen impuestos en el precio.
 
-## ¿Listo para empezar?
+## Por dónde empezar
 
-Explora nuestro catálogo y encuentra el kit perfecto para ti. Ofrecemos envíos a todo México, pago seguro y garantía de originalidad en cada producto. Tu próximo Gunpla te espera.
+Si es tu primer kit, un High Grade 1/144 de una serie que ya conozcas es la decisión con menos margen de error: se arma en una tarde, no pide herramienta más allá de un nipper y cuesta lo que estás dispuesto a perder si el hobby no te engancha.
+
+Deja el Real Grade para el segundo y el Master Grade para cuando el armado limpio ya te salga sin pensarlo.

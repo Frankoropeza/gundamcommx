@@ -15,7 +15,12 @@ export default {
         'ink-2': v('ink-2'),
         'ink-3': v('ink-3'),
         hair: v('hair'),
+        brand: v('brand'),
+        accent: v('accent'),
         signal: v('signal'),
+        'signal-ink': v('signal-ink'),
+        verify: v('verify'),
+        alert: v('alert'),
       },
       fontFamily: {
         display: ['Saira', 'Inter', 'system-ui', 'sans-serif'],

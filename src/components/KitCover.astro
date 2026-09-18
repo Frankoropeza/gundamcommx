@@ -13,18 +13,23 @@ interface Props {
 
 const { grade = 'HG', code, ratio = 'alto', etiqueta } = Astro.props;
 
-const COLORES: Record<string, string> = {
-  EG: '#E8E3D9',
-  HG: '#F4C543',
-  RG: '#7FD4D0',
-  MG: '#C9A9E0',
-  PG: '#F08A3C',
-  SD: '#EFB8C8',
-  ACCESORIOS: '#BFC3C7',
+/**
+ * Paleta institucional Gundam. La escala sube en peso visual con el grado:
+ * hueso → amarillo señal → azul RX-78-2 → rojo Bandai → tinta.
+ * El color codifica la progresión de complejidad, no es decorativo.
+ */
+const GRADOS: Record<string, { fondo: string; tinta: string }> = {
+  EG: { fondo: '#F1EFEA', tinta: '#151515' },
+  HG: { fondo: '#FCB814', tinta: '#151515' },
+  RG: { fondo: '#0B3C8C', tinta: '#FFFFFF' },
+  MG: { fondo: '#E31623', tinta: '#FFFFFF' },
+  PG: { fondo: '#151515', tinta: '#FFFFFF' },
+  SD: { fondo: '#B9BDC2', tinta: '#151515' },
+  ACCESORIOS: { fondo: '#5A6068', tinta: '#FFFFFF' },
 };
 
 const clave = grade.toUpperCase();
-const fondo = COLORES[clave] ?? '#E8E3D9';
+const { fondo, tinta } = GRADOS[clave] ?? GRADOS.EG;
 
 const CAJA: Record<string, [number, number]> = {
   alto: [800, 1000],
@@ -46,12 +51,12 @@ const horizontales = Array.from({ length: Math.floor(h / paso) - 1 }, (_, i) => 
 >
   <rect width={w} height={h} fill={fondo} />
 
-  <g stroke="#111111" stroke-opacity="0.09" stroke-width="1">
+  <g stroke={tinta} stroke-opacity="0.12" stroke-width="1">
     {verticales.map((x) => <line x1={x} y1="0" x2={x} y2={h} />)}
     {horizontales.map((y) => <line x1="0" y1={y} x2={w} y2={y} />)}
   </g>
 
-  <g stroke="#111111" stroke-opacity="0.5" stroke-width="2" fill="none">
+  <g stroke={tinta} stroke-opacity="0.55" stroke-width="2" fill="none">
     <line x1="40" y1="40" x2="96" y2="40" />
     <line x1="40" y1="40" x2="40" y2="96" />
     <line x1={w - 40} y1={h - 40} x2={w - 96} y2={h - 40} />
@@ -61,7 +66,7 @@ const horizontales = Array.from({ length: Math.floor(h / paso) - 1 }, (_, i) => 
   <text
     x="40"
     y={h - 48}
-    fill="#111111"
+    fill={tinta}
     font-family="Saira, Inter, sans-serif"
     font-size={Math.round(h * 0.2)}
     font-weight="900"
@@ -72,8 +77,8 @@ const horizontales = Array.from({ length: Math.floor(h / paso) - 1 }, (_, i) => 
     <text
       x={w - 40}
       y="72"
-      fill="#111111"
-      fill-opacity="0.7"
+      fill={tinta}
+      fill-opacity="0.75"
       text-anchor="end"
       font-family="'IBM Plex Mono', monospace"
       font-size="26"
