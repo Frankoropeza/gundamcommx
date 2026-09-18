@@ -1,58 +1,45 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog'))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const fechaLarga = (d: Date) =>
+  d.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <BaseLayout
-  title="Blog — Guías y noticias Gunpla"
-  description="Artículos, guías de compra y noticias sobre Gunpla en México."
+  title="Guías"
+  description="Guías del hobby: cómo elegir un kit, qué herramienta hace falta y cómo se arma."
 >
-  <section class="max-w-4xl mx-auto px-4 py-16">
-    <div class="mb-10">
-      <h1 class="text-3xl md:text-4xl font-extrabold text-secondary">Blog</h1>
-      <p class="text-gray-500 mt-2">Guías, noticias y consejos para el mundo Gunpla</p>
-    </div>
+  <section class="grid-page pt-10 md:pt-16">
+    <h1 class="headline text-4xl md:text-6xl">Guías</h1>
+    <p class="lead-body mt-5">
+      Cómo elegir un kit, qué herramienta hace falta y cómo se arma.
+    </p>
 
-    {posts.length === 0 ? (
-      <p class="text-gray-400 text-center py-12">Próximamente publicaremos contenido. ¡Vuelve pronto!</p>
-    ) : (
-      <div class="space-y-6">
-        {posts.map((post) => (
-          <a
-            href={`/blog/${post.id}`}
-            class="block group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
-          >
-            <div class="flex items-center gap-3 text-sm text-gray-400 mb-2">
-              <time datetime={post.data.pubDate.toISOString()}>
-                {post.data.pubDate.toLocaleDateString('es-MX', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-              <span>·</span>
-              <span>{post.data.author}</span>
-            </div>
-            <h2 class="text-xl font-bold text-secondary group-hover:text-primary transition-colors mb-2">
-              {post.data.title}
-            </h2>
-            <p class="text-gray-500 text-sm">{post.data.description}</p>
-            {post.data.tags.length > 0 && (
-              <div class="flex flex-wrap gap-2 mt-3">
-                {post.data.tags.map((tag) => (
-                  <span class="text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-medium">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </a>
-        ))}
-      </div>
-    )}
+    <div class="rule-heavy mt-10 pt-12">
+      {posts.length === 0 ? (
+        <p class="text-ink-2">Todavía no hay guías publicadas.</p>
+      ) : (
+        <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post, i) => (
+            <ArticleUnit
+              href={`/blog/${post.id}/`}
+              categoria="Guía"
+              fecha={fechaLarga(post.data.pubDate)}
+              titulo={post.data.title}
+              resumen={i === 0 ? post.data.description : undefined}
+            >
+              <KitCover slot="portada" grade="HG" ratio="ancho" code={post.id} etiqueta={post.data.title} />
+            </ArticleUnit>
+          ))}
+        </div>
+      )}
+    </div>
   </section>
 </BaseLayout>

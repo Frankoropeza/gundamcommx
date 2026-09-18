@@ -1,94 +1,99 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import HeroSection from '@/components/HeroSection.astro';
-import ProductCard from '@/components/ProductCard.astro';
+import Masthead from '@/components/Masthead.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
 import { SITE } from '@config/site';
 import { getCollection } from 'astro:content';
 
-const allProducts = await getCollection('productos');
-const featuredProducts = allProducts.filter((p) => p.data.featured).slice(0, 6);
+const productos = (await getCollection('productos')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+const categorias = await getCollection('categorias');
 
-const allCategories = await getCollection('categorias');
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const lead = posts[0];
 
-const gradeColors: Record<string, string> = {
-  HG: 'bg-blue-500',
-  MG: 'bg-purple-600',
-  RG: 'bg-red-500',
-  PG: 'bg-yellow-500',
-  SD: 'bg-pink-500',
-  ACCESORIOS: 'bg-gray-600',
-};
+const ORDEN_GRADOS = ['eg', 'hg', 'rg', 'mg', 'pg', 'sd', 'accesorios'];
+const grados = categorias.sort(
+  (a, b) => ORDEN_GRADOS.indexOf(a.data.slug) - ORDEN_GRADOS.indexOf(b.data.slug),
+);
+
+const fechaLarga = (d: Date) =>
+  d.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+
+// Reparto en las tres columnas del bloque de apertura.
+const colCentro = productos.slice(0, 3);
+const colDerecha = productos.slice(3, 6);
 ---
 
-<BaseLayout title="Gunpla en México — grados, escalas y guías" description={SITE.description}>
-  <HeroSection />
+<BaseLayout title={SITE.tagline} description={SITE.description}>
+  <Masthead />
 
-  <!-- Kits destacados -->
-  <section id="productos" class="max-w-7xl mx-auto px-4 py-16">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-secondary">
-        Kits destacados
-      </h2>
-      <p class="text-gray-500 mt-2">Una selección de modelos de referencia por grado</p>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-      {featuredProducts.map((product) => (
-        <ProductCard
-          title={product.data.title}
-          grade={product.data.grade}
-          scale={product.data.scale}
-          series={product.data.series}
-          image={product.data.image}
-        />
-      ))}
-    </div>
-  </section>
-
-  <!-- Categorías -->
-  <section id="categorias" class="bg-white py-16">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="text-center mb-10">
-        <h2 class="text-2xl md:text-3xl font-extrabold text-secondary">
-          Las líneas de Gunpla
-        </h2>
-        <p class="text-gray-500 mt-2">Cada grado tiene su escala, su detalle y su nivel de dificultad</p>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {allCategories.map((cat) => (
-          <div
-            class="group relative bg-gray-50 rounded-2xl p-6 text-center border border-gray-100"
+  <!-- Apertura: rejilla asimétrica de tres columnas -->
+  <section class="grid-page" aria-label="Portada">
+    <div class="rule-heavy grid gap-x-10 gap-y-12 pt-6 lg:grid-cols-12">
+      <!-- Lead -->
+      <div class="lg:col-span-6">
+        {lead && (
+          <ArticleUnit
+            href={`/blog/${lead.id}/`}
+            categoria="Guía"
+            fecha={fechaLarga(lead.data.pubDate)}
+            titulo={lead.data.title}
+            resumen={lead.data.description}
+            jerarquia="lead"
           >
-            <div class={`w-12 h-12 ${gradeColors[cat.data.slug.toUpperCase()] ?? 'bg-primary'} rounded-xl flex items-center justify-center mx-auto mb-3`}>
-              <span class="text-white font-extrabold text-sm">
-                {cat.data.slug.toUpperCase()}
-              </span>
-            </div>
-            <h3 class="font-bold text-secondary text-sm mb-1">{cat.data.name}</h3>
-            <p class="text-xs text-gray-400 leading-snug">{cat.data.description}</p>
-          </div>
+            <KitCover slot="portada" grade="HG" ratio="ancho" code="guia-01" etiqueta={lead.data.title} />
+          </ArticleUnit>
+        )}
+      </div>
+
+      <!-- Columna central -->
+      <div class="flex flex-col gap-12 lg:col-span-3">
+        {colCentro.map((p) => (
+          <ArticleUnit categoria={p.data.grade} fecha={p.data.scale} titulo={p.data.title}>
+            <KitCover slot="portada" grade={p.data.grade} ratio="alto" code={p.id} etiqueta={p.data.title} />
+          </ArticleUnit>
+        ))}
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="flex flex-col gap-12 lg:col-span-3">
+        {colDerecha.map((p) => (
+          <ArticleUnit categoria={p.data.grade} fecha={p.data.scale} titulo={p.data.title}>
+            <KitCover slot="portada" grade={p.data.grade} ratio="cuadro" code={p.id} etiqueta={p.data.title} />
+          </ArticleUnit>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- CTA a la guía -->
-  <section class="bg-primary py-16">
-    <div class="max-w-3xl mx-auto px-4 text-center">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-4">
-        ¿Nuevo en el hobby?
-      </h2>
-      <p class="text-white/80 mb-8">
-        Lee nuestra guía completa para elegir tu primer kit Gunpla y empieza a construir hoy.
-      </p>
-      <a
-        href="/blog/guia-compra"
-        class="inline-flex items-center gap-2 bg-white text-primary font-bold px-8 py-3.5 rounded-xl hover:bg-gray-100 transition-colors text-sm"
-      >
-        Leer la guía
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-        </svg>
-      </a>
+  <!-- Grados -->
+  <SectionBlock titulo="Los grados" href="/#grados">
+    <div id="grados" class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {grados.map((g) => (
+        <ArticleUnit categoria={g.data.slug.toUpperCase()} titulo={g.data.name} resumen={g.data.description}>
+          <KitCover slot="portada" grade={g.data.slug} ratio="ancho" code={g.data.slug} etiqueta={g.data.name} />
+        </ArticleUnit>
+      ))}
     </div>
-  </section>
+  </SectionBlock>
+
+  <!-- Guías -->
+  <SectionBlock titulo="Guías" href="/blog/">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <ArticleUnit
+          href={`/blog/${post.id}/`}
+          categoria="Guía"
+          fecha={fechaLarga(post.data.pubDate)}
+          titulo={post.data.title}
+        />
+      ))}
+    </div>
+  </SectionBlock>
 </BaseLayout>

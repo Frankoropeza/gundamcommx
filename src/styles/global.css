@@ -1,3 +1,71 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 255 255 255;
+    --ink: 17 17 17;
+    --ink-2: 102 102 102;
+    --ink-3: 150 150 150;
+    --hair: 225 225 225;
+    --signal: 232 163 23;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-synthesis-weight: none;
+  }
+
+  /* Sin animaciones: transiciones de color solamente, nada de movimiento. */
+  *, *::before, *::after { animation: none !important; }
+
+  ::selection { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+
+  input, select, textarea, button { font: inherit; font-size: 16px; }
+}
+
+@layer components {
+  /* Caja de página: márgenes generosos, sin contenedor centrado estrecho */
+  .grid-page { @apply w-full px-5 sm:px-8 lg:px-10 xl:px-14; }
+
+  /* Titular editorial */
+  .headline {
+    @apply font-display text-ink;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 40, 'wght' 500;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  /* Línea de metadatos: categoría + fecha */
+  .meta { @apply font-sans text-sm text-ink-2; }
+  .meta-cat { @apply text-ink; }
+
+  /* Código de kit, cotas, especificaciones */
+  .code { @apply font-mono text-2xs uppercase tracking-[0.12em] text-ink-2; }
+
+  /* Reglas: la gruesa cierra una pieza, la fina separa dentro de un bloque */
+  .rule-heavy { @apply border-t-[3px] border-ink; }
+  .rule-hair { @apply border-t border-hair; }
+
+  /* Enlaces */
+  .nav-link { @apply font-sans text-sm text-ink transition-colors hover:text-ink-2; }
+  .link-title { @apply block transition-colors hover:text-ink-2; }
+  .link-under { @apply underline decoration-ink-3 underline-offset-[3px] transition-colors hover:decoration-ink; }
+
+  /* Cuerpo del lead */
+  .lead-body { @apply max-w-prose font-sans text-base text-ink-2; }
+
+  /* Prosa del artículo */
+  .prose-ed { @apply font-sans text-lg text-ink; }
+  .prose-ed > * + * { @apply mt-5; }
+  .prose-ed h2 { @apply headline mt-12 text-3xl; }
+  .prose-ed h3 { @apply mt-9 font-sans text-xl font-semibold; }
+  .prose-ed a { @apply link-under; }
+  .prose-ed ul { @apply list-disc space-y-2 pl-6; }
+  .prose-ed ol { @apply list-decimal space-y-2 pl-6; }
+  .prose-ed strong { @apply font-semibold; }
+}

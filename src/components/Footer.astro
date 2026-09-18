@@ -1,40 +1,58 @@
 ---
-import { SITE } from '@config/site';
+import { SITE, AVISO_INDEPENDENCIA } from '@config/site';
 
 const year = new Date().getFullYear();
+
+const columnas = [
+  {
+    titulo: 'Taller',
+    enlaces: [
+      { texto: 'Técnicas', href: '/taller/' },
+      { texto: 'Herramientas', href: '/taller/' },
+      { texto: 'Problemas', href: '/taller/' },
+    ],
+  },
+  {
+    titulo: 'Catálogo',
+    enlaces: [
+      { texto: 'Por grado', href: '/#grados' },
+      { texto: 'Kits', href: '/#kits' },
+    ],
+  },
+  {
+    titulo: 'El proyecto',
+    enlaces: [
+      { texto: 'Blog', href: '/blog/' },
+      { texto: SITE.email, href: `mailto:${SITE.email}` },
+    ],
+  },
+];
 ---
 
-<footer class="bg-secondary text-gray-300">
-  <div class="max-w-7xl mx-auto px-4 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <!-- Brand -->
-      <div>
-        <div class="flex items-center gap-2 mb-4">
-          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-            <span class="text-white font-extrabold">G</span>
-          </div>
-          <span class="font-bold text-white">
-            Gundam<span class="text-primary">Com</span>MX
-          </span>
-        </div>
-        <p class="text-sm text-gray-400 leading-relaxed max-w-md">
-          {SITE.description}
-        </p>
+<footer class="mt-24 border-t-[3px] border-ink md:mt-32">
+  <div class="grid-page py-14">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="headline text-2xl">GUNDAM<span class="text-ink-3">.COM.MX</span></p>
+        <p class="lead-body mt-4">{SITE.description}</p>
       </div>
 
-      <!-- Links -->
-      <div class="md:justify-self-end">
-        <h2 class="font-semibold text-white mb-3 text-sm uppercase tracking-wider">Navegación</h2>
-        <ul class="space-y-2 text-sm">
-          <li><a href="/" class="hover:text-primary transition-colors">Inicio</a></li>
-          <li><a href="/#categorias" class="hover:text-primary transition-colors">Grados</a></li>
-          <li><a href="/blog" class="hover:text-primary transition-colors">Blog</a></li>
-        </ul>
-      </div>
+      {columnas.map((c) => (
+        <nav class="md:col-span-2" aria-label={c.titulo}>
+          <h2 class="code">{c.titulo}</h2>
+          <ul class="mt-4 space-y-2">
+            {c.enlaces.map((e) => (
+              <li><a href={e.href} class="nav-link">{e.texto}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
     </div>
 
-    <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-500">
-      <p>&copy; {year} {SITE.name}. Todos los derechos reservados.</p>
-    </div>
+    <p class="rule-hair mt-12 pt-6 text-xs leading-relaxed text-ink-3 text-pretty">
+      {AVISO_INDEPENDENCIA}
+    </p>
+
+    <p class="mt-6 text-xs text-ink-3">© {year} {SITE.name}.</p>
   </div>
 </footer>
