@@ -1,10 +1,10 @@
 ---
 title: "RX-78-2 Gundam"
+codigo: "RX-78-2"
 grade: "HG"
 series: "Mobile Suit Gundam"
 scale: "1/144"
-description: "El icónico RX-78-2 Gundam en escala 1/144. Kit de grado High Grade con gran detalle y articulación. Ideal para principiantes y coleccionistas."
-image: "/images/productos/rx-78-2-hg.webp"
+resumen: "El prototipo de la Federación con el que arranca toda la franquicia. El punto de partida por defecto del hobby."
 tags:
   - "gundam"
   - "hg"
@@ -13,4 +13,6 @@ tags:
 featured: true
 ---
 
-El icónico RX-78-2 Gundam en escala 1/144. Kit de grado High Grade con gran detalle y articulación. Ideal para principiantes y coleccionistas.
+El RX-78-2 es el mobile suit protagonista de *Mobile Suit Gundam*, la serie de 1979 con la que empieza todo. Es el prototipo de la Federación Terrestre que pilota Amuro Ray, y la silueta blanca, azul y roja que define la franquicia entera.
+
+Como primer kit funciona bien: el diseño es sencillo, el despiece de High Grade lo resuelve sin pintura y el resultado es reconocible al instante. También es el que más versiones tiene en el catálogo, así que conviene revisar de qué línea es la caja antes de comprar.

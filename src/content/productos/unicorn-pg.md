@@ -1,17 +1,17 @@
 ---
 title: "RX-0 Unicorn Gundam"
+codigo: "RX-0"
 grade: "PG"
 series: "Gundam Unicorn"
 scale: "1/60"
-description: "El Unicorn Gundam en Perfect Grade 1/60 con sistema LED incluido. Transformación NT-D completa. La joya de cualquier colección."
-image: "/images/productos/unicorn-pg.webp"
+resumen: "Transformación completa entre modo Unicorn y Destroy en escala 1/60. Un proyecto de varios días."
 tags:
   - "gundam"
   - "pg"
   - "unicorn"
-  - "premium"
-  - "led"
-featured: true
+featured: false
 ---
 
-El Unicorn Gundam en Perfect Grade 1/60 con sistema LED incluido. Transformación NT-D completa. La joya de cualquier colección.
+El Unicorn tiene un mecanismo que ninguna otra silueta de la franquicia comparte: el blindaje se abre y el modelo cambia del modo Unicorn, cerrado y blanco, al modo Destroy, con el psycoframe expuesto.
+
+En Perfect Grade ese mecanismo se reproduce entero, con la iluminación interna como opción. Es el kit más exigente de este catálogo: se mide en días de trabajo, no en horas, y no tiene sentido como primer proyecto.

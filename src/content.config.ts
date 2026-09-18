@@ -6,10 +6,22 @@ const productos = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/productos' }),
   schema: z.object({
     title: z.string(),
-    grade: z.enum(['HG', 'MG', 'RG', 'PG', 'SD', 'Accesorios']),
+    /** Designación del mobile suit, tal como aparece en la caja. */
+    codigo: z.string().optional(),
+    grade: z.enum(['EG', 'HG', 'MG', 'RG', 'PG', 'SD', 'Accesorios']),
     series: z.string(),
     scale: z.string(),
-    description: z.string(),
+    /** Una línea: qué distingue a este kit dentro de su grado. */
+    resumen: z.string(),
+    /**
+     * Datos técnicos. Quedan sin definir mientras no haya fuente: la ficha
+     * imprime "sin dato" antes que una cifra inventada.
+     */
+    piezas: z.number().int().optional(),
+    alturaCm: z.number().optional(),
+    runners: z.number().int().optional(),
+    /** URL de la fuente de los datos técnicos. */
+    fuente: z.string().url().optional(),
     image: z.string().optional(),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),

@@ -1,16 +1,17 @@
 ---
 title: "Wing Gundam Zero EW"
+codigo: "XXXG-00W0"
 grade: "RG"
 series: "Gundam Wing: Endless Waltz"
 scale: "1/144"
-description: "El Wing Zero versión Endless Waltz en Real Grade. Detalle impresionante con inner frame completo y alas articuladas con efecto de plumas."
-image: "/images/productos/wing-zero-rg.webp"
+resumen: "El rediseño de Endless Waltz con alas emplumadas, en el grado que mete detalle de 1/100 en escala 1/144."
 tags:
   - "gundam"
   - "rg"
   - "wing"
-  - "popular"
 featured: true
 ---
 
-El Wing Zero versión Endless Waltz en Real Grade. Detalle impresionante con inner frame completo y alas articuladas con efecto de plumas.
+El Wing Gundam Zero de *Endless Waltz* es el rediseño con alas emplumadas del mobile suit de Heero Yuy, una de las siluetas más reconocibles de la franquicia y muy distinta de la versión de la serie original.
+
+En Real Grade, esas alas y el armazón interno concentran mucha pieza pequeña en poco espacio. Es un kit exigente para su tamaño: no conviene como primero, pero es de los que mejor muestran de qué es capaz el grado.

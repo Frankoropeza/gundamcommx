@@ -1,16 +1,17 @@
 ---
 title: "ASW-G-08 Gundam Barbatos"
+codigo: "ASW-G-08"
 grade: "HG"
 series: "Iron-Blooded Orphans"
 scale: "1/144"
-description: "El Gundam Barbatos de Iron-Blooded Orphans en HG 1/144. Kit con gran rango de movimiento y diseño mecánico agresivo. Incluye maza y espada."
-image: "/images/productos/barbatos-hg.webp"
+resumen: "Silueta angulosa y armamento cuerpo a cuerpo. Un High Grade moderno, con despiece más fino que los clásicos."
 tags:
   - "gundam"
   - "hg"
-  - "ibo"
-  - "principiante"
+  - "iron-blooded-orphans"
 featured: true
 ---
 
-El Gundam Barbatos de Iron-Blooded Orphans en HG 1/144. Kit con gran rango de movimiento y diseño mecánico agresivo. Incluye maza y espada.
+El Barbatos es el mobile suit de Mikazuki Augus en *Iron-Blooded Orphans*. Pertenece a los Gundam Frame, una generación anterior al tiempo de la serie, y se caracteriza por pelear cuerpo a cuerpo: maza, lanza y espada antes que armas de fuego.
+
+Su diseño va cambiando de forma a lo largo de la serie, así que el nombre por sí solo no basta: hay varias cajas distintas del mismo mobile suit en configuraciones diferentes. Como High Grade reciente, el despiece es más fino que el de los kits clásicos.

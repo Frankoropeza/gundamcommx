@@ -1,0 +1,119 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import KitCover from '@/components/KitCover.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const kits = await getCollection('productos');
+  return kits.map((kit) => ({ params: { id: kit.id }, props: { kit } }));
+}
+
+interface Props {
+  kit: CollectionEntry<'productos'>;
+}
+
+const { kit } = Astro.props;
+const { Content } = await render(kit);
+
+const grados = await getCollection('categorias');
+const grado = grados.find((g) => g.data.slug.toUpperCase() === kit.data.grade.toUpperCase());
+
+const hermanos = (await getCollection('productos'))
+  .filter((k) => k.id !== kit.id && k.data.grade === kit.data.grade)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const SIN_DATO = 'sin dato';
+
+const ficha = [
+  { etiqueta: 'Grado', valor: kit.data.grade, href: grado ? `/grados/${grado.data.slug}/` : undefined },
+  { etiqueta: 'Escala', valor: kit.data.scale },
+  { etiqueta: 'Designación', valor: kit.data.codigo ?? SIN_DATO },
+  { etiqueta: 'Serie', valor: kit.data.series },
+  { etiqueta: 'Piezas', valor: kit.data.piezas ? String(kit.data.piezas) : SIN_DATO },
+  { etiqueta: 'Altura armado', valor: kit.data.alturaCm ? `${kit.data.alturaCm} cm` : SIN_DATO },
+  { etiqueta: 'Runners', valor: kit.data.runners ? String(kit.data.runners) : SIN_DATO },
+  { etiqueta: 'Nivel', valor: grado ? grado.data.nivel : SIN_DATO },
+];
+
+const faltantes = ficha.filter((f) => f.valor === SIN_DATO).length;
+---
+
+<BaseLayout
+  title={`${kit.data.title} — ${kit.data.grade} ${kit.data.scale}`}
+  description={kit.data.resumen}
+>
+  <article class="grid-page pt-10 md:pt-16">
+    <!-- Hero -->
+    <header class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">
+          <a href="/catalogo/" class="link-under">Catálogo</a>
+          <span class="px-2 text-ink-3">/</span>
+          {kit.data.grade}
+        </p>
+        <h1 class="headline mt-4 text-4xl md:text-5xl">{kit.data.title}</h1>
+        <p class="lead-body mt-6 text-lg">{kit.data.resumen}</p>
+      </div>
+      <div class="lg:col-span-5">
+        <KitCover grade={kit.data.grade} ratio="ancho" code={kit.id} etiqueta={kit.data.title} />
+      </div>
+    </header>
+
+    <!-- Ficha técnica -->
+    <section class="rule-heavy mt-12 pt-6" aria-labelledby="ficha-tecnica">
+      <h2 id="ficha-tecnica" class="code">Ficha técnica</h2>
+      <dl class="mt-6 grid grid-cols-2 gap-x-10 gap-y-6 sm:grid-cols-4">
+        {ficha.map((f) => (
+          <div>
+            <dt class="code">{f.etiqueta}</dt>
+            <dd class:list={['mt-2 font-mono text-lg', f.valor === SIN_DATO && 'text-ink-3']}>
+              {f.href ? <a href={f.href} class="link-under">{f.valor}</a> : f.valor}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {faltantes > 0 && (
+        <p class="mt-6 max-w-prose text-sm text-ink-3 text-pretty">
+          {faltantes} de los {ficha.length} campos están sin dato. Se llenan cuando haya una fuente
+          que los sostenga —la página de producto de Bandai o el propio manual del kit—, no antes.
+          {kit.data.fuente && (
+            <> Fuente de los datos publicados: <a href={kit.data.fuente} class="link-under" rel="noopener" target="_blank">ver</a>.</>
+          )}
+        </p>
+      )}
+    </section>
+
+    <!-- Cuerpo -->
+    <div class="prose-ed mt-12 max-w-[42rem]">
+      <Content />
+    </div>
+
+    {grado && (
+      <p class="mt-10 max-w-prose text-sm text-ink-2">
+        Este kit es un <a href={`/grados/${grado.data.slug}/`} class="link-under">{grado.data.name}</a>:
+        {' '}{grado.data.resumen.charAt(0).toLowerCase() + grado.data.resumen.slice(1)}
+      </p>
+    )}
+  </article>
+
+  {hermanos.length > 0 && (
+    <SectionBlock titulo={`Otros kits ${kit.data.grade}`} href="/catalogo/" enlace="Ver el catálogo">
+      <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {hermanos.map((h) => (
+          <ArticleUnit
+            href={`/kit/${h.id}/`}
+            categoria={h.data.series}
+            dato={h.data.scale}
+            titulo={h.data.title}
+          >
+            <KitCover slot="portada" grade={h.data.grade} ratio="ancho" code={h.id} etiqueta={h.data.title} />
+          </ArticleUnit>
+        ))}
+      </div>
+    </SectionBlock>
+  )}
+</BaseLayout>

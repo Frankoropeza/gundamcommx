@@ -98,7 +98,12 @@ const colDerecha = productos.slice(3, 6);
       <!-- Columna central -->
       <div class="flex flex-col gap-12 lg:col-span-3">
         {colCentro.map((p) => (
-          <ArticleUnit categoria={p.data.grade} dato={p.data.scale} titulo={p.data.title}>
+          <ArticleUnit
+            href={`/kit/${p.id}/`}
+            categoria={p.data.grade}
+            dato={p.data.scale}
+            titulo={p.data.title}
+          >
             <KitCover slot="portada" grade={p.data.grade} ratio="alto" code={p.id} etiqueta={p.data.title} />
           </ArticleUnit>
         ))}
@@ -107,7 +112,12 @@ const colDerecha = productos.slice(3, 6);
       <!-- Columna derecha -->
       <div class="flex flex-col gap-12 lg:col-span-3">
         {colDerecha.map((p) => (
-          <ArticleUnit categoria={p.data.grade} dato={p.data.scale} titulo={p.data.title}>
+          <ArticleUnit
+            href={`/kit/${p.id}/`}
+            categoria={p.data.grade}
+            dato={p.data.scale}
+            titulo={p.data.title}
+          >
             <KitCover slot="portada" grade={p.data.grade} ratio="cuadro" code={p.id} etiqueta={p.data.title} />
           </ArticleUnit>
         ))}
