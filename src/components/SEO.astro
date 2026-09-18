@@ -1,6 +1,7 @@
 ---
 import { SITE } from '@config/site';
 import { buildTitle, absoluteUrl, jsonLdFor, type PageType } from '@lib/seo';
+import ogDisponibles from '../data/og.json';
 
 interface Props {
   title: string;
@@ -13,10 +14,20 @@ interface Props {
   noindex?: boolean;
 }
 
+/**
+ * Vista previa social: una imagen propia por página, generada con
+ * scripts/gen-og.mjs. Nunca un SVG — ninguna red social los previsualiza.
+ */
+const ruta = Astro.url.pathname;
+const slugOg = ruta === '/' ? 'home' : ruta.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+const ogPorDefecto = (ogDisponibles as string[]).includes(slugOg)
+  ? `/og/${slugOg}.jpg`
+  : SITE.defaultImage;
+
 const {
   title,
   description,
-  image = SITE.defaultImage,
+  image = ogPorDefecto,
   type = 'website',
   canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
   author,

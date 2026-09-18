@@ -14,7 +14,7 @@ export const SITE = {
   locale: 'es_MX',
   country: 'México',
   email: 'contacto@gundam.com.mx',
-  defaultImage: '/favicon.svg',
+  defaultImage: '/og/home.jpg',
 } as const;
 
 /** Aviso de independencia. Obligatorio en todas las páginas. */

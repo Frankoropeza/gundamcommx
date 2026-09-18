@@ -73,6 +73,15 @@ for url, html in paginas.items():
         if f'property="{prop}"' not in html:
             avi(url, f'falta {prop}')
 
+    # --- vista previa social ---
+    og = uno(html, r'property="og:image" content="(.*?)"')
+    if og:
+        if og.endswith('.svg'):
+            err(url, 'og:image es un SVG: ninguna red social lo previsualiza')
+        ruta_og = urlparse(og).path.lstrip('/')
+        if ruta_og and not os.path.isfile(os.path.join(D, ruta_og)):
+            err(url, f'og:image apunta a un archivo inexistente: {og}')
+
     # --- lang ---
     if not re.search(r'<html[^>]+lang="es', html):
         err(url, 'sin lang="es..." en <html>')
