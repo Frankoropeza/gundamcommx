@@ -1,22 +1,30 @@
 ---
+import { SITE } from '@config/site';
+import { buildTitle, absoluteUrl, jsonLdFor, type PageType } from '@lib/seo';
+
 interface Props {
   title: string;
   description: string;
   image?: string;
-  type?: 'website' | 'article' | 'product';
+  type?: PageType;
   canonical?: string;
+  pubDate?: Date;
+  author?: string;
 }
 
 const {
   title,
   description,
-  image = '/favicon.svg',
+  image = SITE.defaultImage,
   type = 'website',
-  canonical = Astro.url.href,
+  canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
+  pubDate,
+  author,
 } = Astro.props;
 
-const siteName = 'Gundam Com MX';
-const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const fullTitle = buildTitle(title);
+const ogImage = absoluteUrl(image);
+const schemas = jsonLdFor(type, { title: fullTitle, description, canonical, pubDate, author });
 ---
 
 <!-- Primary Meta Tags -->
@@ -29,16 +37,21 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 <meta name="generator" content={Astro.generator} />
 
 <!-- Open Graph -->
-<meta property="og:type" content={type} />
+<meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.site)} />
+<meta property="og:image" content={ogImage} />
 <meta property="og:url" content={canonical} />
-<meta property="og:site_name" content={siteName} />
-<meta property="og:locale" content="es_MX" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={new URL(image, Astro.site)} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- JSON-LD -->
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

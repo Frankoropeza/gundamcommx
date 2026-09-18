@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gundamcom.mx/sitemap-index.xml
+Sitemap: https://gundam.com.mx/sitemap-index.xml

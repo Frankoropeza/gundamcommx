@@ -1,11 +1,10 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://gundamcom.mx',
-  integrations: [mdx(), sitemap(), tailwind()],
+  site: process.env.PUBLIC_SITE_URL ?? 'https://gundam.com.mx',
+  integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {
       theme: 'github-dark',

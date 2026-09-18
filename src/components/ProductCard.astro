@@ -3,25 +3,14 @@ interface Props {
   title: string;
   grade: string;
   scale: string;
-  price: number;
-  salePrice?: number;
-  stock: number;
+  series: string;
   image?: string;
-  slug: string;
 }
 
-const { title, grade, scale, price, salePrice, stock, image, slug } = Astro.props;
-
-const displayPrice = salePrice ?? price;
-const hasDiscount = salePrice !== undefined && salePrice < price;
-const isOutOfStock = stock === 0;
-
-function formatPrice(value: number): string {
-  return value.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
-}
+const { title, grade, scale, series, image } = Astro.props;
 ---
 
-<div class="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1">
+<article class="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1">
   <!-- Image -->
   <div class="aspect-square bg-gray-50 relative overflow-hidden">
     {image ? (
@@ -41,11 +30,6 @@ function formatPrice(value: number): string {
         </div>
       </div>
     )}
-    {hasDiscount && (
-      <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
-        -{Math.round(((price - salePrice!) / price) * 100)}%
-      </span>
-    )}
     <span class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-lg">
       {grade}
     </span>
@@ -54,38 +38,9 @@ function formatPrice(value: number): string {
   <!-- Info -->
   <div class="p-4">
     <p class="text-xs text-gray-400 font-medium mb-1">{scale}</p>
-    <h3 class="font-bold text-secondary text-sm leading-snug mb-3 line-clamp-2">
+    <h3 class="font-bold text-secondary text-sm leading-snug mb-2 line-clamp-2">
       {title}
     </h3>
-
-    <div class="flex items-end justify-between">
-      <div>
-        <span class="text-lg font-extrabold text-accent">
-          {formatPrice(displayPrice)}
-        </span>
-        {hasDiscount && (
-          <span class="block text-xs text-gray-400 line-through">
-            {formatPrice(price)}
-          </span>
-        )}
-      </div>
-      {isOutOfStock ? (
-        <span class="text-xs text-red-500 font-medium">Agotado</span>
-      ) : (
-        <span class="text-xs text-accent font-medium">En stock</span>
-      )}
-    </div>
-
-    <button
-      class:list={[
-        'mt-3 w-full py-2.5 rounded-xl text-sm font-bold transition-colors',
-        isOutOfStock
-          ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-          : 'bg-primary text-white hover:bg-primary/90',
-      ]}
-      disabled={isOutOfStock}
-    >
-      {isOutOfStock ? 'Agotado' : 'Agregar al carrito'}
-    </button>
+    <p class="text-xs text-gray-400 line-clamp-1">{series}</p>
   </div>
-</div>
+</article>
