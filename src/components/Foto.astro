@@ -1,0 +1,51 @@
+---
+/**
+ * Fotografía optimizada. Sirve AVIF en tres anchos con respaldo JPEG.
+ * Los archivos se generan fuera del build (public/img) para garantizar AVIF
+ * real y control de los anchos. Sin animación.
+ *
+ * Todas las fotos vienen de Wikimedia Commons con licencia libre; la
+ * atribución es obligatoria y vive en /creditos/.
+ */
+import { imagen } from '@lib/imagenes';
+
+interface Props {
+  slug: string;
+  /** Sobrescribe el alt de la ficha cuando el contexto pide otro. */
+  alt?: string;
+  /** Atributo sizes; por defecto asume ancho completo de columna. */
+  sizes?: string;
+  /** La primera imagen visible no debe ir diferida. */
+  prioridad?: boolean;
+  /** Proporción forzada; si se omite, conserva la del original. */
+  recorte?: 'ancho' | 'cuadro' | 'alto';
+  clase?: string;
+}
+
+const { slug, alt, sizes = '(min-width: 1024px) 50vw, 100vw', prioridad = false, recorte, clase } = Astro.props;
+
+const img = imagen(slug);
+const srcset = img.anchos.map((w) => `/img/${slug}-${w}.avif ${w}w`).join(', ');
+const respaldo = `/img/${slug}-960.jpg`;
+
+const proporciones = {
+  ancho: 'aspect-[16/10]',
+  cuadro: 'aspect-square',
+  alto: 'aspect-[4/5]',
+} as const;
+---
+
+<picture class:list={['block overflow-hidden bg-hair', recorte && proporciones[recorte], clase]}>
+  <source type="image/avif" srcset={srcset} sizes={sizes} />
+  <img
+    src={respaldo}
+    alt={alt ?? img.alt}
+    width={img.ancho}
+    height={img.alto ?? undefined}
+    sizes={sizes}
+    loading={prioridad ? 'eager' : 'lazy'}
+    decoding={prioridad ? 'sync' : 'async'}
+    fetchpriority={prioridad ? 'high' : 'auto'}
+    class:list={['block w-full', recorte ? 'h-full object-cover' : 'h-auto']}
+  />
+</picture>

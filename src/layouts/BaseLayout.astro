@@ -2,48 +2,40 @@
 import SEO from '@/components/SEO.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import { SITE } from '@config/site';
+import type { PageType } from '@lib/seo';
+import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
   image?: string;
-  type?: 'website' | 'article' | 'product';
+  type?: PageType;
+  author?: string;
+  noindex?: boolean;
 }
 
-const { title, description, image, type } = Astro.props;
+const { title, description, image, type, author, noindex } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es-MX">
+<html lang={SITE.lang}>
   <head>
-    <SEO title={title} description={description} image={image} type={type} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      author={author}
+      noindex={noindex}
     />
-    <!-- Schema.org Store -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Store",
-      "name": "Gundam Com MX",
-      "description": "Tienda online de kits Gunpla originales en México. Envíos a todo el país.",
-      "url": "https://gundamcom.mx",
-      "logo": "https://gundamcom.mx/favicon.svg",
-      "currenciesAccepted": "MXN",
-      "paymentAccepted": "Tarjeta de crédito, Tarjeta de débito, Transferencia bancaria",
-      "areaServed": {
-        "@type": "Country",
-        "name": "México"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "MX"
-      }
-    })} />
+    <!-- Tipografías autoalojadas (src/styles/fuentes.css). Se precargan las
+         dos que dibujan el primer pantallazo; el resto entra con el CSS. -->
+    <link rel="preload" href="/fonts/saira-400-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-400-600.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
   </head>
-  <body class="min-h-screen flex flex-col bg-background text-secondary font-sans antialiased">
+  <body class="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
     <Header />
     <main class="flex-1">
       <slot />

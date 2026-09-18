@@ -1,22 +1,45 @@
 ---
+import { SITE } from '@config/site';
+import { buildTitle, absoluteUrl, jsonLdFor, type PageType } from '@lib/seo';
+import ogDisponibles from '../data/og.json';
+
 interface Props {
   title: string;
   description: string;
   image?: string;
-  type?: 'website' | 'article' | 'product';
+  type?: PageType;
   canonical?: string;
+  author?: string;
+  /** Excluye la página de los índices y omite canonical y JSON-LD. */
+  noindex?: boolean;
 }
+
+/**
+ * Vista previa social: una imagen propia por página, generada con
+ * scripts/gen-og.mjs. Nunca un SVG — ninguna red social los previsualiza.
+ */
+const ruta = Astro.url.pathname;
+const slugOg = ruta === '/' ? 'home' : ruta.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+const ogPorDefecto = (ogDisponibles as string[]).includes(slugOg)
+  ? `/og/${slugOg}.jpg`
+  : SITE.defaultImage;
 
 const {
   title,
   description,
-  image = '/favicon.svg',
+  image = ogPorDefecto,
   type = 'website',
-  canonical = Astro.url.href,
+  canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
+  author,
+  noindex = false,
 } = Astro.props;
 
-const siteName = 'Gundam Com MX';
-const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const fullTitle = buildTitle(title);
+const ogImage = absoluteUrl(image);
+// El JSON-LD lleva el título limpio, sin el sufijo de marca del <title>.
+const schemas = noindex
+  ? []
+  : jsonLdFor(type, { title, description, canonical, author });
 ---
 
 <!-- Primary Meta Tags -->
@@ -24,21 +47,30 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <link rel="canonical" href={canonical} />
+)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Open Graph -->
-<meta property="og:type" content={type} />
+<meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.site)} />
+<meta property="og:image" content={ogImage} />
 <meta property="og:url" content={canonical} />
-<meta property="og:site_name" content={siteName} />
-<meta property="og:locale" content="es_MX" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={new URL(image, Astro.site)} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- JSON-LD -->
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

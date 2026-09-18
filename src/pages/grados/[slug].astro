@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import KitCover from '@/components/KitCover.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const grados = await getCollection('categorias');
+  return grados.map((grado) => ({ params: { slug: grado.data.slug }, props: { grado } }));
+}
+
+interface Props {
+  grado: CollectionEntry<'categorias'>;
+}
+
+const { grado } = Astro.props;
+const { Content } = await render(grado);
+
+const NIVEL = {
+  principiante: 'Principiante',
+  intermedio: 'Intermedio',
+  experto: 'Experto',
+  variable: 'Variable',
+} as const;
+
+const todos = (await getCollection('categorias')).sort((a, b) => a.data.orden - b.data.orden);
+const posicion = todos.findIndex((g) => g.data.slug === grado.data.slug);
+const anterior = todos[posicion - 1];
+const siguiente = todos[posicion + 1];
+
+const kits = (await getCollection('productos'))
+  .filter((p) => p.data.grade.toUpperCase() === grado.data.slug.toUpperCase())
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const ficha = [
+  { etiqueta: 'Escala', valor: grado.data.escala },
+  { etiqueta: 'Línea desde', valor: grado.data.desde ? String(grado.data.desde) : 'sin dato' },
+  { etiqueta: 'Nivel', valor: NIVEL[grado.data.nivel] },
+  { etiqueta: 'Siglas', valor: grado.data.slug.toUpperCase() },
+];
+---
+
+<BaseLayout
+  title={grado.data.seoTitle}
+  description={grado.data.seoDescription}
+>
+  <article class="grid-page pt-10 md:pt-16">
+    <!-- Hero -->
+    <header class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">
+          <a href="/grados/" class="link-under">Grados</a>
+          <span class="px-2 text-ink-3">/</span>
+          {grado.data.slug.toUpperCase()}
+        </p>
+        <h1 class="headline-caps mt-4 text-4xl md:text-6xl">{grado.data.name}</h1>
+        <p class="lead-body mt-6 text-lg">{grado.data.resumen}</p>
+      </div>
+      <div class="lg:col-span-5">
+        <KitCover grade={grado.data.slug} ratio="ancho" code={grado.data.slug} etiqueta={grado.data.name} />
+      </div>
+    </header>
+
+    <!-- Ficha técnica -->
+    <dl class="rule-heavy mt-12 grid grid-cols-2 gap-x-10 gap-y-6 pt-6 sm:grid-cols-4">
+      {ficha.map((f) => (
+        <div>
+          <dt class="code">{f.etiqueta}</dt>
+          <dd class="mt-2 font-mono text-lg">{f.valor}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <!-- Cuerpo -->
+    <div class="prose-ed mt-12 max-w-[42rem]">
+      <Content />
+    </div>
+  </article>
+
+  <!-- Kits de este grado -->
+  {kits.length > 0 && (
+    <SectionBlock titulo={`Kits ${grado.data.slug.toUpperCase()} en el catálogo`}>
+      <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {kits.map((k) => (
+          <ArticleUnit categoria={k.data.series} dato={k.data.scale} titulo={k.data.title}>
+            <KitCover slot="portada" grade={k.data.grade} ratio="ancho" code={k.id} etiqueta={k.data.title} />
+          </ArticleUnit>
+        ))}
+      </div>
+    </SectionBlock>
+  )}
+
+  <!-- Navegación entre grados -->
+  <nav class="grid-page mt-20 md:mt-28" aria-label="Otros grados">
+    <div class="rule-heavy grid gap-x-10 gap-y-8 pt-8 sm:grid-cols-2">
+      <div>
+        {anterior && (
+          <a href={`/grados/${anterior.data.slug}/`} class="block group">
+            <p class="code">Grado anterior</p>
+            <p class="headline mt-2 text-xl group-hover:text-accent">{anterior.data.name}</p>
+          </a>
+        )}
+      </div>
+      <div class="sm:text-right">
+        {siguiente && (
+          <a href={`/grados/${siguiente.data.slug}/`} class="block group">
+            <p class="code sm:justify-end">Grado siguiente</p>
+            <p class="headline mt-2 text-xl group-hover:text-accent">{siguiente.data.name}</p>
+          </a>
+        )}
+      </div>
+    </div>
+  </nav>
+</BaseLayout>

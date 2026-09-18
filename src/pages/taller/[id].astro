@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('taller');
+  return entradas.map((entrada) => ({ params: { id: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: CollectionEntry<'taller'>;
+}
+
+const { entrada } = Astro.props;
+const { Content } = await render(entrada);
+const d = entrada.data;
+
+const FAMILIA = {
+  tecnica: { etiqueta: 'Técnica', plural: 'Otras técnicas' },
+  herramienta: { etiqueta: 'Herramienta', plural: 'Otras herramientas' },
+  problema: { etiqueta: 'Problema', plural: 'Otros problemas' },
+} as const;
+
+const familia = FAMILIA[d.tipo];
+
+const hermanos = (await getCollection('taller'))
+  .filter((t) => t.id !== entrada.id && t.data.tipo === d.tipo)
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .slice(0, 3);
+
+/** Diagnóstico: el trío que define un problema. */
+const diagnostico = [
+  { etiqueta: 'Síntoma', valor: d.sintoma },
+  { etiqueta: 'Causa', valor: d.causa },
+  { etiqueta: 'Prevención', valor: d.prevencion },
+].filter((x) => x.valor);
+
+const schema = d.tipo === 'tecnica'
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: d.titulo,
+      description: d.resumen,
+      ...(d.requiere.length > 0 && {
+        tool: d.requiere.map((r) => ({ '@type': 'HowToTool', name: r })),
+      }),
+    }
+  : null;
+---
+
+<BaseLayout title={d.seoTitle ?? d.titulo} description={d.seoDescription}>
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />}
+
+  <article class="grid-page pt-10 md:pt-16">
+    <!-- Hero -->
+    <header class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">
+          <a href="/taller/" class="link-under">Taller</a>
+          <span class="px-2 text-ink-3">/</span>
+          {familia.etiqueta}
+        </p>
+        <h1 class="headline mt-4 text-4xl md:text-5xl">{d.titulo}</h1>
+        <p class="lead-body mt-6 text-lg">{d.resumen}</p>
+      </div>
+      <div class="lg:col-span-5">
+        {d.portada
+          ? <Foto slug={d.portada} recorte="ancho" sizes="(min-width: 1024px) 40vw, 100vw" prioridad />
+          : <KitCover grade={d.tipo === 'problema' ? 'MG' : 'EG'} ratio="ancho" code={entrada.id} etiqueta={d.titulo} />}
+      </div>
+    </header>
+
+    <!-- Metadatos por familia -->
+    {(d.momento || d.requiere.length > 0 || d.imprescindible !== undefined) && (
+      <dl class="rule-heavy mt-12 grid grid-cols-2 gap-x-10 gap-y-6 pt-6 sm:grid-cols-3">
+        {d.momento && (
+          <div>
+            <dt class="code">Momento</dt>
+            <dd class="mt-2 font-mono text-lg">{d.momento}</dd>
+          </div>
+        )}
+        {d.requiere.length > 0 && (
+          <div>
+            <dt class="code">Requiere</dt>
+            <dd class="mt-2 text-lg">{d.requiere.join(' · ')}</dd>
+          </div>
+        )}
+        {d.imprescindible !== undefined && (
+          <div>
+            <dt class="code">En el kit mínimo</dt>
+            <dd class:list={['mt-2 text-lg', d.imprescindible ? 'text-accent' : 'text-ink-2']}>
+              {d.imprescindible ? 'Sí' : 'No'}
+            </dd>
+          </div>
+        )}
+        {d.alternativa && (
+          <div class="col-span-2 sm:col-span-3">
+            <dt class="code">Alternativa</dt>
+            <dd class="mt-2 text-base text-ink-2 text-pretty">{d.alternativa}</dd>
+          </div>
+        )}
+      </dl>
+    )}
+
+    <!-- Diagnóstico -->
+    {diagnostico.length > 0 && (
+      <dl class="rule-heavy mt-12 grid gap-x-10 gap-y-6 pt-6 md:grid-cols-3">
+        {diagnostico.map((x) => (
+          <div>
+            <dt class="code text-accent">{x.etiqueta}</dt>
+            <dd class="mt-2 text-base text-pretty">{x.valor}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    <!-- Cuerpo -->
+    <div class="prose-ed mt-12 max-w-[42rem]">
+      <Content />
+    </div>
+  </article>
+
+  {hermanos.length > 0 && (
+    <SectionBlock titulo={familia.plural} href="/taller/" enlace="Ver el taller">
+      <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {hermanos.map((h) => (
+          <ArticleUnit
+            href={`/taller/${h.id}/`}
+            categoria={h.data.momento ?? familia.etiqueta}
+            titulo={h.data.titulo}
+            resumen={h.data.resumen}
+          >
+            {h.data.portada
+              ? <Foto slot="portada" slug={h.data.portada} recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" />
+              : <KitCover slot="portada" grade="EG" ratio="ancho" code={h.id} etiqueta={h.data.titulo} />}
+          </ArticleUnit>
+        ))}
+      </div>
+    </SectionBlock>
+  )}
+</BaseLayout>

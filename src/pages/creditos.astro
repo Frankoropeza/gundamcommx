@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { IMAGENES } from '@lib/imagenes';
+
+const ordenadas = [...IMAGENES].sort((a, b) => a.slug.localeCompare(b.slug));
+---
+
+<BaseLayout
+  title="Créditos de imágenes"
+  description="Autoría y licencia de cada fotografía publicada en el sitio. Todas provienen de Wikimedia Commons con licencia libre."
+>
+  <section class="grid-page pt-10 md:pt-16">
+    <h1 class="headline-caps text-4xl md:text-6xl">Créditos de imágenes</h1>
+    <p class="lead-body mt-5">
+      Todas las fotografías del sitio provienen de Wikimedia Commons y se publican con licencia
+      libre. Aquí queda la autoría y la licencia de cada una, como exigen esas licencias. Las
+      portadas de kits y grados no son fotografías: son gráficos generados por el propio sitio.
+    </p>
+
+    <div class="rule-heavy mt-10 pt-10">
+      <ul class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {ordenadas.map((i) => (
+          <li class="flex flex-col">
+            <img
+              src={`/img/${i.slug}-480.avif`}
+              alt={i.alt}
+              width="480"
+              height={i.alto ? Math.round((480 * i.alto) / i.ancho) : undefined}
+              loading="lazy"
+              decoding="async"
+              class="block w-full bg-hair"
+            />
+            <p class="code mt-3">{i.licencia}</p>
+            <p class="mt-2 text-sm text-ink-2 text-pretty">{i.alt}</p>
+            <p class="mt-3 text-sm">
+              <span class="text-ink-3">Autoría:</span> {i.autor || 'sin indicar'}
+            </p>
+            <p class="mt-2 flex flex-wrap gap-x-4 text-sm">
+              <a href={i.pagina} class="link-under" rel="noopener" target="_blank">Ficha en Commons</a>
+              {i.licencia_url && (
+                <a href={i.licencia_url} class="link-under" rel="license noopener" target="_blank">Licencia</a>
+              )}
+            </p>
+            <div class="rule-hair mt-5"></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,224 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import Foto from '@/components/Foto.astro';
+import { getCollection } from 'astro:content';
+
+const grados = (await getCollection('categorias')).sort((a, b) => a.data.orden - b.data.orden);
+const ordenGrado = new Map(grados.map((g) => [g.data.slug.toUpperCase(), g.data.orden]));
+
+const kits = (await getCollection('productos')).sort((a, b) => {
+  const g = (ordenGrado.get(a.data.grade) ?? 99) - (ordenGrado.get(b.data.grade) ?? 99);
+  return g !== 0 ? g : a.data.title.localeCompare(b.data.title);
+});
+
+const gradosConKits = grados.filter((g) =>
+  kits.some((k) => k.data.grade.toUpperCase() === g.data.slug.toUpperCase()),
+);
+
+const series = [...new Set(kits.map((k) => k.data.series))].sort();
+
+const PREGUNTAS = [
+  {
+    q: '¿Aquí se venden los kits?',
+    a: 'No. Este catálogo describe qué es cada kit y qué exige armarlo. La compra se hace con una tienda, y el directorio de tiendas verificadas de México vive en gundam.mx.',
+  },
+  {
+    q: '¿Por qué un mismo mobile suit aparece en varios grados?',
+    a: 'Porque Bandai lo reedita en distintas líneas. El RX-78-2 existe en Entry Grade, High Grade, Real Grade, Master Grade y Perfect Grade, y cada versión es un kit distinto en escala, piezas y dificultad.',
+  },
+  {
+    q: '¿La ficha dice cuántas piezas trae el kit?',
+    a: 'Sólo cuando tenemos la fuente. Mientras no la haya, el campo queda en “sin dato”: preferimos un hueco declarado antes que una cifra que nadie pueda comprobar.',
+  },
+];
+
+const schemaFAQ = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PREGUNTAS.map((p) => ({
+    '@type': 'Question',
+    name: p.q,
+    acceptedAnswer: { '@type': 'Answer', text: p.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Catálogo de kits Gunpla"
+  description="Ficha técnica de cada kit de Gunpla: grado, escala, serie de origen y qué exige armarlo. Ordenado por complejidad creciente."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaFAQ)} slot="head" />
+
+  <!-- 1. Hero -->
+  <section class="grid-page pt-10 md:pt-16">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">Nivel · Catálogo</p>
+        <h1 class="headline-caps mt-4 text-4xl md:text-6xl">Catálogo de kits</h1>
+      </div>
+      <div class="lg:col-span-5 lg:pt-12">
+        <p class="lead-body">
+          Un mismo mobile suit existe en varias líneas a la vez, y el nombre de la caja no dice
+          cuál te toca. Cada ficha separa lo que sí distingue a un kit de otro: el grado, la escala,
+          la serie de la que sale y qué exige armarlo.
+        </p>
+        <p class="lead-body mt-4">
+          Están ordenados por complejidad creciente, no por popularidad.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Navegación del nivel -->
+  <nav class="grid-page mt-12" aria-label="Kits por grado">
+    <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
+      {gradosConKits.map((g) => (
+        <a href={`/grados/${g.data.slug}/`} class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">
+          {g.data.slug.toUpperCase()}
+        </a>
+      ))}
+      <a href="/grados/" class="nav-link font-mono text-2xs uppercase tracking-[0.12em] text-accent">
+        Todos los grados
+      </a>
+    </div>
+  </nav>
+
+  <!-- 3. Rejilla del nivel -->
+  <section class="grid-page mt-12" aria-label="Kits">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {kits.map((k) => (
+        <ArticleUnit
+          href={`/kit/${k.id}/`}
+          categoria={k.data.grade}
+          dato={k.data.scale}
+          titulo={k.data.title}
+          resumen={k.data.resumen}
+        >
+          <KitCover slot="portada" grade={k.data.grade} ratio="ancho" code={k.id} etiqueta={k.data.title} />
+        </ArticleUnit>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Desarrollo propio -->
+  <SectionBlock titulo="Qué mirar antes de elegir">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-3">
+      <div>
+        <h3 class="headline text-xl">La caja, no el nombre</h3>
+        <p class="lead-body mt-3">
+          El mismo mobile suit se reedita en líneas distintas y en versiones distintas dentro de la
+          misma línea. Lo que decide qué vas a armar es el grado impreso en la caja, no el nombre
+          del robot.
+        </p>
+      </div>
+      <div>
+        <h3 class="headline text-xl">La escala manda en la vitrina</h3>
+        <p class="lead-body mt-3">
+          1/144 y 1/100 del mismo diseño no comparten altura. Si vas a juntar varios, conviene
+          decidir la escala antes que el título, o la colección queda descompensada.
+        </p>
+      </div>
+      <div>
+        <h3 class="headline text-xl">Las calcas son medio kit</h3>
+        <p class="lead-body mt-3">
+          En las líneas superiores, y sobre todo en las Ver.Ka, la hoja de calcas es un trabajo
+          aparte del armado. Vale saberlo antes, porque es donde más se abandona un proyecto.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <Foto slug="runners-en-bolsa-de-un-kit-de-gunpla" recorte="ancho" sizes="100vw" />
+    </div>
+  </SectionBlock>
+
+  <!-- 5. Tabla comparativa -->
+  <SectionBlock titulo="Comparativa">
+    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+      <table class="w-full min-w-[44rem] border-collapse text-sm">
+        <thead>
+          <tr>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Kit</th>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Grado</th>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Escala</th>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Serie</th>
+            <th class="border-b border-ink py-3 text-left code">Piezas</th>
+          </tr>
+        </thead>
+        <tbody>
+          {kits.map((k) => (
+            <tr>
+              <td class="rule-hair py-3 pr-4 align-top font-medium">
+                <a href={`/kit/${k.id}/`} class="link-under">{k.data.title}</a>
+              </td>
+              <td class="rule-hair py-3 pr-4 align-top">
+                <a href={`/grados/${k.data.grade.toLowerCase()}/`} class="font-mono text-xs link-under">
+                  {k.data.grade}
+                </a>
+              </td>
+              <td class="rule-hair py-3 pr-4 align-top font-mono text-xs">{k.data.scale}</td>
+              <td class="rule-hair py-3 pr-4 align-top text-ink-2">{k.data.series}</td>
+              <td class="rule-hair py-3 align-top font-mono text-xs text-ink-3">
+                {k.data.piezas ?? 'sin dato'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-6 max-w-prose text-sm text-ink-3 text-pretty">
+      La columna de piezas está vacía a propósito. Es un dato que sólo vale con fuente, y
+      todavía no la tenemos kit por kit. Se llena conforme se verifique, no antes.
+    </p>
+  </SectionBlock>
+
+  <!-- 6. Bloque de criterio -->
+  <SectionBlock titulo="Las series representadas">
+    <div class="grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
+      {series.map((s) => (
+        <div class="rule-hair py-5">
+          <p class="font-medium">{s}</p>
+          <p class="mt-1 text-sm text-ink-2">
+            {kits.filter((k) => k.data.series === s).map((k) => k.data.title).join(' · ')}
+          </p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 max-w-prose text-sm text-ink-3 text-pretty">
+      El catálogo todavía es corto y cada serie aparece con un kit. No abrimos página por serie
+      hasta que haya varios en cada una: una página con un solo elemento no le sirve a nadie.
+    </p>
+  </SectionBlock>
+
+  <!-- 7. Preguntas -->
+  <SectionBlock titulo="Preguntas sobre el catálogo">
+    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
+      {PREGUNTAS.map((p) => (
+        <div>
+          <dt class="headline text-lg">{p.q}</dt>
+          <dd class="lead-body mt-3">{p.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </SectionBlock>
+
+  <!-- 8. Cierre -->
+  <section class="grid-page mt-20 md:mt-28">
+    <div class="rule-heavy grid gap-x-16 gap-y-6 pt-8 lg:grid-cols-12">
+      <h2 class="headline-caps text-2xl md:text-3xl lg:col-span-5">¿Todavía no sabes qué grado?</h2>
+      <div class="lg:col-span-7">
+        <p class="lead-body">
+          El catálogo ordena los kits; los grados explican por qué están en ese orden. Si aún no
+          tienes claro cuál es tu caso, empieza por ahí.
+        </p>
+        <p class="mt-6">
+          <a href="/grados/" class="nav-link link-under">Ver los grados</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

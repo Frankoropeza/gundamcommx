@@ -1,0 +1,229 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import Foto from '@/components/Foto.astro';
+import { getCollection } from 'astro:content';
+
+const grados = (await getCollection('categorias')).sort((a, b) => a.data.orden - b.data.orden);
+const soloGrados = grados.filter((g) => g.data.esGrado);
+
+const NIVEL = {
+  principiante: 'Principiante',
+  intermedio: 'Intermedio',
+  experto: 'Experto',
+  variable: 'Variable',
+} as const;
+
+/** Situación del lector → grado que le corresponde. El hub decide cuál es tu caso. */
+const CASOS = [
+  { caso: 'Nunca has armado un model kit', grado: 'EG', href: '/grados/eg/', por: 'Menos piezas que cualquier otra línea y separables sin herramienta.' },
+  { caso: 'Quieres el mobile suit concreto que te gusta', grado: 'HG', href: '/grados/hg/', por: 'Es la línea con más títulos; los secundarios sólo existen aquí.' },
+  { caso: 'Ya armaste uno y quedaste con ganas', grado: 'RG', href: '/grados/rg/', por: 'Sube el detalle sin cambiar de escala ni de espacio en la vitrina.' },
+  { caso: 'Quieres algo que se vea imponente en el estante', grado: 'MG', href: '/grados/mg/', por: 'La escala 1/100 y el armazón completo cambian la presencia del modelo.' },
+  { caso: 'Buscas un proyecto largo, no un armado', grado: 'PG', href: '/grados/pg/', por: 'Se mide en días y trae mecanismos que ninguna otra línea incluye.' },
+  { caso: 'Es un regalo y no sabes el nivel de quien lo recibe', grado: 'SD', href: '/grados/sd/', por: 'Se arma rápido, cuesta poco y no exige experiencia previa.' },
+];
+
+const PREGUNTAS = [
+  {
+    q: '¿El grado indica la calidad del kit?',
+    a: 'No. Indica la escala, el nivel de despiece y la complejidad del armado. Un High Grade bien cortado se ve mejor que un Master Grade mal separado del runner.',
+  },
+  {
+    q: '¿Se pueden mezclar grados en una misma vitrina?',
+    a: 'Sí, pero los tamaños no coinciden. Un 1/144 y un 1/100 del mismo mobile suit tienen alturas distintas, y Super Deformed no responde a ninguna escala.',
+  },
+  {
+    q: '¿Hace falta pintar un kit?',
+    a: 'No. Bandai moldea cada runner en su color, así que el kit queda presentable sin pintura. Pintar es una decisión de acabado, no un requisito para terminarlo.',
+  },
+  {
+    q: '¿Cuántas piezas trae cada grado?',
+    a: 'Varía por kit, no por línea: dos Master Grade pueden diferir en cientos de piezas. Por eso aquí no publicamos un número por grado — daría una cifra falsa.',
+  },
+];
+
+const schemaFAQ = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PREGUNTAS.map((p) => ({
+    '@type': 'Question',
+    name: p.q,
+    acceptedAnswer: { '@type': 'Answer', text: p.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Grados del Gunpla: EG, HG, RG, MG y PG"
+  description="Qué significa cada grado de Gunpla, en qué escala trabaja, qué nivel exige y cuál corresponde a tu caso. Comparativa de las líneas de Bandai."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaFAQ)} slot="head" />
+
+  <!-- 1. Hero -->
+  <section class="grid-page pt-10 md:pt-16">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">Nivel · Grados</p>
+        <h1 class="headline-caps mt-4 text-4xl md:text-6xl">Los grados del Gunpla</h1>
+      </div>
+      <div class="lg:col-span-5 lg:pt-12">
+        <p class="lead-body">
+          El grado no es una marca de calidad: es la combinación de escala, despiece y complejidad
+          con la que Bandai clasifica sus kits. Saber leerlo es lo que evita comprar un proyecto de
+          tres días creyendo que era el armado de una tarde.
+        </p>
+        <p class="lead-body mt-4">
+          Aquí está cada línea con su escala, el año en que abrió y el nivel que pide, más la
+          tabla para decidir cuál corresponde a tu caso.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Navegación del nivel -->
+  <nav class="grid-page mt-12" aria-label="Los grados">
+    <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
+      {grados.map((g) => (
+        <a href={`/grados/${g.data.slug}/`} class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">
+          {g.data.slug.toUpperCase()}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- 3. Rejilla del nivel -->
+  <section class="grid-page mt-12" aria-label="Fichas de grado">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {grados.map((g) => (
+        <ArticleUnit
+          href={`/grados/${g.data.slug}/`}
+          categoria={g.data.slug.toUpperCase()}
+          dato={g.data.escala}
+          titulo={g.data.name}
+          resumen={g.data.resumen}
+        >
+          <KitCover slot="portada" grade={g.data.slug} ratio="ancho" code={g.data.slug} etiqueta={g.data.name} />
+        </ArticleUnit>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Desarrollo propio -->
+  <SectionBlock titulo="Cómo se lee un grado">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-3">
+      <div>
+        <h3 class="headline text-xl">La escala</h3>
+        <p class="lead-body mt-3">
+          1/144, 1/100 o 1/60 respecto al tamaño del mobile suit en pantalla. Define la altura del
+          modelo terminado y, con ella, el espacio que va a ocupar y el tamaño de cada pieza.
+        </p>
+      </div>
+      <div>
+        <h3 class="headline text-xl">El armazón</h3>
+        <p class="lead-body mt-3">
+          Las líneas superiores traen un esqueleto interno bajo el blindaje. Es lo que sostiene la
+          articulación y la razón de que el recuento de piezas se dispare.
+        </p>
+      </div>
+      <div>
+        <h3 class="headline text-xl">El despiece</h3>
+        <p class="lead-body mt-3">
+          Cuántas partes separadas componen una superficie. Más despiece es más detalle sin pintar,
+          pero también más cortes que limpiar y más puntos donde se nota una mano apurada.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <Foto
+        slug="armazon-interno-inner-frame-de-un-gunpla"
+        recorte="ancho"
+        sizes="100vw"
+      />
+    </div>
+  </SectionBlock>
+
+  <!-- 5. Tabla comparativa -->
+  <SectionBlock titulo="Comparativa">
+    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+      <table class="w-full min-w-[40rem] border-collapse text-sm">
+        <thead>
+          <tr>
+            <th class="rule-hair border-b border-ink py-3 pr-4 text-left code">Grado</th>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Escala</th>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Desde</th>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Nivel</th>
+            <th class="border-b border-ink py-3 text-left code">Qué lo distingue</th>
+          </tr>
+        </thead>
+        <tbody>
+          {grados.map((g) => (
+            <tr>
+              <td class="rule-hair py-3 pr-4 align-top font-medium">
+                <a href={`/grados/${g.data.slug}/`} class="link-under">{g.data.slug.toUpperCase()}</a>
+              </td>
+              <td class="rule-hair py-3 pr-4 align-top font-mono text-xs">{g.data.escala}</td>
+              <td class="rule-hair py-3 pr-4 align-top font-mono text-xs">{g.data.desde ?? '—'}</td>
+              <td class="rule-hair py-3 pr-4 align-top">{NIVEL[g.data.nivel]}</td>
+              <td class="rule-hair py-3 align-top text-ink-2">{g.data.resumen}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-6 max-w-prose text-sm text-ink-3 text-pretty">
+      No publicamos número de piezas ni tiempo de armado por grado: varían por kit, no por línea.
+      Dos Master Grade pueden diferir en cientos de piezas, así que una cifra por grado sería
+      inventada. Cuando cada kit tenga su ficha, el dato irá ahí con su fuente.
+    </p>
+  </SectionBlock>
+
+  <!-- 6. Bloque de criterio -->
+  <SectionBlock titulo="Cuál es tu caso">
+    <div class="grid gap-x-10 gap-y-0 lg:grid-cols-2">
+      {CASOS.map((c) => (
+        <div class="rule-hair flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-6">
+          <p class="shrink-0 font-mono text-2xs uppercase tracking-[0.12em] text-accent sm:w-20">
+            <a href={c.href} class="link-under">{c.grado}</a>
+          </p>
+          <div>
+            <p class="font-medium">{c.caso}</p>
+            <p class="mt-1 text-sm text-ink-2 text-pretty">{c.por}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </SectionBlock>
+
+  <!-- 7. Preguntas -->
+  <SectionBlock titulo="Preguntas sobre los grados">
+    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
+      {PREGUNTAS.map((p) => (
+        <div>
+          <dt class="headline text-lg">{p.q}</dt>
+          <dd class="lead-body mt-3">{p.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </SectionBlock>
+
+  <!-- 8. Cierre -->
+  <section class="grid-page mt-20 md:mt-28">
+    <div class="rule-heavy grid gap-x-16 gap-y-6 pt-8 lg:grid-cols-12">
+      <h2 class="headline-caps text-2xl md:text-3xl lg:col-span-5">¿Sigues sin decidir?</h2>
+      <div class="lg:col-span-7">
+        <p class="lead-body">
+          La guía de compra recorre lo mismo desde el otro lado: no qué es cada grado, sino qué
+          conviene comprar primero y qué revisar antes de pagar.
+        </p>
+        <p class="mt-6">
+          <a href="/blog/guia-compra/" class="nav-link link-under">Leer la guía de compra</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

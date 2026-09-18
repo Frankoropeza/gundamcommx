@@ -1,0 +1,100 @@
+@import './fuentes.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Paleta institucional Gundam / Bandai Namco.
+     brand #E31623 · accent #C7101F · signal #FCB814 · verify #0B3C8C (azul RX-78-2)
+     alert #9A0C18 · ink #151515. El rojo pleno se reserva a superficies grandes;
+     los textos y enlaces usan accent, que sí alcanza contraste AA sobre papel. */
+  :root {
+    --paper: 255 255 255;
+    --ink: 21 21 21;
+    --ink-2: 99 99 99;
+    --ink-3: 148 148 148;
+    --hair: 226 226 226;
+    --brand: 227 22 35;
+    --accent: 199 16 31;
+    --signal: 252 184 20;
+    --signal-ink: 138 92 0;
+    --verify: 11 60 140;
+    --alert: 154 12 24;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-synthesis-weight: none;
+  }
+
+  /* Sin animaciones: transiciones de color solamente, nada de movimiento. */
+  *, *::before, *::after { animation: none !important; }
+
+  ::selection { background: rgb(var(--brand)); color: rgb(var(--paper)); }
+
+  input, select, textarea, button { font: inherit; font-size: 16px; }
+}
+
+@layer components {
+  /* Caja de página: márgenes generosos, sin contenedor centrado estrecho */
+  .grid-page { @apply w-full px-5 sm:px-8 lg:px-10 xl:px-14; }
+
+  /* Titular editorial */
+  .headline {
+    @apply font-display text-ink;
+    font-variation-settings: 'wght' 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Titular de sección y masthead: caja alta, peso máximo */
+  .headline-caps {
+    @apply headline uppercase;
+    font-variation-settings: 'wght' 900;
+    letter-spacing: -0.015em;
+  }
+
+  /* Línea de metadatos: categoría + fecha */
+  .meta { @apply font-sans text-sm text-ink-2; }
+  .meta-cat { @apply font-medium text-accent; }
+
+  /* Código de kit, cotas, especificaciones */
+  .code { @apply font-mono text-2xs uppercase tracking-[0.12em] text-ink-2; }
+
+  /* Reglas: la gruesa cierra una pieza, la fina separa dentro de un bloque */
+  .rule-heavy { @apply border-t-[3px] border-ink; }
+  .rule-hair { @apply border-t border-hair; }
+
+  /* Tricromía RX-78-2: rojo, amarillo, azul. Marca de identidad del sitio. */
+  .rule-tri {
+    height: 3px;
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--brand)) 0 33.333%,
+      rgb(var(--signal)) 33.333% 66.666%,
+      rgb(var(--verify)) 66.666% 100%
+    );
+  }
+
+  /* Enlaces */
+  .nav-link { @apply font-sans text-sm text-ink transition-colors hover:text-accent; }
+  .link-title { @apply block transition-colors hover:text-accent; }
+  .link-under { @apply underline decoration-ink-3 underline-offset-[3px] transition-colors hover:text-accent hover:decoration-accent; }
+
+  /* Cuerpo del lead */
+  .lead-body { @apply max-w-prose font-sans text-base text-ink-2; }
+
+  /* Prosa del artículo */
+  .prose-ed { @apply font-sans text-lg text-ink; }
+  .prose-ed > * + * { @apply mt-5; }
+  .prose-ed h2 { @apply headline mt-12 text-3xl; }
+  .prose-ed h3 { @apply mt-9 font-sans text-xl font-semibold; }
+  .prose-ed a { @apply link-under; }
+  .prose-ed ul { @apply list-disc space-y-2 pl-6; }
+  .prose-ed ol { @apply list-decimal space-y-2 pl-6; }
+  .prose-ed strong { @apply font-semibold; }
+}

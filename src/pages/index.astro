@@ -1,137 +1,172 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import HeroSection from '@/components/HeroSection.astro';
-import ProductCard from '@/components/ProductCard.astro';
+import Masthead from '@/components/Masthead.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
+import Foto from '@/components/Foto.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import { SITE } from '@config/site';
 import { getCollection } from 'astro:content';
 
-const allProducts = await getCollection('productos');
-const featuredProducts = allProducts
-  .filter((p) => p.data.featured)
-  .slice(0, 6);
+const productos = (await getCollection('productos')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+const categorias = await getCollection('categorias');
 
-const allCategories = await getCollection('categorias');
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const lead = posts[0];
 
-const benefits = [
+const grados = categorias.sort((a, b) => a.data.orden - b.data.orden);
+
+/**
+ * Piezas de la anatomía de un kit. Cada texto describe lo que se ve en su
+ * foto; nada aquí afirma nada que la imagen no muestre.
+ */
+const ANATOMIA = [
   {
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0H21M3.375 14.25h-.375a3 3 0 013-3h.75M21 12.75h-1.5m0 0h-6.75M13.5 12.75V8.25m0 4.5l-3-3m3 3l3-3" /></svg>`,
-    title: 'Envío a todo México',
-    desc: 'Entrega segura con doble empaque protector a toda la República.',
+    slug: 'runners-sprues-de-gunpla-piezas-de-plastico',
+    href: '/taller/corte-en-dos-tiempos/',
+    categoria: 'Runner',
+    titulo: 'Las piezas vienen en marcos',
+    texto: 'El runner es el marco de plástico que sostiene las piezas moldeadas. Un kit trae varios, numerados por letra, y el manual te manda a cada uno por su letra y número de pieza.',
   },
   {
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>`,
-    title: 'Pago 100% seguro',
-    desc: 'Tarjetas, transferencia y más métodos de pago protegidos.',
+    slug: 'marca-de-nub-en-una-pieza-de-gunpla',
+    href: '/taller/nub-blanco/',
+    categoria: 'Nub',
+    titulo: 'La marca que deja el corte',
+    texto: 'Al separar la pieza queda un resto del punto de unión: el nub. Cortar a ras de golpe blanquea el plástico; por eso se corta dos veces, lejos primero y al ras después.',
   },
   {
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>`,
-    title: 'Kits 100% originales',
-    desc: 'Solo vendemos kits Bandai originales con sello de garantía.',
+    slug: 'armazon-interno-inner-frame-de-un-gunpla',
+    href: '/grados/rg/',
+    categoria: 'Armazón',
+    titulo: 'El esqueleto interno',
+    texto: 'Los grados Real Grade y Master Grade traen un armazón interno completo bajo el blindaje. Es lo que sostiene la articulación y la razón de que tengan muchas más piezas.',
+  },
+  {
+    slug: 'runner-multicolor-de-un-kit-de-gunpla',
+    categoria: 'Moldeado',
+    titulo: 'El color viene en el molde',
+    texto: 'Bandai moldea cada runner en el color que le toca, e incluso varios colores en un mismo marco. Por eso un kit se ve terminado sin pintar nada.',
+  },
+  {
+    slug: 'hoja-de-calcas-decals-de-un-kit-gunpla',
+    href: '/taller/aplicacion-de-calcas/',
+    categoria: 'Calcas',
+    titulo: 'Los detalles que no son plástico',
+    texto: 'Las marcas, números y señalizaciones llegan en una hoja de calcas. Según el kit son de agua, de secado o adhesivas, y cada tipo se aplica distinto.',
+  },
+  {
+    slug: 'contenido-de-la-caja-de-un-kit-gunpla',
+    categoria: 'Caja',
+    titulo: 'Qué hay dentro',
+    texto: 'Abierta la caja: los runners en bolsas selladas, la hoja de calcas y el manual. Nada de pegamento ni pintura, porque el sistema no los necesita.',
   },
 ];
 
-const gradeColors: Record<string, string> = {
-  HG: 'bg-blue-500',
-  MG: 'bg-purple-600',
-  RG: 'bg-red-500',
-  PG: 'bg-yellow-500',
-  SD: 'bg-pink-500',
-  Accesorios: 'bg-gray-600',
-};
+// Reparto en las tres columnas del bloque de apertura.
+const colCentro = productos.slice(0, 3);
+const colDerecha = productos.slice(3, 6);
 ---
 
-<BaseLayout
-  title="Gundam Com MX — Tienda de Gunpla en México"
-  description="Tienda online de kits Gunpla originales Bandai en México. HG, MG, RG, PG y más. Envíos a toda la República."
->
-  <HeroSection />
+<BaseLayout title={SITE.tagline} description={SITE.description}>
+  <Masthead titulo="Gunpla en México: la ficha técnica de cada kit, los grados y el taller" />
 
-  <!-- Productos Destacados -->
-  <section id="productos" class="max-w-7xl mx-auto px-4 py-16">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-secondary">
-        Productos destacados
-      </h2>
-      <p class="text-gray-500 mt-2">Los kits más populares de nuestra tienda</p>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-      {featuredProducts.map((product) => (
-        <ProductCard
-          title={product.data.title}
-          grade={product.data.grade}
-          scale={product.data.scale}
-          price={product.data.price}
-          salePrice={product.data.salePrice}
-          stock={product.data.stock}
-          image={product.data.image}
-          slug={product.id}
-        />
-      ))}
-    </div>
-  </section>
-
-  <!-- Categorías -->
-  <section id="categorias" class="bg-white py-16">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="text-center mb-10">
-        <h2 class="text-2xl md:text-3xl font-extrabold text-secondary">
-          Compra por grado
-        </h2>
-        <p class="text-gray-500 mt-2">Encuentra el kit perfecto según tu nivel</p>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {allCategories.map((cat) => (
-          <a
-            href={`/#categorias`}
-            class="group relative bg-gray-50 rounded-2xl p-6 text-center hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1 border border-gray-100"
+  <!-- Apertura: rejilla asimétrica de tres columnas -->
+  <section class="grid-page" aria-label="Portada">
+    <div class="rule-heavy grid gap-x-10 gap-y-12 pt-6 lg:grid-cols-12">
+      <!-- Lead -->
+      <div class="lg:col-span-6">
+        {lead && (
+          <ArticleUnit
+            href={`/blog/${lead.id}/`}
+            categoria="Guía"
+            titulo={lead.data.title}
+            resumen={lead.data.description}
+            jerarquia="lead"
           >
-            <div class={`w-12 h-12 ${gradeColors[cat.data.slug.toUpperCase()] ?? gradeColors[cat.data.name.split(' ')[0]] ?? 'bg-primary'} rounded-xl flex items-center justify-center mx-auto mb-3`}>
-              <span class="text-white font-extrabold text-sm">
-                {cat.data.slug.toUpperCase()}
-              </span>
-            </div>
-            <h3 class="font-bold text-secondary text-sm mb-1">{cat.data.name}</h3>
-            <p class="text-xs text-gray-400 leading-snug">{cat.data.description.slice(0, 60)}...</p>
-          </a>
+            <Foto
+              slot="portada"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              prioridad
+              recorte="ancho"
+              slug="mesa-de-trabajo-modelismo-gunpla-herramientas"
+            />
+          </ArticleUnit>
+        )}
+      </div>
+
+      <!-- Columna central -->
+      <div class="flex flex-col gap-12 lg:col-span-3">
+        {colCentro.map((p) => (
+          <ArticleUnit
+            href={`/kit/${p.id}/`}
+            categoria={p.data.grade}
+            dato={p.data.scale}
+            titulo={p.data.title}
+          >
+            <KitCover slot="portada" grade={p.data.grade} ratio="alto" code={p.id} etiqueta={p.data.title} />
+          </ArticleUnit>
+        ))}
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="flex flex-col gap-12 lg:col-span-3">
+        {colDerecha.map((p) => (
+          <ArticleUnit
+            href={`/kit/${p.id}/`}
+            categoria={p.data.grade}
+            dato={p.data.scale}
+            titulo={p.data.title}
+          >
+            <KitCover slot="portada" grade={p.data.grade} ratio="cuadro" code={p.id} etiqueta={p.data.title} />
+          </ArticleUnit>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Beneficios -->
-  <section class="max-w-7xl mx-auto px-4 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {benefits.map((b) => (
-        <div class="flex items-start gap-4 bg-white rounded-2xl p-6 border border-gray-100">
-          <div class="flex-shrink-0 w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center">
-            <Fragment set:html={b.icon} />
-          </div>
-          <div>
-            <h3 class="font-bold text-secondary mb-1">{b.title}</h3>
-            <p class="text-sm text-gray-500">{b.desc}</p>
-          </div>
-        </div>
+  <!-- Grados -->
+  <SectionBlock titulo="Los grados" href="/grados/">
+    <div id="grados" class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {grados.map((g) => (
+        <ArticleUnit
+          href={`/grados/${g.data.slug}/`}
+          categoria={g.data.slug.toUpperCase()}
+          dato={g.data.escala}
+          titulo={g.data.name}
+          resumen={g.data.resumen}
+        >
+          <KitCover slot="portada" grade={g.data.slug} ratio="ancho" code={g.data.slug} etiqueta={g.data.name} />
+        </ArticleUnit>
       ))}
     </div>
-  </section>
+  </SectionBlock>
 
-  <!-- CTA -->
-  <section class="bg-primary py-16">
-    <div class="max-w-3xl mx-auto px-4 text-center">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-4">
-        ¿Nuevo en el hobby?
-      </h2>
-      <p class="text-white/80 mb-8">
-        Lee nuestra guía completa para elegir tu primer kit Gunpla y empieza a construir hoy.
-      </p>
-      <a
-        href="/blog/guia-compra"
-        class="inline-flex items-center gap-2 bg-white text-primary font-bold px-8 py-3.5 rounded-xl hover:bg-gray-100 transition-colors text-sm"
-      >
-        Leer la guía
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-        </svg>
-      </a>
+  <!-- Anatomía de un kit -->
+  <SectionBlock titulo="Anatomía de un kit" href="/taller/" enlace="Ir al taller">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {ANATOMIA.map((a) => (
+        <ArticleUnit href={a.href} categoria={a.categoria} titulo={a.titulo} resumen={a.texto}>
+          <Foto slot="portada" recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" slug={a.slug} />
+        </ArticleUnit>
+      ))}
     </div>
-  </section>
+  </SectionBlock>
+
+  <!-- Guías -->
+  <SectionBlock titulo="Guías" href="/blog/">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <ArticleUnit
+          href={`/blog/${post.id}/`}
+          categoria="Guía"
+          titulo={post.data.title}
+        />
+      ))}
+    </div>
+  </SectionBlock>
 </BaseLayout>

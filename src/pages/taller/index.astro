@@ -1,0 +1,225 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
+import Foto from '@/components/Foto.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import { getCollection } from 'astro:content';
+
+const taller = (await getCollection('taller')).sort((a, b) => a.data.orden - b.data.orden);
+const tecnicas = taller.filter((t) => t.data.tipo === 'tecnica');
+const herramientas = taller.filter((t) => t.data.tipo === 'herramienta');
+const problemas = taller.filter((t) => t.data.tipo === 'problema');
+
+const imprescindibles = herramientas.filter((h) => h.data.imprescindible);
+const opcionales = herramientas.filter((h) => !h.data.imprescindible);
+
+/** El orden real de trabajo sobre un kit. */
+const SECUENCIA = [
+  { paso: '01', titulo: 'Cortar', texto: 'Separar la pieza del runner dejando sobrante, y recortar al ras después. Es donde se decide si habrá marca blanca.' },
+  { paso: '02', titulo: 'Limpiar', texto: 'Quitar el resto del nub y la rebaba de molde. Sin esto, las piezas no cierran bien y el defecto queda sellado bajo todo lo demás.' },
+  { paso: '03', titulo: 'Detallar', texto: 'Panel lining, calcas y pintura de detalle. Todo lo que añade lectura a una superficie que sale lisa del molde.' },
+  { paso: '04', titulo: 'Sellar', texto: 'Top coat. Protege las calcas, unifica lo lijado con lo intacto y fija el acabado final.' },
+];
+
+const PREGUNTAS = [
+  {
+    q: '¿Cuánta herramienta hace falta para empezar?',
+    a: 'Una: el nipper. Todo lo demás mejora el resultado pero se puede posponer. Comprar un estuche completo antes del primer kit es la forma más común de gastar de más.',
+  },
+  {
+    q: '¿Hay que pintar el kit?',
+    a: 'No. Bandai moldea cada pieza en su color y el kit queda presentable sin pintura. Pintar es una decisión de acabado, no un requisito para terminarlo.',
+  },
+  {
+    q: '¿En qué orden se hace todo?',
+    a: 'Cortar, limpiar, detallar y sellar. El orden importa: aplicar top coat antes de las calcas deja el escalón visible, y pintar sobre un nub sin lijar lo conserva para siempre.',
+  },
+  {
+    q: '¿Se puede deshacer un paso?',
+    a: 'Algunos sí y otros no. Una calca mal puesta se recupera mientras esté húmeda; un nub blanqueado en profundidad ya no. Por eso el taller insiste tanto en la prevención.',
+  },
+];
+
+const schemaFAQ = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PREGUNTAS.map((p) => ({
+    '@type': 'Question',
+    name: p.q,
+    acceptedAnswer: { '@type': 'Answer', text: p.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Taller de Gunpla: técnicas y herramientas"
+  description="Cómo se arma un Gunpla: corte, lijado, panel lining, calcas y top coat. Qué herramienta hace falta de verdad y cómo se resuelve lo que sale mal."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaFAQ)} slot="head" />
+
+  <!-- 1. Hero -->
+  <section class="grid-page pt-10 md:pt-16">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">Nivel · Taller</p>
+        <h1 class="headline-caps mt-4 text-4xl md:text-6xl">El taller</h1>
+      </div>
+      <div class="lg:col-span-5 lg:pt-12">
+        <p class="lead-body">
+          El catálogo dice qué kit es cuál y los grados por qué están en ese orden. Esta sección es
+          la otra mitad: qué se hace con las manos, con qué se hace y qué hacer cuando algo sale
+          mal.
+        </p>
+        <p class="lead-body mt-4">
+          {tecnicas.length} técnicas, {herramientas.length} herramientas y {problemas.length}
+          {' '}problemas con su diagnóstico.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Navegación del nivel -->
+  <nav class="grid-page mt-12" aria-label="Secciones del taller">
+    <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
+      <a href="#tecnicas" class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">Técnicas</a>
+      <a href="#herramientas" class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">Herramientas</a>
+      <a href="#problemas" class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">Problemas</a>
+    </div>
+  </nav>
+
+  <!-- 3. Rejillas por familia -->
+  <SectionBlock titulo="Técnicas">
+    <div id="tecnicas" class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {tecnicas.map((t) => (
+        <ArticleUnit
+          href={`/taller/${t.id}/`}
+          categoria={t.data.momento ?? 'Técnica'}
+          titulo={t.data.titulo}
+          resumen={t.data.resumen}
+        >
+          {t.data.portada
+            ? <Foto slot="portada" slug={t.data.portada} recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" />
+            : <KitCover slot="portada" grade="HG" ratio="ancho" code={t.id} etiqueta={t.data.titulo} />}
+        </ArticleUnit>
+      ))}
+    </div>
+  </SectionBlock>
+
+  <!-- 4. Desarrollo propio: el orden de trabajo -->
+  <SectionBlock titulo="El orden de trabajo">
+    <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {SECUENCIA.map((s) => (
+        <div class="rule-heavy pt-4">
+          <p class="font-mono text-2xl text-accent">{s.paso}</p>
+          <h3 class="headline mt-2 text-xl">{s.titulo}</h3>
+          <p class="lead-body mt-3">{s.texto}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-8 max-w-prose text-sm text-ink-3 text-pretty">
+      El orden no es una recomendación de estilo. Aplicar top coat antes de las calcas deja el
+      escalón a la vista, y pintar sobre un nub sin lijar lo conserva bajo la pintura.
+    </p>
+  </SectionBlock>
+
+  <!-- 5. Tabla de técnicas -->
+  <SectionBlock titulo="Qué exige cada técnica">
+    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+      <table class="w-full min-w-[40rem] border-collapse text-sm">
+        <thead>
+          <tr>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Técnica</th>
+            <th class="border-b border-ink py-3 pr-4 text-left code">Momento</th>
+            <th class="border-b border-ink py-3 text-left code">Requiere</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tecnicas.map((t) => (
+            <tr>
+              <td class="rule-hair py-3 pr-4 align-top font-medium">
+                <a href={`/taller/${t.id}/`} class="link-under">{t.data.titulo}</a>
+              </td>
+              <td class="rule-hair py-3 pr-4 align-top font-mono text-xs">{t.data.momento ?? '—'}</td>
+              <td class="rule-hair py-3 align-top text-ink-2">
+                {t.data.requiere.length > 0 ? t.data.requiere.join(' · ') : '—'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </SectionBlock>
+
+  <!-- 6. Herramientas: criterio -->
+  <SectionBlock titulo="Herramientas">
+    <div id="herramientas">
+      <p class="max-w-prose text-base text-ink-2 text-pretty">
+        De las {herramientas.length} que aparecen aquí, {imprescindibles.length} es realmente
+        imprescindible. El resto mejora el resultado y se puede posponer. Comprar el estuche
+        completo antes del primer kit es la forma más común de gastar de más.
+      </p>
+
+      <div class="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {[...imprescindibles, ...opcionales].map((h) => (
+          <ArticleUnit
+            href={`/taller/${h.id}/`}
+            categoria={h.data.imprescindible ? 'Imprescindible' : 'Opcional'}
+            titulo={h.data.titulo}
+            resumen={h.data.resumen}
+          >
+            {h.data.portada
+              ? <Foto slot="portada" slug={h.data.portada} recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" />
+              : <KitCover slot="portada" grade="EG" ratio="ancho" code={h.id} etiqueta={h.data.titulo} />}
+          </ArticleUnit>
+        ))}
+      </div>
+    </div>
+  </SectionBlock>
+
+  <!-- 7. Problemas -->
+  <SectionBlock titulo="Cuando algo sale mal">
+    <div id="problemas" class="grid gap-x-10 gap-y-0 lg:grid-cols-2">
+      {problemas.map((p) => (
+        <a href={`/taller/${p.id}/`} class="rule-hair group block py-6">
+          <p class="code text-accent">Síntoma</p>
+          <p class="headline mt-2 text-xl group-hover:text-accent">{p.data.titulo}</p>
+          <p class="lead-body mt-2">{p.data.resumen}</p>
+          {p.data.causa && (
+            <p class="mt-3 text-sm text-ink-3 text-pretty">
+              <span class="text-ink-2">Causa:</span> {p.data.causa}
+            </p>
+          )}
+        </a>
+      ))}
+    </div>
+  </SectionBlock>
+
+  <!-- 8. Preguntas y cierre -->
+  <SectionBlock titulo="Preguntas del taller">
+    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
+      {PREGUNTAS.map((p) => (
+        <div>
+          <dt class="headline text-lg">{p.q}</dt>
+          <dd class="lead-body mt-3">{p.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </SectionBlock>
+
+  <section class="grid-page mt-20 md:mt-28">
+    <div class="rule-heavy grid gap-x-16 gap-y-6 pt-8 lg:grid-cols-12">
+      <h2 class="headline-caps text-2xl md:text-3xl lg:col-span-5">¿Todavía no tienes el kit?</h2>
+      <div class="lg:col-span-7">
+        <p class="lead-body">
+          El taller asume que ya hay una caja sobre la mesa. Si aún estás decidiendo cuál, el
+          catálogo y los grados resuelven esa parte.
+        </p>
+        <p class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+          <a href="/catalogo/" class="nav-link link-under">Ver el catálogo</a>
+          <a href="/grados/" class="nav-link link-under">Ver los grados</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
