@@ -36,8 +36,9 @@ const { title, description, image, type, author, noindex } = Astro.props;
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
+    <a href="#contenido" class="salto-contenido">Saltar al contenido</a>
     <Header />
-    <main class="flex-1">
+    <main id="contenido" tabindex="-1" class="flex-1">
       <slot />
     </main>
     <Footer />

@@ -83,6 +83,7 @@ const colDerecha = productos.slice(3, 6);
         {lead && (
           <ArticleUnit
             href={`/blog/${lead.id}/`}
+            nivel={2}
             categoria="Guía"
             titulo={lead.data.title}
             resumen={lead.data.description}
@@ -104,6 +105,7 @@ const colDerecha = productos.slice(3, 6);
         {colCentro.map((p) => (
           <ArticleUnit
             href={`/kit/${p.id}/`}
+            nivel={2}
             categoria={p.data.grade}
             dato={p.data.scale}
             titulo={p.data.title}
@@ -118,6 +120,7 @@ const colDerecha = productos.slice(3, 6);
         {colDerecha.map((p) => (
           <ArticleUnit
             href={`/kit/${p.id}/`}
+            nivel={2}
             categoria={p.data.grade}
             dato={p.data.scale}
             titulo={p.data.title}

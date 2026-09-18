@@ -37,6 +37,21 @@
   ::selection { background: rgb(var(--brand)); color: rgb(var(--paper)); }
 
   input, select, textarea, button { font: inherit; font-size: 16px; }
+
+  /*
+   * Foco visible. Sin esto, quien navega con teclado no sabe donde esta:
+   * el navegador dibuja un anillo por defecto que cualquier reset elimina.
+   * Se usa :focus-visible para no mostrarlo en clics de raton.
+   */
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  /* El <main> recibe foco al saltar, pero no debe dibujar anillo. */
+  main:focus,
+  main:focus-visible { outline: none; }
 }
 
 @layer components {
@@ -79,6 +94,13 @@
       rgb(var(--verify)) 66.666% 100%
     );
   }
+
+  /* Salto al contenido: fuera de pantalla hasta que recibe foco. */
+  .salto-contenido {
+    @apply absolute left-4 z-[100] bg-ink px-4 py-3 text-sm font-medium text-paper;
+    top: -100%;
+  }
+  .salto-contenido:focus { top: 0.75rem; }
 
   /* Enlaces */
   .nav-link { @apply font-sans text-sm text-ink transition-colors hover:text-accent; }

@@ -100,6 +100,7 @@ const schemaFAQ = {
       {grados.map((g) => (
         <ArticleUnit
           href={`/grados/${g.data.slug}/`}
+          nivel={2}
           categoria={g.data.slug.toUpperCase()}
           dato={g.data.escala}
           titulo={g.data.name}

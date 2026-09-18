@@ -1,0 +1,191 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import KitCover from '@/components/KitCover.astro';
+import Foto from '@/components/Foto.astro';
+import { ETAPAS } from '@config/rutas';
+import { getCollection } from 'astro:content';
+
+const grados = await getCollection('categorias');
+const taller = await getCollection('taller');
+
+const porSlug = <T extends { id: string }>(col: T[]) => new Map(col.map((e) => [e.id, e]));
+const mapaTaller = porSlug(taller);
+const mapaGrados = new Map(grados.map((g) => [g.data.slug, g]));
+
+/**
+ * Gate: una ruta que apunta a algo inexistente no es un 404, es un plan que
+ * no lleva a ninguna parte. Rompe el build antes de publicarlo.
+ */
+for (const e of ETAPAS) {
+  for (const g of e.grados) {
+    if (!mapaGrados.has(g)) throw new Error(`Ruta ${e.slug}: el grado "${g}" no existe`);
+  }
+  for (const s of [...e.tecnicas, ...e.herramientas, ...e.problemas]) {
+    if (!mapaTaller.has(s)) throw new Error(`Ruta ${e.slug}: la entrada de taller "${s}" no existe`);
+  }
+}
+
+const etapas = ETAPAS.map((e) => ({
+  ...e,
+  gradosRef: e.grados.map((g) => mapaGrados.get(g)!),
+  tecnicasRef: e.tecnicas.map((s) => mapaTaller.get(s)!),
+  herramientasRef: e.herramientas.map((s) => mapaTaller.get(s)!),
+  problemasRef: e.problemas.map((s) => mapaTaller.get(s)!),
+}));
+
+const PREGUNTAS = [
+  {
+    q: '¿Hay que seguir las tres etapas en orden?',
+    a: 'No es obligatorio, pero cada una da por sabida la anterior. Empezar por un Master Grade sin dominar el corte significa pagar el aprendizaje sobre el kit más caro.',
+  },
+  {
+    q: '¿Cuánto se tarda en pasar de una etapa a otra?',
+    a: 'Se mide en kits terminados, no en semanas. Una etapa está cerrada cuando el resultado que describe sale sin pensarlo, y eso suele llevar más de un modelo.',
+  },
+  {
+    q: '¿Hace falta comprar todo lo de una etapa antes de empezarla?',
+    a: 'No. Sólo el nipper es imprescindible desde el primer día. El resto se suma cuando la técnica que lo necesita entra en juego.',
+  },
+];
+
+const schemaFAQ = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PREGUNTAS.map((p) => ({
+    '@type': 'Question',
+    name: p.q,
+    acceptedAnswer: { '@type': 'Answer', text: p.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Rutas: del primer kit al primero sellado"
+  description="Tres etapas para aprender a armar Gunpla en orden: qué grado, qué técnicas, qué herramienta y qué problema evitar en cada una."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaFAQ)} slot="head" />
+
+  <!-- Hero -->
+  <section class="grid-page pt-10 md:pt-16">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="code">Nivel · Rutas</p>
+        <h1 class="headline-caps mt-4 text-4xl md:text-6xl">Rutas de aprendizaje</h1>
+      </div>
+      <div class="lg:col-span-5 lg:pt-12">
+        <p class="lead-body">
+          Los grados dicen qué es cada kit y el taller cómo se trabaja. Esta página pone las dos
+          cosas en orden: qué armar primero, qué técnica aprender en cada punto y qué problema
+          toca evitar antes de subir de nivel.
+        </p>
+        <p class="lead-body mt-4">
+          Tres etapas. Se avanza por kits terminados, no por tiempo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegación -->
+  <nav class="grid-page mt-12" aria-label="Etapas">
+    <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
+      {etapas.map((e) => (
+        <a href={`#${e.slug}`} class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">
+          {e.numero} · {e.titulo}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- Etapas -->
+  {etapas.map((e, i) => (
+    <SectionBlock titulo={`${e.numero} · ${e.titulo}`}>
+      <div id={e.slug} class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="lead-body text-lg text-ink">{e.objetivo}</p>
+          {e.cuerpo.map((parrafo) => <p class="lead-body mt-4">{parrafo}</p>)}
+
+          <p class="rule-hair mt-8 pt-5 text-sm text-pretty">
+            <span class="code text-accent">Etapa cerrada cuando</span>
+            <span class="mt-2 block text-ink-2">{e.logro}</span>
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-4">
+            {e.gradosRef.map((g) => (
+              <a href={`/grados/${g.data.slug}/`} class="block">
+                <KitCover grade={g.data.slug} ratio="ancho" code={g.data.slug} etiqueta={g.data.name} />
+                <p class="meta mt-2"><span class="meta-cat">{g.data.slug.toUpperCase()}</span></p>
+              </a>
+            ))}
+          </div>
+
+          <dl class="mt-8 space-y-6">
+            <div>
+              <dt class="code">Técnicas</dt>
+              <dd class="mt-2 space-y-1">
+                {e.tecnicasRef.map((t) => (
+                  <a href={`/taller/${t.id}/`} class="block text-sm link-under">{t.data.titulo}</a>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt class="code">Herramienta que entra</dt>
+              <dd class="mt-2 space-y-1">
+                {e.herramientasRef.map((h) => (
+                  <a href={`/taller/${h.id}/`} class="block text-sm link-under">
+                    {h.data.titulo}{h.data.imprescindible && <span class="text-accent"> · imprescindible</span>}
+                  </a>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt class="code">Qué puede salir mal</dt>
+              <dd class="mt-2 space-y-1">
+                {e.problemasRef.map((p) => (
+                  <a href={`/taller/${p.id}/`} class="block text-sm link-under">{p.data.titulo}</a>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      {i === 0 && (
+        <div class="mt-12">
+          <Foto slug="nipper-cortador-de-piezas-gunpla-herramienta" recorte="ancho" sizes="100vw" />
+        </div>
+      )}
+    </SectionBlock>
+  ))}
+
+  <!-- Preguntas -->
+  <SectionBlock titulo="Preguntas sobre las rutas">
+    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
+      {PREGUNTAS.map((p) => (
+        <div>
+          <dt class="headline text-lg">{p.q}</dt>
+          <dd class="lead-body mt-3">{p.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </SectionBlock>
+
+  <!-- Cierre -->
+  <section class="grid-page mt-20 md:mt-28">
+    <div class="rule-heavy grid gap-x-16 gap-y-6 pt-8 lg:grid-cols-12">
+      <h2 class="headline-caps text-2xl md:text-3xl lg:col-span-5">Empieza por la primera</h2>
+      <div class="lg:col-span-7">
+        <p class="lead-body">
+          Sólo hace falta un kit sencillo y un nipper. Todo lo demás se suma cuando la técnica que
+          lo necesita entra en juego.
+        </p>
+        <p class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+          <a href="/taller/corte-en-dos-tiempos/" class="nav-link link-under">El corte en dos tiempos</a>
+          <a href="/grados/hg/" class="nav-link link-under">Qué es un High Grade</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

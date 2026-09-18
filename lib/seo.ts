@@ -96,3 +96,56 @@ export function jsonLdFor(
   }
   return [organizationSchema(), websiteSchema()];
 }
+
+interface BreadcrumbSchema {
+  '@context': string;
+  '@type': string;
+  itemListElement: Array<{
+    '@type': string;
+    position: number;
+    name: string;
+    item?: string;
+  }>;
+}
+
+/** Etiqueta humana de cada seccion, y a donde apunta su nivel. */
+const SECCIONES: Record<string, { nombre: string; href: string }> = {
+  grados: { nombre: 'Grados', href: '/grados/' },
+  catalogo: { nombre: 'Catálogo', href: '/catalogo/' },
+  kit: { nombre: 'Catálogo', href: '/catalogo/' },
+  taller: { nombre: 'Taller', href: '/taller/' },
+  rutas: { nombre: 'Rutas', href: '/rutas/' },
+  blog: { nombre: 'Guías', href: '/blog/' },
+  creditos: { nombre: 'El proyecto', href: '/creditos/' },
+};
+
+/**
+ * Migas estructuradas derivadas de la ruta. El ultimo elemento no lleva
+ * `item`: es la pagina actual y schema.org no quiere que se enlace a si misma.
+ */
+export function breadcrumbSchema(pathname: string, tituloActual: string): BreadcrumbSchema | null {
+  const partes = pathname.split('/').filter(Boolean);
+  if (partes.length === 0) return null;
+
+  const items: BreadcrumbSchema['itemListElement'] = [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+  ];
+
+  const seccion = SECCIONES[partes[0]];
+  if (seccion) {
+    const esLaPropiaSeccion = partes.length === 1 && `/${partes[0]}/` === seccion.href;
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: seccion.nombre,
+      ...(esLaPropiaSeccion ? {} : { item: absoluteUrl(seccion.href) }),
+    });
+    if (!esLaPropiaSeccion) {
+      items.push({ '@type': 'ListItem', position: 3, name: tituloActual });
+    }
+  } else {
+    items.push({ '@type': 'ListItem', position: 2, name: tituloActual });
+  }
+
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
+}

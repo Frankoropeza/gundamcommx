@@ -1,6 +1,6 @@
 ---
 import { SITE } from '@config/site';
-import { buildTitle, absoluteUrl, jsonLdFor, type PageType } from '@lib/seo';
+import { buildTitle, absoluteUrl, jsonLdFor, breadcrumbSchema, type PageType } from '@lib/seo';
 import ogDisponibles from '../data/og.json';
 
 interface Props {
@@ -37,9 +37,10 @@ const {
 const fullTitle = buildTitle(title);
 const ogImage = absoluteUrl(image);
 // El JSON-LD lleva el título limpio, sin el sufijo de marca del <title>.
+const migas = noindex ? null : breadcrumbSchema(ruta, title);
 const schemas = noindex
   ? []
-  : jsonLdFor(type, { title, description, canonical, author });
+  : [...jsonLdFor(type, { title, description, canonical, author }), ...(migas ? [migas] : [])];
 ---
 
 <!-- Primary Meta Tags -->

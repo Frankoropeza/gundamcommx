@@ -15,6 +15,12 @@ interface Props {
   jerarquia?: 'lead' | 'normal' | 'menor';
   /** Cierra la pieza con la regla gruesa. */
   regla?: boolean;
+  /**
+   * Nivel del encabezado. Dentro de un SectionBlock (que ya emite un h2)
+   * corresponde 3; suelto bajo el h1 de la página, 2. Saltar de h1 a h3
+   * rompe la navegación por encabezados de un lector de pantalla.
+   */
+  nivel?: 2 | 3;
 }
 
 const {
@@ -25,7 +31,10 @@ const {
   resumen,
   jerarquia = 'normal',
   regla = true,
+  nivel = 3,
 } = Astro.props;
+
+const Titulo = `h${nivel}` as 'h2' | 'h3';
 
 const tamanos = {
   lead: 'text-4xl md:text-5xl',
@@ -50,9 +59,9 @@ const tamanos = {
     {dato && <><span class="px-2 text-ink-3">·</span><span>{dato}</span></>}
   </p>
 
-  <h3 class:list={['headline mt-2', tamanos[jerarquia]]}>
+  <Titulo class:list={['headline mt-2', tamanos[jerarquia]]}>
     {href ? <a href={href} class="link-title">{titulo}</a> : titulo}
-  </h3>
+  </Titulo>
 
   {resumen && <p class="lead-body mt-4">{resumen}</p>}
 

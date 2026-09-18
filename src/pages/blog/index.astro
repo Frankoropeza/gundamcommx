@@ -27,6 +27,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
           {posts.map((post, i) => (
             <ArticleUnit
               href={`/blog/${post.id}/`}
+              nivel={2}
               categoria="Guía"
               titulo={post.data.title}
               resumen={i === 0 ? post.data.description : undefined}
