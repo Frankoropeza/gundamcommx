@@ -62,4 +62,29 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { productos, categorias, blog };
+const taller = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/taller' }),
+  schema: z.object({
+    titulo: z.string(),
+    /** Familia: qué se hace, con qué se hace, qué salió mal. */
+    tipo: z.enum(['tecnica', 'herramienta', 'problema']),
+    resumen: z.string(),
+    orden: z.number().int(),
+    /** Técnicas: en qué momento del armado entra. */
+    momento: z.enum(['al cortar', 'al limpiar', 'al detallar', 'al terminar']).optional(),
+    /** Técnicas: qué hace falta para ejecutarla. */
+    requiere: z.array(z.string()).default([]),
+    /** Herramientas: si es de las que no se pueden sustituir. */
+    imprescindible: z.boolean().optional(),
+    /** Herramientas: con qué se puede salir del paso. */
+    alternativa: z.string().optional(),
+    /** Problemas: el trío de diagnóstico. */
+    sintoma: z.string().optional(),
+    causa: z.string().optional(),
+    prevencion: z.string().optional(),
+    /** Slug de una imagen de src/data/imagenes.json */
+    portada: z.string().optional(),
+  }),
+});
+
+export const collections = { productos, categorias, blog, taller };

@@ -27,18 +27,21 @@ const grados = categorias.sort((a, b) => a.data.orden - b.data.orden);
 const ANATOMIA = [
   {
     slug: 'runners-sprues-de-gunpla-piezas-de-plastico',
+    href: '/taller/corte-en-dos-tiempos/',
     categoria: 'Runner',
     titulo: 'Las piezas vienen en marcos',
     texto: 'El runner es el marco de plástico que sostiene las piezas moldeadas. Un kit trae varios, numerados por letra, y el manual te manda a cada uno por su letra y número de pieza.',
   },
   {
     slug: 'marca-de-nub-en-una-pieza-de-gunpla',
+    href: '/taller/nub-blanco/',
     categoria: 'Nub',
     titulo: 'La marca que deja el corte',
     texto: 'Al separar la pieza queda un resto del punto de unión: el nub. Cortar a ras de golpe blanquea el plástico; por eso se corta dos veces, lejos primero y al ras después.',
   },
   {
     slug: 'armazon-interno-inner-frame-de-un-gunpla',
+    href: '/grados/rg/',
     categoria: 'Armazón',
     titulo: 'El esqueleto interno',
     texto: 'Los grados Real Grade y Master Grade traen un armazón interno completo bajo el blindaje. Es lo que sostiene la articulación y la razón de que tengan muchas más piezas.',
@@ -51,6 +54,7 @@ const ANATOMIA = [
   },
   {
     slug: 'hoja-de-calcas-decals-de-un-kit-gunpla',
+    href: '/taller/aplicacion-de-calcas/',
     categoria: 'Calcas',
     titulo: 'Los detalles que no son plástico',
     texto: 'Las marcas, números y señalizaciones llegan en una hoja de calcas. Según el kit son de agua, de secado o adhesivas, y cada tipo se aplica distinto.',
@@ -143,10 +147,10 @@ const colDerecha = productos.slice(3, 6);
   </SectionBlock>
 
   <!-- Anatomía de un kit -->
-  <SectionBlock titulo="Anatomía de un kit">
+  <SectionBlock titulo="Anatomía de un kit" href="/taller/" enlace="Ir al taller">
     <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {ANATOMIA.map((a) => (
-        <ArticleUnit categoria={a.categoria} titulo={a.titulo} resumen={a.texto}>
+        <ArticleUnit href={a.href} categoria={a.categoria} titulo={a.titulo} resumen={a.texto}>
           <Foto slot="portada" recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" slug={a.slug} />
         </ArticleUnit>
       ))}
