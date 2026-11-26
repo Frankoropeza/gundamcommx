@@ -1,4 +1,5 @@
 ---
+import { serializeJsonLd } from '../../lib/jsonld';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
 import KitCover from '@/components/KitCover.astro';
@@ -56,7 +57,7 @@ const schemaFAQ = {
   title="Taller de Gunpla: técnicas y herramientas"
   description="Cómo se arma un Gunpla: corte, lijado, panel lining, calcas y top coat. Qué herramienta hace falta de verdad y cómo se resuelve lo que sale mal."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(schemaFAQ)} slot="head" />
+  <script type="application/ld+json" set:html={serializeJsonLd(schemaFAQ)} slot="head" />
 
   <!-- 1. Hero -->
   <section class="grid-page pt-10 md:pt-16">

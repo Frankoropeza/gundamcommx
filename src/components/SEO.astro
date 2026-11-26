@@ -1,4 +1,5 @@
 ---
+import { serializeJsonLd } from '../lib/jsonld';
 import { SITE } from '@config/site';
 import { buildTitle, absoluteUrl, jsonLdFor, breadcrumbSchema, type PageType } from '@lib/seo';
 import ogDisponibles from '../data/og.json';
@@ -73,5 +74,5 @@ const schemas = noindex
 
 <!-- JSON-LD -->
 {schemas.map((schema) => (
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
 ))}
