@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "postbuild": "python3 scripts/check-enlaces.py && python3 scripts/auditar-dist.py && python3 scripts/auditar-a11y.py",
+    "postbuild": "node scripts/build-id.mjs && python3 scripts/check-enlaces.py && python3 scripts/auditar-dist.py && python3 scripts/auditar-a11y.py",
     "og": "node scripts/gen-og.mjs"
   },
   "dependencies": {
