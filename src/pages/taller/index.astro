@@ -91,7 +91,7 @@ const schemaFAQ = {
 
   <!-- 3. Rejillas por familia -->
   <SectionBlock titulo="Técnicas">
-    <div id="tecnicas" class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {tecnicas.map((t) => (
         <ArticleUnit
           href={`/taller/${t.id}/`}
@@ -158,7 +158,7 @@ const schemaFAQ = {
 
   <!-- 6. Herramientas: criterio -->
   <SectionBlock titulo="Herramientas">
-    <div id="herramientas">
+    <div>
       <p class="max-w-prose text-base text-ink-2 text-pretty">
         De las {herramientas.length} que aparecen aquí, {imprescindibles.length} es realmente
         imprescindible. El resto mejora el resultado y se puede posponer. Comprar el estuche
