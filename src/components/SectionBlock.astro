@@ -4,7 +4,7 @@ interface Props {
   href?: string;
   enlace?: string;
 }
-const { titulo, href, enlace = 'Ver todos' } = Astro.props;
+const { titulo, href, enlace = 'Catálogo de kits' } = Astro.props;
 // Normaliza acentos: "Anatomía de un kit" -> "anatomia-de-un-kit".
 // Sin esto la í se borra y el ancla del pie apunta a un id inexistente.
 const id = titulo

@@ -36,7 +36,7 @@ const ordenadas = [...IMAGENES].sort((a, b) => a.slug.localeCompare(b.slug));
               <span class="text-ink-3">Autoría:</span> {i.autor || 'sin indicar'}
             </p>
             <p class="mt-2 flex flex-wrap gap-x-4 text-sm">
-              <a href={i.pagina} class="link-under" rel="noopener" target="_blank">Ficha en Commons</a>
+              <a href={i.pagina} class="link-under" rel="noopener" target="_blank" data-fuente>Ficha en Commons</a>
               {i.licencia_url && (
                 <a href={i.licencia_url} class="link-under" rel="license noopener" target="_blank">Licencia</a>
               )}

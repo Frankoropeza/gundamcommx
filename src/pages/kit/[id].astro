@@ -101,7 +101,7 @@ const faltantes = ficha.filter((f) => f.valor === SIN_DATO).length;
   </article>
 
   {hermanos.length > 0 && (
-    <SectionBlock titulo={`Otros kits ${kit.data.grade}`} href="/catalogo/" enlace="Ver el catálogo">
+    <SectionBlock titulo={`Otros kits ${kit.data.grade}`} href="/catalogo/" enlace="Catálogo de kits">
       <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {hermanos.map((h) => (
           <ArticleUnit
