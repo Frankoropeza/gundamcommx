@@ -35,7 +35,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = buildTitle(title);
+const fullTitle = ruta === '/' ? title : buildTitle(title);
 const ogImage = absoluteUrl(image);
 // El JSON-LD lleva el título limpio, sin el sufijo de marca del <title>.
 const migas = noindex ? null : breadcrumbSchema(ruta, title);
