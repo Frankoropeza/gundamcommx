@@ -51,7 +51,7 @@
 
   /* El <main> recibe foco al saltar, pero no debe dibujar anillo. */
   main:focus,
-  main:focus-visible { outline: none; }
+  main:focus-visible { outline: 2px solid transparent; }
 }
 
 @layer components {

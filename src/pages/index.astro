@@ -5,7 +5,6 @@ import ArticleUnit from '@/components/ArticleUnit.astro';
 import KitCover from '@/components/KitCover.astro';
 import Foto from '@/components/Foto.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
-import { SITE } from '@config/site';
 import { getCollection } from 'astro:content';
 
 const productos = (await getCollection('productos')).sort((a, b) =>
@@ -72,7 +71,10 @@ const colCentro = productos.slice(0, 3);
 const colDerecha = productos.slice(3, 6);
 ---
 
-<BaseLayout title={SITE.tagline} description={SITE.description}>
+<BaseLayout
+  title="Gunpla en México | Fichas de kits | Grados y taller"
+  description="Gunpla en México con fichas de kits, grados EG a PG y taller de armado: qué trae cada caja, cuánto tarda y cómo se arma sin pegamento ni pintura."
+>
   <Masthead titulo="Gunpla en México: la ficha técnica de cada kit, los grados y el taller" />
 
   <!-- Apertura: rejilla asimétrica de tres columnas -->

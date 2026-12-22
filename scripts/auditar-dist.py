@@ -26,7 +26,7 @@ for raiz, _, archivos in os.walk(D):
             continue
         ruta = os.path.join(raiz, a)
         url = '/' + os.path.relpath(ruta, D).replace('index.html', '')
-        url = url.replace('\\', '/').rstrip('.html') if not url.endswith('/') else url
+        url = url.replace('\\', '/').removesuffix('.html') if not url.endswith('/') else url
         paginas[url] = open(ruta, encoding='utf-8').read()
 
 uno = lambda p, patron: (re.search(patron, p, re.S) or [None, None])[1]
@@ -93,7 +93,7 @@ for url, html in paginas.items():
         elif re.search(r'alt="\s*"', img):
             avi(url, 'imagen con alt vacio')
         if 'width=' not in img or 'height=' not in img:
-            avi(url, 'imagen sin width/height (riesgo de CLS)')
+            err(url, 'imagen sin width/height (riesgo de CLS)')
 
     # --- JSON-LD ---
     for bloque in re.findall(r'application/ld\+json">(.*?)</script>', html, re.S):
@@ -141,7 +141,7 @@ for u, html in paginas.items():
         if u in en_sitemap:
             err(u, 'pagina noindex incluida en el sitemap')
     elif u not in en_sitemap:
-        avi(u, 'pagina indexable ausente del sitemap')
+        err(u, 'pagina indexable ausente del sitemap')
 
 # --- canibalizacion por solape de tokens del title ---
 def tokens(t):

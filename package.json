@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node scripts/check-demo.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "postbuild": "node scripts/build-id.mjs && python3 scripts/check-enlaces.py && python3 scripts/auditar-dist.py && python3 scripts/auditar-a11y.py && node scripts/check-anclas.mjs",
+    "postbuild": "node scripts/build-id.mjs && python3 scripts/check-enlaces.py && python3 scripts/auditar-dist.py && python3 scripts/auditar-a11y.py && node scripts/check-anclas.mjs && node scripts/check-links.mjs && node scripts/check-url-shape.mjs && node scripts/check-seo-titulos.mjs",
     "og": "node scripts/gen-og.mjs"
   },
   "dependencies": {

@@ -16,8 +16,8 @@ const utilidad = [
 
 <header class="sticky top-0 z-50 border-b border-hair bg-paper/95 backdrop-blur-sm">
   <div class="rule-tri"></div>
-  <div class="grid-page flex h-12 items-center justify-between gap-6">
-    <nav class="flex items-center gap-5" aria-label="Secciones">
+  <div class="grid-page flex h-12 items-center justify-between gap-3 sm:gap-6">
+    <nav class="flex items-center gap-3 sm:gap-5" aria-label="Secciones">
       {secciones.map((s) => (
         <a
           href={s.href}
@@ -29,7 +29,7 @@ const utilidad = [
 
     <p class="hidden text-sm text-ink-2 lg:block">{SITE.tagline}</p>
 
-    <nav class="flex items-center gap-5" aria-label="Utilidad">
+    <nav class="flex items-center gap-3 sm:gap-5" aria-label="Utilidad">
       {utilidad.map((u) => <a href={u.href} class="nav-link">{u.texto}</a>)}
     </nav>
   </div>
