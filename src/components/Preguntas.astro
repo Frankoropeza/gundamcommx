@@ -1,0 +1,23 @@
+---
+/** Bloque de preguntas. El FAQPage sale de los mismos datos con esquemaFaq(). */
+import SectionBlock from './SectionBlock.astro';
+import type { Pregunta } from '@lib/faq';
+
+interface Props {
+  titulo: string;
+  preguntas: Pregunta[];
+}
+
+const { titulo, preguntas } = Astro.props;
+---
+
+<SectionBlock titulo={titulo}>
+  <dl class="grid gap-x-16 gap-y-10 lg:grid-cols-2">
+    {preguntas.map((p) => (
+      <div>
+        <dt class="headline text-lg">{p.q}</dt>
+        <dd class="lead-body mt-3">{p.a}</dd>
+      </div>
+    ))}
+  </dl>
+</SectionBlock>

@@ -13,6 +13,10 @@ interface Props {
   author?: string;
   /** Excluye la página de los índices y omite canonical y JSON-LD. */
   noindex?: boolean;
+  /** Nombre visible de la página en las migas; por defecto, el título. */
+  miga?: string;
+  /** Nodos propios de la página (FAQPage, HowTo…). Se suman al único @graph. */
+  esquemas?: Array<Record<string, unknown>>;
 }
 
 /**
@@ -33,15 +37,24 @@ const {
   canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
   author,
   noindex = false,
+  miga,
+  esquemas = [],
 } = Astro.props;
 
 const fullTitle = ruta === '/' ? title : buildTitle(title);
 const ogImage = absoluteUrl(image);
 // El JSON-LD lleva el título limpio, sin el sufijo de marca del <title>.
-const migas = noindex ? null : breadcrumbSchema(ruta, title);
+const migas = noindex ? null : breadcrumbSchema(ruta, miga ?? title);
 const schemas = noindex
   ? []
-  : [...jsonLdFor(type, { title, description, canonical, author }), ...(migas ? [migas] : [])];
+  : [...jsonLdFor(type, { title, description, canonical, author }), ...(migas ? [migas] : []), ...esquemas];
+const grafo = {
+  '@context': 'https://schema.org',
+  '@graph': schemas.map((schema) => {
+    const { '@context': _contexto, ...nodo } = schema as Record<string, unknown>;
+    return nodo;
+  }),
+};
 ---
 
 <!-- Primary Meta Tags -->
@@ -73,6 +86,4 @@ const schemas = noindex
 <meta name="twitter:image" content={ogImage} />
 
 <!-- JSON-LD -->
-{schemas.map((schema) => (
-  <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
-))}
+{schemas.length > 0 && <script type="application/ld+json" set:html={serializeJsonLd(grafo)} />}

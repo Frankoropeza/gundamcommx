@@ -1,5 +1,4 @@
 ---
-import { serializeJsonLd } from '../../lib/jsonld';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Foto from '@/components/Foto.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
@@ -50,7 +49,6 @@ const diagnostico = [
 
 const schema = d.tipo === 'tecnica'
   ? {
-      '@context': 'https://schema.org',
       '@type': 'HowTo',
       name: d.titulo,
       description: d.resumen,
@@ -61,25 +59,24 @@ const schema = d.tipo === 'tecnica'
   : null;
 ---
 
-<BaseLayout title={d.seoTitle ?? d.titulo} description={d.seoDescription}>
-  {schema && <script type="application/ld+json" set:html={serializeJsonLd(schema)} slot="head" />}
-
+<BaseLayout
+  title={d.seoTitle ?? d.titulo}
+  description={d.seoDescription}
+  miga={d.titulo}
+  esquemas={schema ? [schema] : []}
+>
   <article class="grid-page pt-10 md:pt-16">
     <!-- Hero -->
     <header class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <p class="code">
-          <a href="/taller/" class="link-under">Taller</a>
-          <span class="px-2 text-ink-3">/</span>
-          {familia.etiqueta}
-        </p>
+        <p class="code">{familia.etiqueta}</p>
         <h1 class="headline mt-4 text-4xl md:text-5xl">{d.titulo}</h1>
         <p class="lead-body mt-6 text-lg">{d.resumen}</p>
       </div>
       <div class="lg:col-span-5">
         {d.portada
           ? <Foto slug={d.portada} recorte="ancho" sizes="(min-width: 1024px) 40vw, 100vw" prioridad />
-          : <KitCover grade={d.tipo === 'problema' ? 'MG' : 'EG'} ratio="ancho" code={entrada.id} etiqueta={d.titulo} />}
+          : <KitCover grade="EG" rotulo={familia.etiqueta.toUpperCase()} ratio="ancho" code={entrada.id} etiqueta={d.titulo} />}
       </div>
     </header>
 
@@ -128,13 +125,14 @@ const schema = d.tipo === 'tecnica'
     )}
 
     <!-- Cuerpo -->
-    <div class="prose-ed mt-12 max-w-[42rem]">
-      <Content />
-    </div>
+    <div class="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-12">
+      <div class="prose-ed max-w-[42rem] lg:col-span-7">
+        <Content />
+      </div>
 
     {etapa && (
-      <aside class="rule-heavy mt-12 grid gap-x-16 gap-y-6 pt-6 lg:grid-cols-12">
-        <div class="lg:col-span-5">
+      <aside class="rule-heavy grid gap-y-8 self-start pt-6 lg:col-span-5">
+        <div>
           <p class="code text-accent">Dónde entra esto</p>
           <p class="headline mt-2 text-xl">
             <a href={`/rutas/#${etapa.slug}`} class="link-title">{etapa.numero} · {etapa.titulo}</a>
@@ -142,7 +140,7 @@ const schema = d.tipo === 'tecnica'
           <p class="lead-body mt-2">{etapa.objetivo}</p>
         </div>
         {gradosDeLaEtapa.length > 0 && (
-          <div class="lg:col-span-7">
+          <div>
             <p class="code">Grados de esta etapa</p>
             <ul class="mt-3 space-y-2">
               {gradosDeLaEtapa.map((g) => (
@@ -156,6 +154,7 @@ const schema = d.tipo === 'tecnica'
         )}
       </aside>
     )}
+    </div>
   </article>
 
   {hermanos.length > 0 && (
@@ -170,7 +169,7 @@ const schema = d.tipo === 'tecnica'
           >
             {h.data.portada
               ? <Foto slot="portada" slug={h.data.portada} recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" />
-              : <KitCover slot="portada" grade="EG" ratio="ancho" code={h.id} etiqueta={h.data.titulo} />}
+              : <KitCover slot="portada" grade="EG" rotulo={familia.etiqueta.toUpperCase()} ratio="ancho" code={h.id} etiqueta={h.data.titulo} />}
           </ArticleUnit>
         ))}
       </div>

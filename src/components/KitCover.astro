@@ -9,9 +9,11 @@ interface Props {
   code?: string;
   ratio?: 'alto' | 'ancho' | 'cuadro';
   etiqueta?: string;
+  /** Palabra grande cuando la portada no es de un grado (fichas de taller). */
+  rotulo?: string;
 }
 
-const { grade = 'HG', code, ratio = 'alto', etiqueta } = Astro.props;
+const { grade = 'HG', code, ratio = 'alto', etiqueta, rotulo } = Astro.props;
 
 /**
  * Paleta institucional Gundam. La escala sube en peso visual con el grado:
@@ -37,6 +39,10 @@ const CAJA: Record<string, [number, number]> = {
   cuadro: [900, 900],
 };
 const [w, h] = CAJA[ratio];
+/* El código se mide contra el ancho: a 300 px de tarjeta sigue leyéndose a 14 px. */
+const cuerpoCodigo = Math.round(w * 0.048);
+const grande = rotulo ?? clave;
+const cuerpoGrande = Math.min(Math.round(h * 0.2), Math.round((w - 80) / (grande.length * 0.68)));
 const paso = 50;
 const verticales = Array.from({ length: Math.floor(w / paso) - 1 }, (_, i) => (i + 1) * paso);
 const horizontales = Array.from({ length: Math.floor(h / paso) - 1 }, (_, i) => (i + 1) * paso);
@@ -68,21 +74,20 @@ const horizontales = Array.from({ length: Math.floor(h / paso) - 1 }, (_, i) => 
     y={h - 48}
     fill={tinta}
     font-family="Saira, Inter, sans-serif"
-    font-size={Math.round(h * 0.2)}
+    font-size={cuerpoGrande}
     font-weight="900"
     letter-spacing="-0.03em"
-  >{clave}</text>
+  >{grande}</text>
 
   {code && (
     <text
       x={w - 40}
-      y="72"
+      y={40 + cuerpoCodigo}
       fill={tinta}
-      fill-opacity="0.75"
-      text-anchor="end"
+            text-anchor="end"
       font-family="'IBM Plex Mono', monospace"
-      font-size="26"
-      letter-spacing="0.12em"
+      font-size={cuerpoCodigo}
+      letter-spacing="0.04em"
     >{code.toUpperCase()}</text>
   )}
 </svg>

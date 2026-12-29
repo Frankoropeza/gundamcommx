@@ -1,8 +1,9 @@
 ---
-import { serializeJsonLd } from '../../lib/jsonld';
+import { esquemaFaq } from '@lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
 import KitCover from '@/components/KitCover.astro';
+import Preguntas from '@/components/Preguntas.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
 import Foto from '@/components/Foto.astro';
 import { getCollection } from 'astro:content';
@@ -43,25 +44,31 @@ const PREGUNTAS = [
     q: '¿Cuántas piezas trae cada grado?',
     a: 'Varía por kit, no por línea: dos Master Grade pueden diferir en cientos de piezas. Por eso aquí no publicamos un número por grado — daría una cifra falsa.',
   },
+  {
+    q: '¿Qué significa la escala 1/144?',
+    a: 'Que el modelo mide 144 veces menos que el mobile suit dentro de la historia. Cuanto mayor es el segundo número, más pequeño queda el kit: un 1/144 cabe en la palma y un 1/60 ocupa media repisa.',
+  },
+  {
+    q: '¿Cuál es la diferencia entre High Grade y Real Grade si miden lo mismo?',
+    a: 'El despiece. Los dos trabajan en 1/144, pero el Real Grade añade armazón interno, paneles separados y calcas finas. Se ve mejor de cerca y exige cortes más cuidadosos.',
+  },
+  {
+    q: '¿Con qué grado conviene empezar?',
+    a: 'Con un Entry Grade si nunca has armado nada, o con un High Grade si ya tienes un nipper. Los dos se terminan pronto y perdonan los primeros errores.',
+  },
+  {
+    q: '¿El Super Deformed es sólo para niños?',
+    a: 'No. Es una línea de proporciones caricaturescas que se arma rápido, y muchos armadores la usan para practicar pintura en piezas pequeñas. Revisa siempre la edad recomendada impresa en la caja.',
+  },
 ];
 
-const schemaFAQ = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: PREGUNTAS.map((p) => ({
-    '@type': 'Question',
-    name: p.q,
-    acceptedAnswer: { '@type': 'Answer', text: p.a },
-  })),
-};
 ---
 
 <BaseLayout
   title="Grados del Gunpla: EG, HG, RG, MG y PG"
   description="Qué significa cada grado de Gunpla, en qué escala trabaja, qué nivel exige y cuál corresponde a tu caso. Comparativa de las líneas de Bandai."
+  esquemas={[esquemaFaq(PREGUNTAS)]}
 >
-  <script type="application/ld+json" set:html={serializeJsonLd(schemaFAQ)} slot="head" />
-
   <!-- 1. Hero -->
   <section class="grid-page pt-10 md:pt-16">
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
@@ -87,8 +94,8 @@ const schemaFAQ = {
   <nav class="grid-page mt-12" aria-label="Los grados">
     <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
       {grados.map((g) => (
-        <a href={`/grados/${g.data.slug}/`} class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">
-          {g.data.slug.toUpperCase()}
+        <a href={`/grados/${g.data.slug}/`} class="nav-link font-mono text-2xs uppercase tracking-[0.08em] py-2">
+          {g.data.name}
         </a>
       ))}
     </div>
@@ -149,22 +156,22 @@ const schemaFAQ = {
 
   <!-- 5. Tabla comparativa -->
   <SectionBlock titulo="Comparativa">
-    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="region" aria-label="Comparativa de grados" tabindex="0">
       <table class="w-full min-w-[40rem] border-collapse text-sm">
         <thead>
           <tr>
-            <th class="rule-hair border-b border-ink py-3 pr-4 text-left code">Grado</th>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Escala</th>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Desde</th>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Nivel</th>
-            <th class="border-b border-ink py-3 text-left code">Qué lo distingue</th>
+            <th scope="col" class="rule-hair border-b border-ink py-3 pr-4 text-left code">Grado</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Escala</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Desde</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Nivel</th>
+            <th scope="col" class="border-b border-ink py-3 text-left code">Qué lo distingue</th>
           </tr>
         </thead>
         <tbody>
           {grados.map((g) => (
             <tr>
               <td class="rule-hair py-3 pr-4 align-top font-medium">
-                <a href={`/grados/${g.data.slug}/`} class="link-under">{g.data.slug.toUpperCase()}</a>
+                <a href={`/grados/${g.data.slug}/`} class="link-under">{g.data.name}</a>
               </td>
               <td class="rule-hair py-3 pr-4 align-top font-mono text-xs">{g.data.escala}</td>
               <td class="rule-hair py-3 pr-4 align-top font-mono text-xs">{g.data.desde ?? '—'}</td>
@@ -188,7 +195,7 @@ const schemaFAQ = {
     <div class="grid gap-x-10 gap-y-0 lg:grid-cols-2">
       {CASOS.map((c) => (
         <div class="rule-hair flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-6">
-          <p class="shrink-0 font-mono text-2xs uppercase tracking-[0.12em] text-accent sm:w-20">
+          <p class="shrink-0 font-mono text-2xs uppercase tracking-[0.08em] py-2 text-accent sm:w-20">
             <a href={c.href} class="link-under">{c.grado}</a>
           </p>
           <div>
@@ -201,16 +208,7 @@ const schemaFAQ = {
   </SectionBlock>
 
   <!-- 7. Preguntas -->
-  <SectionBlock titulo="Preguntas sobre los grados">
-    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
-      {PREGUNTAS.map((p) => (
-        <div>
-          <dt class="headline text-lg">{p.q}</dt>
-          <dd class="lead-body mt-3">{p.a}</dd>
-        </div>
-      ))}
-    </dl>
-  </SectionBlock>
+  <Preguntas titulo="Preguntas sobre los grados" preguntas={PREGUNTAS} />
 
   <!-- 8. Cierre -->
   <section class="grid-page mt-20 md:mt-28">

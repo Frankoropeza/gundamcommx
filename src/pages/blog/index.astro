@@ -1,20 +1,23 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
+import Foto from '@/components/Foto.astro';
 import KitCover from '@/components/KitCover.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+const taller = (await getCollection('taller')).sort((a, b) => a.data.orden - b.data.orden);
 ---
 
 <BaseLayout
   title="Guías de Gunpla para empezar en México"
-  description="Guías del hobby: cómo elegir tu primer kit de Gunpla, qué herramienta hace falta de verdad y cómo se arma paso a paso."
+  description="Guías de Gunpla en español de México: cómo elegir tu primer kit, qué herramienta hace falta de verdad y cómo se arma paso a paso."
 >
   <section class="grid-page pt-10 md:pt-16">
-    <h1 class="headline-caps text-4xl md:text-6xl">Guías</h1>
+    <h1 class="headline-caps text-4xl md:text-6xl">Guías de Gunpla</h1>
     <p class="lead-body mt-5">
       Cómo elegir un kit, qué herramienta hace falta y cómo se arma.
     </p>
@@ -24,19 +27,33 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         <p class="text-ink-2">Todavía no hay guías publicadas.</p>
       ) : (
         <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, i) => (
+          {posts.map((post) => (
             <ArticleUnit
               href={`/blog/${post.id}/`}
               nivel={2}
               categoria="Guía"
               titulo={post.data.title}
-              resumen={i === 0 ? post.data.description : undefined}
+              resumen={post.data.description}
             >
-              <KitCover slot="portada" grade="HG" ratio="ancho" code={post.id} etiqueta={post.data.title} />
+              {post.data.portada
+                ? <Foto slot="portada" slug={post.data.portada} recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" />
+                : <KitCover slot="portada" grade="HG" rotulo="GUÍA" ratio="ancho" code={post.id} etiqueta={post.data.title} />}
             </ArticleUnit>
           ))}
         </div>
       )}
     </div>
   </section>
+
+  <!-- Lo que responde una duda concreta vive en el taller, no en una guía -->
+  <SectionBlock titulo="Dudas concretas del armado" href="/taller/" enlace="Taller de armado">
+    <ul class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      {taller.map((t) => (
+        <li class="rule-hair py-4">
+          <a href={`/taller/${t.id}/`} class="link-title font-medium">{t.data.titulo}</a>
+          <p class="mt-1 text-sm text-ink-2 text-pretty">{t.data.resumen}</p>
+        </li>
+      ))}
+    </ul>
+  </SectionBlock>
 </BaseLayout>

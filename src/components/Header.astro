@@ -1,36 +1,52 @@
 ---
-import { SITE } from '@config/site';
+import { SITE, NAV } from '@config/site';
 
-const secciones = [
-  { texto: 'Rutas', href: '/rutas/' },
-  { texto: 'Taller', href: '/taller/' },
-  { texto: 'Catálogo', href: '/catalogo/' },
-  { texto: 'Grados', href: '/grados/' },
-  { texto: 'Guías', href: '/blog/' },
-];
-
-const utilidad = [
-  { texto: 'Créditos', href: '/creditos/' },
-];
+const activo = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
 ---
 
-<header class="sticky top-0 z-50 border-b border-hair bg-paper/95 backdrop-blur-sm">
+<header class="sticky top-0 z-50 border-b border-hair bg-paper">
   <div class="rule-tri"></div>
-  <div class="grid-page flex h-12 items-center justify-between gap-3 sm:gap-6">
-    <nav class="flex items-center gap-3 sm:gap-5" aria-label="Secciones">
-      {secciones.map((s) => (
+  <div class="grid-page flex h-14 items-center justify-between gap-6">
+    <a href="/" class="headline-caps text-lg">GUNDAM<span class="text-accent">.COM.MX</span></a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Secciones">
+      {NAV.map((s) => (
         <a
           href={s.href}
-          class="nav-link"
-          aria-current={Astro.url.pathname.startsWith(s.href) ? 'page' : undefined}
+          class="nav-link py-3 aria-[current=page]:font-medium aria-[current=page]:text-accent"
+          aria-current={activo(s.href)}
         >{s.texto}</a>
       ))}
     </nav>
 
-    <p class="hidden text-sm text-ink-2 lg:block">{SITE.tagline}</p>
-
-    <nav class="flex items-center gap-3 sm:gap-5" aria-label="Utilidad">
-      {utilidad.map((u) => <a href={u.href} class="nav-link">{u.texto}</a>)}
-    </nav>
+    <button type="button" class="boton-menu lg:hidden" aria-haspopup="dialog" aria-controls="menu-movil" data-abre-menu>Menú</button>
   </div>
 </header>
+
+<dialog id="menu-movil" class="menu-movil" aria-label="Menú de secciones">
+  <div class="flex items-center justify-between gap-6">
+    <p class="headline-caps text-lg">Secciones</p>
+    <button type="button" class="boton-menu" data-cierra-menu>Cerrar</button>
+  </div>
+  <nav class="mt-6" aria-label="Secciones en celular">
+    <ul>
+      {NAV.map((s) => (
+        <li class="rule-hair">
+          <a href={s.href} class="headline block py-4 text-xl hover:text-accent" aria-current={activo(s.href)}>{s.texto}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <p class="rule-hair pt-5 text-sm text-ink-2">{SITE.tagline}</p>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#menu-movil');
+  document.querySelector('[data-abre-menu]')?.addEventListener('click', () => menu?.showModal());
+  menu?.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t === menu || t.closest('[data-cierra-menu], a')) menu.close();
+  });
+  // Al girar la tableta aparece el menú completo: el de celular ya no hace falta.
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) menu?.close(); });
+</script>

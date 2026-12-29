@@ -6,15 +6,15 @@ const columnas = [
     titulo: 'Taller',
     enlaces: [
       { texto: 'Rutas de aprendizaje', href: '/rutas/' },
-      { texto: 'Técnicas', href: '/taller/#tecnicas' },
-      { texto: 'Herramientas', href: '/taller/#herramientas' },
-      { texto: 'Problemas', href: '/taller/#problemas' },
+      { texto: 'Técnicas de armado', href: '/taller/#tecnicas' },
+      { texto: 'Herramientas de armado', href: '/taller/#herramientas' },
+      { texto: 'Problemas del armado', href: '/taller/#problemas' },
     ],
   },
   {
     titulo: 'Grados',
     enlaces: [
-      { texto: 'Todos los grados', href: '/grados/' },
+      { texto: 'Grados del Gunpla', href: '/grados/' },
       { texto: 'High Grade (HG)', href: '/grados/hg/' },
       { texto: 'Master Grade (MG)', href: '/grados/mg/' },
     ],
@@ -22,7 +22,7 @@ const columnas = [
   {
     titulo: 'Catálogo',
     enlaces: [
-      { texto: 'Todos los kits', href: '/catalogo/' },
+      { texto: 'Catálogo de kits', href: '/catalogo/' },
       { texto: 'Partes de un kit', href: '/#anatomia-de-un-kit' },
       { texto: 'Accesorios', href: '/grados/accesorios/' },
     ],
@@ -30,26 +30,34 @@ const columnas = [
   {
     titulo: 'El proyecto',
     enlaces: [
-      { texto: 'Blog', href: '/blog/' },
+      { texto: 'Guías de Gunpla', href: '/blog/' },
       { texto: 'Metodología', href: '/metodologia/' },
       { texto: 'Créditos de imágenes', href: '/creditos/' },
-      { texto: SITE.email, href: `mailto:${SITE.email}` },
     ],
   },
 ];
 ---
 
 <footer class="mt-24 md:mt-32">
+  <div class="border-t border-hair">
+    <div class="grid-page grid gap-x-16 gap-y-5 py-12 lg:grid-cols-12 lg:items-center">
+      <p class="headline text-2xl lg:col-span-6">¿Encontraste un dato equivocado?</p>
+      <p class="lead-body lg:col-span-6">
+        Dinos en qué página está y cuál es la fuente correcta. Recibimos correcciones en
+        {' '}<a href={`mailto:${SITE.email}`} class="link-under text-ink">{SITE.email}</a>.
+      </p>
+    </div>
+  </div>
   <div class="rule-tri"></div>
   <div class="grid-page py-14">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-5">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="sm:col-span-2 lg:col-span-4">
         <p class="headline-caps text-2xl">GUNDAM<span class="text-brand">.COM.MX</span></p>
         <p class="lead-body mt-4">{SITE.description}</p>
       </div>
 
       {columnas.map((c) => (
-        <nav class="md:col-span-2" aria-label={c.titulo}>
+        <nav class="lg:col-span-2" aria-label={c.titulo}>
           <h2 class="code">{c.titulo}</h2>
           <ul class="mt-4 space-y-2">
             {c.enlaces.map((e) => (
@@ -60,10 +68,10 @@ const columnas = [
       ))}
     </div>
 
-    <p class="rule-hair mt-12 pt-6 text-xs leading-relaxed text-ink-3 text-pretty">
+    <p class="rule-hair mt-12 pt-6 text-sm leading-relaxed text-ink-3 text-pretty">
       {AVISO_INDEPENDENCIA}
     </p>
 
-    <p class="mt-6 text-xs text-ink-3">© {SITE.name}. Textos propios.</p>
+    <p class="mt-6 text-xs text-ink-3">© {new Date().getFullYear()} {SITE.name}. Textos propios.</p>
   </div>
 </footer>

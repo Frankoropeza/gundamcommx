@@ -1,6 +1,7 @@
 ---
-import { serializeJsonLd } from '../lib/jsonld';
+import { esquemaFaq } from '@lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Preguntas from '@/components/Preguntas.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
 import KitCover from '@/components/KitCover.astro';
 import Foto from '@/components/Foto.astro';
@@ -48,25 +49,35 @@ const PREGUNTAS = [
     q: '¿Hace falta comprar todo lo de una etapa antes de empezarla?',
     a: 'No. Sólo el nipper es imprescindible desde el primer día. El resto se suma cuando la técnica que lo necesita entra en juego.',
   },
+  {
+    q: '¿En qué etapa se aprende a pintar?',
+    a: 'En la tercera, y sólo a pincel: cámaras, rejillas y pistones. La pintura completa con aerógrafo queda fuera de estas rutas porque pide otro equipo y otro espacio.',
+  },
+  {
+    q: '¿Puedo saltarme el Real Grade y pasar al Master Grade?',
+    a: 'Sí. El Real Grade entrena el pulso con piezas pequeñas y calcas densas, pero el Master Grade se maneja mejor por tamaño. Lo que no conviene saltarse es el corte limpio.',
+  },
+  {
+    q: '¿Dónde queda el Perfect Grade?',
+    a: 'Después de las tres etapas. No enseña una técnica nueva: pide aplicar todas las anteriores durante varios días sin bajar el cuidado.',
+  },
+  {
+    q: '¿Qué hago con un kit que ya armé mal?',
+    a: 'Úsalo para practicar. Es la mejor pieza de prueba para lijado, panel lining y top coat, porque un error más ya no cuesta nada.',
+  },
+  {
+    q: '¿Se puede seguir la ruta con poco espacio?',
+    a: 'Sí. Una mesa despejada, un tapete de corte y buena luz bastan. Lo único que pide otro lugar es el top coat, que se aplica con ventilación.',
+  },
 ];
 
-const schemaFAQ = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: PREGUNTAS.map((p) => ({
-    '@type': 'Question',
-    name: p.q,
-    acceptedAnswer: { '@type': 'Answer', text: p.a },
-  })),
-};
 ---
 
 <BaseLayout
   title="Rutas: del primer kit al primero sellado"
   description="Tres etapas para aprender a armar Gunpla en orden: qué grado, qué técnicas, qué herramienta y qué problema evitar en cada una."
+  esquemas={[esquemaFaq(PREGUNTAS)]}
 >
-  <script type="application/ld+json" set:html={serializeJsonLd(schemaFAQ)} slot="head" />
-
   <!-- Hero -->
   <section class="grid-page pt-10 md:pt-16">
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
@@ -91,7 +102,7 @@ const schemaFAQ = {
   <nav class="grid-page mt-12" aria-label="Etapas">
     <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
       {etapas.map((e) => (
-        <a href={`#${e.slug}`} class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">
+        <a href={`#${e.slug}`} class="nav-link font-mono text-2xs uppercase tracking-[0.08em] py-2">
           {e.numero} · {e.titulo}
         </a>
       ))}
@@ -162,16 +173,7 @@ const schemaFAQ = {
   ))}
 
   <!-- Preguntas -->
-  <SectionBlock titulo="Preguntas sobre las rutas">
-    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
-      {PREGUNTAS.map((p) => (
-        <div>
-          <dt class="headline text-lg">{p.q}</dt>
-          <dd class="lead-body mt-3">{p.a}</dd>
-        </div>
-      ))}
-    </dl>
-  </SectionBlock>
+  <Preguntas titulo="Preguntas sobre las rutas" preguntas={PREGUNTAS} />
 
   <!-- Cierre -->
   <section class="grid-page mt-20 md:mt-28">

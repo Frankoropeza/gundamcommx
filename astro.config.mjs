@@ -9,6 +9,8 @@ export default defineConfig({
   // línea, como React). true conserva el comportamiento de Astro 6.
   compressHTML: true,
   site: process.env.PUBLIC_SITE_URL ?? 'https://gundam.com.mx',
+  // Todo el sitio se sirve y se enlaza con barra final.
+  trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
   vite: {
     build: {

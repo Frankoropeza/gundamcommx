@@ -1,8 +1,9 @@
 ---
-import { serializeJsonLd } from '../lib/jsonld';
+import { esquemaFaq } from '@lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
 import KitCover from '@/components/KitCover.astro';
+import Preguntas from '@/components/Preguntas.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
 import Foto from '@/components/Foto.astro';
 import { getCollection } from 'astro:content';
@@ -24,7 +25,7 @@ const series = [...new Set(kits.map((k) => k.data.series))].sort();
 const PREGUNTAS = [
   {
     q: '¿Aquí se venden los kits?',
-    a: 'No. Este catálogo describe qué es cada kit y qué exige armarlo. La compra se hace con una tienda. El directorio de tiendas verificadas de México vive en gundam.mx, un proyecto hermano.',
+    a: 'No. Este catálogo describe qué es cada kit y qué exige armarlo. La compra se hace con una tienda. El directorio de tiendas de México está en gundam.mx.',
   },
   {
     q: '¿Por qué un mismo mobile suit aparece en varios grados?',
@@ -32,27 +33,37 @@ const PREGUNTAS = [
   },
   {
     q: '¿La ficha dice cuántas piezas trae el kit?',
-    a: 'Sólo cuando tenemos la fuente. Mientras no la haya, el campo queda en “sin dato”: preferimos un hueco declarado antes que una cifra que nadie pueda comprobar.',
+    a: 'Sólo cuando tenemos la fuente. Mientras no la haya, el campo queda en «sin dato»: preferimos un hueco declarado antes que una cifra que nadie pueda comprobar.',
+  },
+  {
+    q: '¿Qué significa Ver.Ka en una caja?',
+    a: 'Que el diseño es la versión de Hajime Katoki. Son kits con mucho detalle de superficie y hojas de calcas más densas de lo normal, así que el acabado lleva más tiempo que el armado.',
+  },
+  {
+    q: '¿Qué es la designación, como RX-78-2 o MSN-04?',
+    a: 'Es el código que identifica al mobile suit dentro de la historia. Sirve para buscar un kit sin confundirlo con otro de nombre parecido, porque aparece igual en cajas de cualquier idioma.',
+  },
+  {
+    q: '¿Cuál de estos kits conviene como primero?',
+    a: 'El RX-78-2 en High Grade: diseño sencillo, escala 1/144 y colores resueltos desde el molde. El Barbatos en High Grade es la otra opción cómoda si prefieres un diseño moderno.',
+  },
+  {
+    q: '¿Hay que ver la serie para armar el kit?',
+    a: 'No. El manual es gráfico y se sigue paso a paso sin conocer la historia. La serie sólo ayuda a decidir qué diseño te gusta.',
+  },
+  {
+    q: '¿Por qué las portadas no son fotos del kit?',
+    a: 'Porque las imágenes de producto son de sus titulares. Cada portada es un gráfico propio cuyo color indica el grado, y las fotografías del sitio muestran plástico y herramienta con licencia libre.',
   },
 ];
 
-const schemaFAQ = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: PREGUNTAS.map((p) => ({
-    '@type': 'Question',
-    name: p.q,
-    acceptedAnswer: { '@type': 'Answer', text: p.a },
-  })),
-};
 ---
 
 <BaseLayout
   title="Catálogo de kits Gunpla"
   description="Ficha técnica de cada kit de Gunpla: grado, escala, serie de origen y qué exige armarlo. Ordenado por complejidad creciente."
+  esquemas={[esquemaFaq(PREGUNTAS)]}
 >
-  <script type="application/ld+json" set:html={serializeJsonLd(schemaFAQ)} slot="head" />
-
   <!-- 1. Hero -->
   <section class="grid-page pt-10 md:pt-16">
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
@@ -77,11 +88,11 @@ const schemaFAQ = {
   <nav class="grid-page mt-12" aria-label="Kits por grado">
     <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
       {gradosConKits.map((g) => (
-        <a href={`/grados/${g.data.slug}/`} class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">
-          {g.data.slug.toUpperCase()}
+        <a href={`/grados/${g.data.slug}/`} class="nav-link font-mono text-2xs uppercase tracking-[0.08em] py-2">
+          {g.data.name}
         </a>
       ))}
-      <a href="/grados/" class="nav-link font-mono text-2xs uppercase tracking-[0.12em] text-accent">
+      <a href="/grados/" class="nav-link font-mono text-2xs uppercase tracking-[0.08em] py-2 text-accent">
         Todos los grados
       </a>
     </div>
@@ -139,15 +150,15 @@ const schemaFAQ = {
 
   <!-- 5. Tabla comparativa -->
   <SectionBlock titulo="Comparativa">
-    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="region" aria-label="Comparativa de kits" tabindex="0">
       <table class="w-full min-w-[44rem] border-collapse text-sm">
         <thead>
           <tr>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Kit</th>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Grado</th>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Escala</th>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Serie</th>
-            <th class="border-b border-ink py-3 text-left code">Piezas</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Kit</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Grado</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Escala</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Serie</th>
+            <th scope="col" class="border-b border-ink py-3 text-left code">Piezas</th>
           </tr>
         </thead>
         <tbody>
@@ -197,16 +208,7 @@ const schemaFAQ = {
   </SectionBlock>
 
   <!-- 7. Preguntas -->
-  <SectionBlock titulo="Preguntas sobre el catálogo">
-    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
-      {PREGUNTAS.map((p) => (
-        <div>
-          <dt class="headline text-lg">{p.q}</dt>
-          <dd class="lead-body mt-3">{p.a}</dd>
-        </div>
-      ))}
-    </dl>
-  </SectionBlock>
+  <Preguntas titulo="Preguntas sobre el catálogo" preguntas={PREGUNTAS} />
 
   <!-- 8. Cierre -->
   <section class="grid-page mt-20 md:mt-28">
@@ -219,6 +221,7 @@ const schemaFAQ = {
         </p>
         <p class="mt-6">
           <a href="/grados/" class="nav-link link-under">Grados de los kits</a>
+          <a href="https://gundam.mx/tiendas/" class="nav-link link-under ml-8" rel="noopener external">Tiendas de Gunpla en México</a>
         </p>
       </div>
     </div>

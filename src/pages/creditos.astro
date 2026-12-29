@@ -7,7 +7,7 @@ const ordenadas = [...IMAGENES].sort((a, b) => a.slug.localeCompare(b.slug));
 
 <BaseLayout
   title="Créditos de imágenes"
-  description="Autoría y licencia de cada fotografía publicada en el sitio. Todas provienen de Wikimedia Commons con licencia libre."
+  description="Autoría y licencia de cada fotografía publicada en GUNDAM.COM.MX. Todas provienen de Wikimedia Commons y se usan con licencia libre."
 >
   <section class="grid-page pt-10 md:pt-16">
     <h1 class="headline-caps text-4xl md:text-6xl">Créditos de imágenes</h1>
@@ -36,9 +36,9 @@ const ordenadas = [...IMAGENES].sort((a, b) => a.slug.localeCompare(b.slug));
               <span class="text-ink-3">Autoría:</span> {i.autor || 'sin indicar'}
             </p>
             <p class="mt-2 flex flex-wrap gap-x-4 text-sm">
-              <a href={i.pagina} class="link-under" rel="noopener" target="_blank" data-fuente>Ficha en Commons</a>
+              <a href={i.pagina} class="link-under" rel="noopener" target="_blank" data-fuente>Fotografía en Commons<span class="sr-only">: {i.alt}</span></a>
               {i.licencia_url && (
-                <a href={i.licencia_url} class="link-under" rel="license noopener" target="_blank">Licencia</a>
+                <a href={i.licencia_url} class="link-under" rel="license noopener" target="_blank">Licencia {i.licencia}</a>
               )}
             </p>
             <div class="rule-hair mt-5"></div>

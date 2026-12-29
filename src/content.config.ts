@@ -62,6 +62,8 @@ const blog = defineCollection({
     author: z.string().default(SITE.name),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** Preguntas que cierran el artículo y su FAQPage. */
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     /** Slug de una imagen de /src/data/imagenes.json */
     portada: z.string().optional(),
   }),

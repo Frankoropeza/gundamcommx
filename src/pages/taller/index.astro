@@ -1,9 +1,10 @@
 ---
-import { serializeJsonLd } from '../../lib/jsonld';
+import { esquemaFaq } from '@lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
 import KitCover from '@/components/KitCover.astro';
 import Foto from '@/components/Foto.astro';
+import Preguntas from '@/components/Preguntas.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
 import { getCollection } from 'astro:content';
 
@@ -40,25 +41,31 @@ const PREGUNTAS = [
     q: '¿Se puede deshacer un paso?',
     a: 'Algunos sí y otros no. Una calca mal puesta se recupera mientras esté húmeda; un nub blanqueado en profundidad ya no. Por eso el taller insiste tanto en la prevención.',
   },
+  {
+    q: '¿Se usa pegamento para armar un Gunpla?',
+    a: 'No. Las piezas entran a presión. El pegamento para plástico se reserva para reparar una pieza rota o para cerrar una junta que se va a lijar y pintar.',
+  },
+  {
+    q: '¿Sirve un cortaúñas en lugar del nipper?',
+    a: 'Corta, pero la hoja curva muerde la pieza y deja más resto y más marca blanca. Un nipper de doble filo sencillo resuelve el problema desde el primer kit.',
+  },
+  {
+    q: '¿Qué grano de lija se usa para quitar el nub?',
+    a: 'Alrededor de 400 para rebajar, 600 para igualar y de 800 a 1000 para devolver la textura. Lo importante es no saltarse pasos: cada grano borra los rayones del anterior.',
+  },
+  {
+    q: '¿Dónde se aplica el top coat?',
+    a: 'Al aire libre o en un lugar muy ventilado, con cubrebocas adecuado para aerosoles y en un día seco. Con humedad alta el barniz puede quedar blanquecino.',
+  },
 ];
 
-const schemaFAQ = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: PREGUNTAS.map((p) => ({
-    '@type': 'Question',
-    name: p.q,
-    acceptedAnswer: { '@type': 'Answer', text: p.a },
-  })),
-};
 ---
 
 <BaseLayout
   title="Taller de Gunpla: técnicas y herramientas"
   description="Cómo se arma un Gunpla: corte, lijado, panel lining, calcas y top coat. Qué herramienta hace falta de verdad y cómo se resuelve lo que sale mal."
+  esquemas={[esquemaFaq(PREGUNTAS)]}
 >
-  <script type="application/ld+json" set:html={serializeJsonLd(schemaFAQ)} slot="head" />
-
   <!-- 1. Hero -->
   <section class="grid-page pt-10 md:pt-16">
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
@@ -83,9 +90,9 @@ const schemaFAQ = {
   <!-- 2. Navegación del nivel -->
   <nav class="grid-page mt-12" aria-label="Secciones del taller">
     <div class="rule-heavy flex flex-wrap gap-x-8 gap-y-3 pt-4">
-      <a href="#tecnicas" class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">Técnicas</a>
-      <a href="#herramientas" class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">Herramientas</a>
-      <a href="#problemas" class="nav-link font-mono text-2xs uppercase tracking-[0.12em]">Problemas</a>
+      <a href="#tecnicas" class="nav-link font-mono text-2xs uppercase tracking-[0.08em] py-2">Técnicas</a>
+      <a href="#herramientas" class="nav-link font-mono text-2xs uppercase tracking-[0.08em] py-2">Herramientas</a>
+      <a href="#problemas" class="nav-link font-mono text-2xs uppercase tracking-[0.08em] py-2">Problemas</a>
     </div>
   </nav>
 
@@ -101,7 +108,7 @@ const schemaFAQ = {
         >
           {t.data.portada
             ? <Foto slot="portada" slug={t.data.portada} recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" />
-            : <KitCover slot="portada" grade="HG" ratio="ancho" code={t.id} etiqueta={t.data.titulo} />}
+            : <KitCover slot="portada" grade="HG" rotulo={'TÉCNICA'} ratio="ancho" code={t.id} etiqueta={t.data.titulo} />}
         </ArticleUnit>
       ))}
     </div>
@@ -130,13 +137,13 @@ const schemaFAQ = {
 
   <!-- 5. Tabla de técnicas -->
   <SectionBlock titulo="Qué exige cada técnica">
-    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="region" aria-label="Qué exige cada técnica" tabindex="0">
       <table class="w-full min-w-[40rem] border-collapse text-sm">
         <thead>
           <tr>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Técnica</th>
-            <th class="border-b border-ink py-3 pr-4 text-left code">Momento</th>
-            <th class="border-b border-ink py-3 text-left code">Requiere</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Técnica</th>
+            <th scope="col" class="border-b border-ink py-3 pr-4 text-left code">Momento</th>
+            <th scope="col" class="border-b border-ink py-3 text-left code">Requiere</th>
           </tr>
         </thead>
         <tbody>
@@ -175,7 +182,7 @@ const schemaFAQ = {
           >
             {h.data.portada
               ? <Foto slot="portada" slug={h.data.portada} recorte="ancho" sizes="(min-width: 1024px) 33vw, 100vw" />
-              : <KitCover slot="portada" grade="EG" ratio="ancho" code={h.id} etiqueta={h.data.titulo} />}
+              : <KitCover slot="portada" grade="EG" rotulo={'HERRAMIENTA'} ratio="ancho" code={h.id} etiqueta={h.data.titulo} />}
           </ArticleUnit>
         ))}
       </div>
@@ -201,16 +208,7 @@ const schemaFAQ = {
   </SectionBlock>
 
   <!-- 8. Preguntas y cierre -->
-  <SectionBlock titulo="Preguntas del taller">
-    <dl class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
-      {PREGUNTAS.map((p) => (
-        <div>
-          <dt class="headline text-lg">{p.q}</dt>
-          <dd class="lead-body mt-3">{p.a}</dd>
-        </div>
-      ))}
-    </dl>
-  </SectionBlock>
+  <Preguntas titulo="Preguntas del taller" preguntas={PREGUNTAS} />
 
   <section class="grid-page mt-20 md:mt-28">
     <div class="rule-heavy grid gap-x-16 gap-y-6 pt-8 lg:grid-cols-12">

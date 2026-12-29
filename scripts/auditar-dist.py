@@ -1,5 +1,6 @@
 """Auditoria del dist: on-page, schema, imagenes y grafo de enlaces.
 Sale con 1 si hay hallazgos de severidad ERROR."""
+import html as html_mod
 import json
 import os
 import re
@@ -53,8 +54,8 @@ for url, html in paginas.items():
         err(url, 'sin meta description')
     else:
         descripciones[url] = d
-        if not 70 <= len(d) <= 165:
-            err(url, f'description de {len(d)} caracteres (fuera de 70-165)')
+        if not noindex and not 120 <= len(html_mod.unescape(d)) <= 160:
+            err(url, f'description de {len(d)} caracteres (fuera de 120-160)')
 
     # --- H1 ---
     h1 = re.findall(r'<h1[^>]*>(.*?)</h1>', html, re.S)

@@ -21,7 +21,7 @@ const CIFRAS = [
 const REGLAS = [
   {
     titulo: 'Un hueco declarado antes que una cifra sin fuente',
-    texto: 'La ficha de un kit imprime “sin dato” en cada campo que no tenga una fuente detrás, y dice cuántos son. El número de piezas y el de runners varían por kit y no por línea: publicar una cifra por grado sería inventarla. Hoy quedan ' + sinDato + ' de ' + kits.length + ' kits con campos técnicos pendientes de verificar.',
+    texto: 'La ficha de un kit imprime «sin dato» en cada campo que no tenga una fuente detrás, y dice cuántos son. El número de piezas y el de runners varían por kit y no por línea: publicar una cifra por grado sería inventarla. Hoy quedan ' + sinDato + ' de ' + kits.length + ' kits con campos técnicos pendientes de verificar.',
   },
   {
     titulo: 'Aquí no se vende nada',
@@ -42,7 +42,7 @@ const REGLAS = [
 ];
 
 const GATES = [
-  { nombre: 'Enlaces y anclas', hace: 'Recorre el sitio construido y falla si un enlace interno apunta a una página inexistente o si un ancla “#” no existe en su destino. Un ancla rota no devuelve 404: es un salto que no ocurre.' },
+  { nombre: 'Enlaces y anclas', hace: 'Recorre el sitio construido y falla si un enlace interno apunta a una página inexistente o si un ancla «#» no existe en su destino. Un ancla rota no devuelve 404: es un salto que no ocurre.' },
   { nombre: 'On-page y datos estructurados', hace: 'Verifica title y description dentro de rango y sin duplicados, un solo H1, canonical, Open Graph, imagen de vista previa válida, JSON-LD sin reseñas ni valoraciones fabricadas, páginas huérfanas, cobertura del sitemap y solape de titles entre páginas hermanas.' },
   { nombre: 'Accesibilidad', hace: 'Comprueba el orden de los encabezados, que ninguno esté vacío, el enlace de salto al contenido, los landmarks, el idioma declarado y que exista un estilo de foco visible.' },
 ];
@@ -50,7 +50,7 @@ const GATES = [
 
 <BaseLayout
   title="Metodología: cómo se hace el sitio"
-  description="Cómo se construye este sitio: de dónde sale cada dato, por qué hay campos vacíos a propósito y qué comprobaciones tiene que pasar cada página antes de publicarse."
+  description="Cómo se hace este sitio: de dónde sale cada dato, por qué hay campos vacíos a propósito y qué revisa cada página antes de publicarse."
 >
   <section class="grid-page pt-10 md:pt-16">
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">

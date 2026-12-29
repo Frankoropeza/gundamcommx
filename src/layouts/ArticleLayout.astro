@@ -1,5 +1,11 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import SectionBlock from '@/components/SectionBlock.astro';
+import ArticleUnit from '@/components/ArticleUnit.astro';
+import KitCover from '@/components/KitCover.astro';
+import { getCollection } from 'astro:content';
+import { esquemaFaq, type Pregunta } from '@lib/faq';
 import Foto from '@/components/Foto.astro';
 
 interface Props {
@@ -8,12 +14,18 @@ interface Props {
   author: string;
   tags?: string[];
   portada?: string;
+  faq?: Pregunta[];
+  indice?: Array<{ slug: string; text: string }>;
 }
 
-const { title, description, author, tags = [], portada } = Astro.props;
+const { title, description, author, tags = [], portada, faq = [], indice = [] } = Astro.props;
+
+const grados = (await getCollection('categorias'))
+  .filter((g) => g.data.esGrado)
+  .sort((a, b) => a.data.orden - b.data.orden);
 ---
 
-<BaseLayout title={title} description={description} type="article" author={author}>
+<BaseLayout title={title} description={description} type="article" author={author} esquemas={faq.length > 0 ? [esquemaFaq(faq)] : []}>
   <article class="grid-page pt-10 md:pt-16">
     <header class="rule-heavy grid gap-x-10 gap-y-8 pb-12 lg:grid-cols-12">
       <div class="lg:col-span-8">
@@ -48,8 +60,38 @@ const { title, description, author, tags = [], portada } = Astro.props;
       />
     )}
 
-    <div class="prose-ed mt-12 max-w-[42rem]">
-      <slot />
+    <div class="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-12">
+      {indice.length > 0 && (
+        <nav class="rule-heavy self-start pt-6 lg:order-2 lg:col-span-4 lg:col-start-9" aria-labelledby="indice">
+          <h2 id="indice" class="code">En esta guía</h2>
+          <ol class="mt-3">
+            {indice.map((h) => (
+              <li class="rule-hair"><a href={`#${h.slug}`} class="link-title py-3 font-medium">{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="prose-ed max-w-[42rem] lg:order-1 lg:col-span-7">
+        <slot />
+      </div>
     </div>
   </article>
+
+  {faq.length > 0 && <Preguntas titulo="Preguntas antes de comprar" preguntas={faq} />}
+
+  <SectionBlock titulo="Los grados, uno por uno" href="/grados/" enlace="Grados del Gunpla">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {grados.map((g) => (
+        <ArticleUnit
+          href={`/grados/${g.data.slug}/`}
+          categoria={g.data.slug.toUpperCase()}
+          dato={g.data.escala}
+          titulo={g.data.name}
+          resumen={g.data.resumen}
+        >
+          <KitCover slot="portada" grade={g.data.slug} ratio="ancho" code={g.data.slug} etiqueta={g.data.name} />
+        </ArticleUnit>
+      ))}
+    </div>
+  </SectionBlock>
 </BaseLayout>

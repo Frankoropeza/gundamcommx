@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
 
 <ArticleLayout
@@ -25,6 +25,8 @@ const { Content } = await render(post);
   author={post.data.author}
   tags={post.data.tags}
   portada={post.data.portada}
+  faq={post.data.faq}
+  indice={headings.filter((h) => h.depth === 2)}
 >
   <Content />
 </ArticleLayout>

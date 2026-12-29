@@ -5,6 +5,8 @@ import ArticleUnit from '@/components/ArticleUnit.astro';
 import KitCover from '@/components/KitCover.astro';
 import Foto from '@/components/Foto.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import { esquemaFaq } from '@lib/faq';
 import { getCollection } from 'astro:content';
 
 const productos = (await getCollection('productos')).sort((a, b) =>
@@ -17,7 +19,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 );
 const lead = posts[0];
 
-const grados = categorias.sort((a, b) => a.data.orden - b.data.orden);
+const grados = categorias.filter((g) => g.data.esGrado).sort((a, b) => a.data.orden - b.data.orden);
 
 /**
  * Piezas de la anatomía de un kit. Cada texto describe lo que se ve en su
@@ -66,76 +68,94 @@ const ANATOMIA = [
   },
 ];
 
-// Reparto en las tres columnas del bloque de apertura.
-const colCentro = productos.slice(0, 3);
-const colDerecha = productos.slice(3, 6);
+/** Preguntas de quien llega por primera vez. */
+const PREGUNTAS = [
+  {
+    q: '¿Qué es un Gunpla?',
+    a: 'Es un modelo a escala para armar de la franquicia Gundam. La palabra junta Gundam y plastic model. Las piezas vienen en marcos de plástico, se separan con un nipper y entran a presión, sin pegamento.',
+  },
+  {
+    q: '¿Qué necesito para armar mi primer Gunpla?',
+    a: 'El kit y un nipper. En un Entry Grade las piezas incluso se separan a mano. Lima, marcador y top coat mejoran el acabado, pero pueden esperar al segundo kit.',
+  },
+  {
+    q: '¿Hay que pintar un Gunpla?',
+    a: 'No. Cada marco sale moldeado en su color, así que el modelo queda presentable sin pintura. Pintar es una decisión de acabado.',
+  },
+  {
+    q: '¿Qué significan EG, HG, RG, MG y PG?',
+    a: 'Son los grados: Entry, High, Real, Master y Perfect Grade. Indican la escala, el nivel de despiece y la dificultad, no la calidad del plástico.',
+  },
+  {
+    q: '¿Qué grado conviene para empezar?',
+    a: 'Un Entry Grade o un High Grade en escala 1/144. Se terminan pronto, ocupan poco y permiten practicar el corte limpio antes de pasar a un kit más grande.',
+  },
+  {
+    q: '¿Cuánto tarda en armarse un Gunpla?',
+    a: 'Depende del kit. Un High Grade cabe en una tarde, un Master Grade se reparte en varias sesiones y un Perfect Grade se mide en días.',
+  },
+  {
+    q: '¿GUNDAM.COM.MX vende kits?',
+    a: 'No. El sitio explica qué trae cada kit y cómo se arma. Para comprar, el directorio de gundam.mx reúne tiendas en México.',
+  },
+  {
+    q: '¿Este sitio pertenece a Bandai?',
+    a: 'No. Es un medio informativo independiente. Gundam y Gunpla son marcas de sus titulares y aquí se citan sólo para identificar los productos.',
+  },
+];
 ---
 
 <BaseLayout
   title="Gunpla en México | Fichas de kits | Grados y taller"
   description="Gunpla en México con fichas de kits, grados EG a PG y taller de armado: qué trae cada caja, cuánto tarda y cómo se arma sin pegamento ni pintura."
+  esquemas={[esquemaFaq(PREGUNTAS)]}
 >
   <Masthead titulo="Gunpla en México: la ficha técnica de cada kit, los grados y el taller" />
 
-  <!-- Apertura: rejilla asimétrica de tres columnas -->
-  <section class="grid-page" aria-label="Portada">
-    <div class="rule-heavy grid gap-x-10 gap-y-12 pt-6 lg:grid-cols-12">
-      <!-- Lead -->
-      <div class="lg:col-span-6">
-        {lead && (
-          <ArticleUnit
-            href={`/blog/${lead.id}/`}
-            nivel={2}
-            categoria="Guía"
-            titulo={lead.data.title}
-            resumen={lead.data.description}
-            jerarquia="lead"
-          >
-            <Foto
-              slot="portada"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              prioridad
-              recorte="ancho"
-              slug="mesa-de-trabajo-modelismo-gunpla-herramientas"
-            />
-          </ArticleUnit>
-        )}
-      </div>
+  <!-- Apertura: la guía a la izquierda, lo que decide a la derecha -->
+  {lead && (
+    <section class="grid-page" aria-label="Guía para empezar">
+      <article class="rule-heavy grid gap-x-12 gap-y-6 pt-6 lg:grid-cols-12 lg:items-center">
+        <a href={`/blog/${lead.id}/`} class="lg:col-span-7" aria-hidden="true" tabindex="-1">
+          <Foto
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            prioridad
+            recorte="ancho"
+            slug="mesa-de-trabajo-modelismo-gunpla-herramientas"
+          />
+        </a>
+        <div class="lg:col-span-5">
+          <p class="meta meta-cat">Guía</p>
+          <h2 class="headline mt-2 text-4xl"><a href={`/blog/${lead.id}/`} class="link-title">{lead.data.title}</a></h2>
+          <p class="lead-body mt-4 text-lg">{lead.data.description}</p>
+          <p class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            <a href="/rutas/" class="nav-link link-under">Rutas de aprendizaje</a>
+            <a href="/taller/nipper/" class="nav-link link-under">Nipper para Gunpla</a>
+          </p>
+        </div>
+      </article>
+    </section>
+  )}
 
-      <!-- Columna central -->
-      <div class="flex flex-col gap-12 lg:col-span-3">
-        {colCentro.map((p) => (
-          <ArticleUnit
-            href={`/kit/${p.id}/`}
-            nivel={2}
-            categoria={p.data.grade}
-            dato={p.data.scale}
-            titulo={p.data.title}
-          >
-            <KitCover slot="portada" grade={p.data.grade} ratio="alto" code={p.id} etiqueta={p.data.title} />
-          </ArticleUnit>
-        ))}
-      </div>
-
-      <!-- Columna derecha -->
-      <div class="flex flex-col gap-12 lg:col-span-3">
-        {colDerecha.map((p) => (
-          <ArticleUnit
-            href={`/kit/${p.id}/`}
-            nivel={2}
-            categoria={p.data.grade}
-            dato={p.data.scale}
-            titulo={p.data.title}
-          >
-            <KitCover slot="portada" grade={p.data.grade} ratio="cuadro" code={p.id} etiqueta={p.data.title} />
-          </ArticleUnit>
-        ))}
-      </div>
+  <!-- Catálogo -->
+  <SectionBlock titulo="Los kits" href="/catalogo/">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {productos.map((p) => (
+        <ArticleUnit
+          href={`/kit/${p.id}/`}
+          categoria={p.data.grade}
+          dato={p.data.scale}
+          titulo={p.data.title}
+          resumen={p.data.resumen}
+        >
+          <KitCover slot="portada" grade={p.data.grade} ratio="ancho" code={p.id} etiqueta={p.data.title} />
+        </ArticleUnit>
+      ))}
     </div>
-  </section>
+  </SectionBlock>
 
   <!-- Grados -->
-  <SectionBlock titulo="Los grados" href="/grados/">
+  <SectionBlock titulo="Los grados" href="/grados/" enlace="Grados del Gunpla">
     <div id="grados" class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {grados.map((g) => (
         <ArticleUnit
@@ -162,8 +182,8 @@ const colDerecha = productos.slice(3, 6);
     </div>
   </SectionBlock>
 
-  <!-- Guías -->
-  <SectionBlock titulo="Guías" href="/blog/">
+  <!-- Guías: con una sola, ya abre la portada -->
+  {posts.length > 1 && <SectionBlock titulo="Guías" href="/blog/" enlace="Guías de Gunpla">
     <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <ArticleUnit
@@ -173,5 +193,7 @@ const colDerecha = productos.slice(3, 6);
         />
       ))}
     </div>
-  </SectionBlock>
+  </SectionBlock>}
+
+  <Preguntas titulo="Preguntas para empezar" preguntas={PREGUNTAS} />
 </BaseLayout>

@@ -1,0 +1,25 @@
+---
+/** Banda de migas entre el encabezado y el contenido. Misma fuente que el BreadcrumbList. */
+import { breadcrumbSchema } from '@lib/seo';
+
+interface Props {
+  actual: string;
+}
+
+const migas = breadcrumbSchema(Astro.url.pathname, Astro.props.actual);
+---
+
+{migas && (
+  <nav class="border-b border-hair" aria-label="Migas de pan">
+    <ol class="grid-page flex flex-wrap items-center gap-x-3 gap-y-1 py-3 text-sm text-ink-2">
+      {migas.itemListElement.map((m, i) => (
+        <li class="flex items-center gap-3">
+          {i > 0 && <span class="text-ink-3" aria-hidden="true">/</span>}
+          {m.item
+            ? <a href={new URL(m.item).pathname} class="link-under">{m.name}</a>
+            : <span aria-current="page" class="text-ink">{m.name}</span>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

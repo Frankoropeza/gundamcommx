@@ -12,8 +12,8 @@
   :root {
     --paper: 255 255 255;
     --ink: 21 21 21;
-    --ink-2: 99 99 99;
-    --ink-3: 148 148 148;
+    --ink-2: 84 84 84;
+    --ink-3: 106 106 106;
     --hair: 226 226 226;
     --brand: 227 22 35;
     --accent: 199 16 31;
@@ -23,7 +23,8 @@
     --alert: 154 12 24;
   }
 
-  html { -webkit-text-size-adjust: 100%; }
+  /* El encabezado es fijo: los saltos internos dejan su alto libre. */
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 
   body {
     background: rgb(var(--paper));
@@ -106,6 +107,11 @@
   .nav-link { @apply font-sans text-sm text-ink transition-colors hover:text-accent; }
   .link-title { @apply block transition-colors hover:text-accent; }
   .link-under { @apply underline decoration-ink-3 underline-offset-[3px] transition-colors hover:text-accent hover:decoration-accent; }
+
+  /* Menú de celular: <dialog> nativo; el navegador atrapa el foco y cierra con Escape. */
+  .menu-movil { @apply m-0 ml-auto h-full max-h-none w-[min(21rem,100%)] max-w-none bg-paper p-5 text-ink; }
+  .menu-movil::backdrop { background: rgb(var(--ink) / 0.6); }
+  .boton-menu { @apply inline-flex min-h-[44px] items-center border border-ink px-4 text-sm font-medium transition-colors hover:border-accent hover:text-accent; }
 
   /* Cuerpo del lead */
   .lead-body { @apply max-w-prose font-sans text-base text-ink-2; }

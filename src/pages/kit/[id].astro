@@ -4,6 +4,7 @@ import KitCover from '@/components/KitCover.astro';
 import ArticleUnit from '@/components/ArticleUnit.astro';
 import SectionBlock from '@/components/SectionBlock.astro';
 import { getCollection, render } from 'astro:content';
+import { etapaDeGrado } from '@lib/rutas';
 import type { CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -22,8 +23,19 @@ const grados = await getCollection('categorias');
 const grado = grados.find((g) => g.data.slug.toUpperCase() === kit.data.grade.toUpperCase());
 
 const hermanos = (await getCollection('productos'))
-  .filter((k) => k.id !== kit.id && k.data.grade === kit.data.grade)
-  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+  .filter((k) => k.id !== kit.id)
+  // Primero los del mismo grado; con pocos kits por grado, los demás completan la fila.
+  .sort((a, b) => Number(b.data.grade === kit.data.grade) - Number(a.data.grade === kit.data.grade)
+    || a.data.title.localeCompare(b.data.title))
+  .slice(0, 3);
+
+const etapa = grado ? etapaDeGrado(grado.data.slug) : undefined;
+const taller = new Map((await getCollection('taller')).map((t) => [t.id, t]));
+const tecnicas = etapa ? etapa.tecnicas.map((t) => taller.get(t)!).filter(Boolean) : [];
+
+/* La designación no se parte en dos líneas («ASW-G-» / «08»). */
+const codigo = kit.data.codigo && kit.data.title.startsWith(`${kit.data.codigo} `) ? kit.data.codigo : null;
+const nombre = codigo ? kit.data.title.slice(codigo.length) : kit.data.title;
 
 const SIN_DATO = 'sin dato';
 
@@ -44,17 +56,14 @@ const faltantes = ficha.filter((f) => f.valor === SIN_DATO).length;
 <BaseLayout
   title={kit.data.seoTitle ?? `${kit.data.title} ${kit.data.grade} ${kit.data.scale}`}
   description={kit.data.seoDescription}
+  miga={kit.data.title}
 >
   <article class="grid-page pt-10 md:pt-16">
     <!-- Hero -->
     <header class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <p class="code">
-          <a href="/catalogo/" class="link-under">Catálogo</a>
-          <span class="px-2 text-ink-3">/</span>
-          {kit.data.grade}
-        </p>
-        <h1 class="headline mt-4 text-4xl md:text-5xl">{kit.data.title}</h1>
+        <p class="code">{kit.data.grade} · {kit.data.scale}</p>
+        <h1 class="headline mt-4 text-4xl md:text-5xl">{codigo && <span class="whitespace-nowrap">{codigo}</span>}{nombre}</h1>
         <p class="lead-body mt-6 text-lg">{kit.data.resumen}</p>
       </div>
       <div class="lg:col-span-5">
@@ -81,32 +90,47 @@ const faltantes = ficha.filter((f) => f.valor === SIN_DATO).length;
           {faltantes} de los {ficha.length} campos están sin dato. Se llenan cuando haya una fuente
           que los sostenga —la página de producto de Bandai o el propio manual del kit—, no antes.
           {kit.data.fuente && (
-            <> Fuente de los datos publicados: <a href={kit.data.fuente} class="link-under" rel="noopener" target="_blank">ver</a>.</>
+            <> Fuente de los datos publicados: <a href={kit.data.fuente} class="link-under" rel="noopener" target="_blank" data-fuente>{new URL(kit.data.fuente).hostname}</a>.</>
           )}
         </p>
       )}
     </section>
 
     <!-- Cuerpo -->
-    <div class="prose-ed mt-12 max-w-[42rem]">
-      <Content />
-    </div>
+    <div class="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-12">
+      <div class="prose-ed max-w-[42rem] lg:col-span-7">
+        <Content />
+      </div>
 
-    {grado && (
-      <p class="mt-10 max-w-prose text-sm text-ink-2">
-        Este kit es un <a href={`/grados/${grado.data.slug}/`} class="link-under">{grado.data.name}</a>:
-        {' '}{grado.data.resumen.charAt(0).toLowerCase() + grado.data.resumen.slice(1)}
-      </p>
-    )}
+      {grado && (
+        <aside class="rule-heavy self-start pt-6 lg:col-span-5">
+          <h2 class="headline text-xl"><a href={`/grados/${grado.data.slug}/`} class="link-title">{grado.data.name}</a></h2>
+          <p class="lead-body mt-3">{grado.data.resumen}</p>
+          {tecnicas.length > 0 && (
+            <>
+              <h3 class="code mt-8">Técnicas para este grado</h3>
+              <ul class="mt-3">
+                {tecnicas.map((t) => (
+                  <li class="rule-hair py-3">
+                    <a href={`/taller/${t.id}/`} class="link-title font-medium">{t.data.titulo}</a>
+                    <p class="mt-1 text-sm text-ink-2 text-pretty">{t.data.resumen}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </aside>
+      )}
+    </div>
   </article>
 
   {hermanos.length > 0 && (
-    <SectionBlock titulo={`Otros kits ${kit.data.grade}`} href="/catalogo/" enlace="Catálogo de kits">
+    <SectionBlock titulo="Otros kits" href="/catalogo/" enlace="Catálogo de kits">
       <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {hermanos.map((h) => (
           <ArticleUnit
             href={`/kit/${h.id}/`}
-            categoria={h.data.series}
+            categoria={h.data.grade}
             dato={h.data.scale}
             titulo={h.data.title}
           >

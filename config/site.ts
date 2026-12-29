@@ -26,4 +26,15 @@ export const AVISO_INDEPENDENCIA =
   'GUNDAM, GUNPLA y las demás marcas citadas son marcas registradas de sus respectivos titulares ' +
   'y se mencionan aquí únicamente con fines informativos y de identificación de los productos.';
 
+/** Menú del encabezado, en computadora y en celular. */
+export const NAV = [
+  { texto: 'Rutas', href: '/rutas/' },
+  { texto: 'Taller', href: '/taller/' },
+  { texto: 'Catálogo', href: '/catalogo/' },
+  { texto: 'Grados', href: '/grados/' },
+  { texto: 'Guías', href: '/blog/' },
+  { texto: 'Metodología', href: '/metodologia/' },
+  { texto: 'Créditos', href: '/creditos/' },
+] as const;
+
 export type SiteConfig = typeof SITE;
